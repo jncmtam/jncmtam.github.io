@@ -10,7 +10,7 @@
     <p class="meta"><time datetime="{{ featured.date|iso }}">{{ featured.date|fdate }}</time><span>{{ featured.minutes }} min read</span></p>
     <a class="btn" href="{{ u(featured.url) }}">Read the insight</a>
   </div>
-  {% if featured.cover %}<a class="lead-img" href="{{ u(featured.url) }}" tabindex="-1" aria-hidden="true"><img src="{{ u(featured.url ~ featured.cover) }}" alt="" width="1200" height="630"></a>{% endif %}
+  {% if featured.cover %}<a class="lead-img" href="{{ u(featured.url) }}" tabindex="-1" aria-hidden="true">{% if featured.cover_light %}<img class="for-light" src="{{ u(featured.url ~ featured.cover_light) }}" alt="" width="1200" height="630" loading="lazy"><img class="for-dark" src="{{ u(featured.url ~ featured.cover) }}" alt="" width="1200" height="630" loading="lazy">{% else %}<img src="{{ u(featured.url ~ featured.cover) }}" alt="" width="1200" height="630">{% endif %}</a>{% endif %}
 </section>
 {% else %}
 <section class="wrap lead"><div class="lead-text"><h1>{{ site.title }}</h1><p class="dek">The first post is on its way.</p></div></section>

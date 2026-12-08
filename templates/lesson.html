@@ -41,11 +41,15 @@
   </section>
 
   {% if L.toc %}
-  <nav class="wrap toc" aria-label="In this lesson">
-    <span>In this lesson</span>
-    {% for h in L.toc %}<a href="#{{ h.id }}">{{ h.name }}</a>{% endfor %}
-    {% if L.quiz %}<a href="#check">Check your understanding</a>{% endif %}
-    {% if L.reading %}<a href="#further-reading">Further reading</a>{% endif %}
+  {# The lesson's own outline. site.js turns it into the section rail that follows the reader. #}
+  <nav class="wrap secmap" aria-labelledby="secmap-h" data-secmap>
+    <h2 class="secmap-h" id="secmap-h">In this lesson <span>{{ L.toc|length + (1 if L.quiz else 0) + (1 if L.reading else 0) }} sections</span></h2>
+    <ol class="sm-list">
+      {% for h in L.toc %}<li><a href="#{{ h.id }}"><i>{{ '%02d' % loop.index }}</i><span>{{ h.name }}</span></a></li>
+      {% endfor %}
+      {% if L.quiz %}<li><a href="#check"><i>{{ '%02d' % (L.toc|length + 1) }}</i><span>Check your understanding</span></a></li>{% endif %}
+      {% if L.reading %}<li><a href="#further-reading"><i>{{ '%02d' % (L.toc|length + (2 if L.quiz else 1)) }}</i><span>Further reading</span></a></li>{% endif %}
+    </ol>
   </nav>
   {% endif %}
 

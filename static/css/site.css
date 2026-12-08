@@ -1,30 +1,36 @@
 /* QURA LAB site styles
-   Brand: ivory or black ground, charcoal ink, QURA green as the single accent, lit as neon on dark.
+   Brand: ivory or black ground, charcoal ink, one lit accent: neon green on dark ground, neon pink on ivory.
    Type: Playfair Display for titles, Inter for text, JetBrains Mono for dates and data. */
 
 :root{
   --bg:#F3F1EA; --ink:#282828; --strong:#101010; --mute:#55554F; --rule:#D6D3CA;
-  --panel:#FAFAF7; --acc:#63C011; --acc-ink:#2F6E00;
-  /* neon: the lit green, always with dark text on it; glow: its halo */
-  --neon:#A6FF2E; --glow:rgba(99,192,17,.30);
+  --panel:#FAFAF7; --acc:#F0258A; --acc-ink:#C2126B;
+  /* neon: the lit accent as a fill, with on-neon text on it; glow: its halo */
+  --neon:#E0177F; --on-neon:#FFFFFF; --glow:rgba(240,37,138,.26);
+  /* frames: rounded corners and soft shadows */
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --shadow-sm:0 1px 2px rgba(24,16,28,.05),0 6px 16px -10px rgba(24,16,28,.18);
+  --shadow:0 1px 2px rgba(24,16,28,.05),0 18px 40px -22px rgba(24,16,28,.30);
   --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
   --sans:Inter,"Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",Menlo,Consolas,monospace;
   --gut:max(5vw,16px);
-  --promo:#101010; --logo-l:block; --logo-d:none; --i-moon:block; --i-sun:none;
+  --promo:#131314; --logo-l:block; --logo-d:none; --i-moon:block; --i-sun:none;
   color-scheme:light;
 }
 /* Dark theme. With no choice saved, the site follows the system setting; the header switch
    sets data-theme on <html> (see the start of base.html), which wins over the system. */
 :root[data-theme=dark]{
-  --bg:#0E0E0E;--ink:#E9E9E4;--strong:#FAFAF7;--mute:#A5A5A0;--rule:#34342F;--panel:#171716;--acc:#A6FF2E;--acc-ink:#A6FF2E;--glow:rgba(166,255,46,.34);
-  --promo:#191918;--logo-l:none;--logo-d:block;--i-moon:none;--i-sun:block;color-scheme:dark;
+  --bg:#131314;--ink:#E9E9E4;--strong:#FAFAF7;--mute:#A5A5A0;--rule:#313134;--panel:#1B1B1D;--acc:#A6FF2E;--acc-ink:#A6FF2E;--neon:#A6FF2E;--on-neon:#0B0B0B;--glow:rgba(166,255,46,.32);
+  --shadow-sm:inset 0 1px 0 rgba(255,255,255,.03),0 8px 20px -12px rgba(0,0,0,.75);--shadow:inset 0 1px 0 rgba(255,255,255,.04),0 22px 48px -24px rgba(0,0,0,.9);
+  --promo:#1B1B1D;--logo-l:none;--logo-d:block;--i-moon:none;--i-sun:block;color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=light]){
-    --bg:#0E0E0E;--ink:#E9E9E4;--strong:#FAFAF7;--mute:#A5A5A0;--rule:#34342F;--panel:#171716;--acc:#A6FF2E;--acc-ink:#A6FF2E;--glow:rgba(166,255,46,.34);
-    --promo:#191918;--logo-l:none;--logo-d:block;--i-moon:none;--i-sun:block;color-scheme:dark;
+    --bg:#131314;--ink:#E9E9E4;--strong:#FAFAF7;--mute:#A5A5A0;--rule:#313134;--panel:#1B1B1D;--acc:#A6FF2E;--acc-ink:#A6FF2E;--neon:#A6FF2E;--on-neon:#0B0B0B;--glow:rgba(166,255,46,.32);
+  --shadow-sm:inset 0 1px 0 rgba(255,255,255,.03),0 8px 20px -12px rgba(0,0,0,.75);--shadow:inset 0 1px 0 rgba(255,255,255,.04),0 22px 48px -24px rgba(0,0,0,.9);
+    --promo:#1B1B1D;--logo-l:none;--logo-d:block;--i-moon:none;--i-sun:block;color-scheme:dark;
   }
 }
 .logo-l{display:var(--logo-l) !important}
@@ -222,7 +228,7 @@ a:hover{color:var(--strong)}
 /* ---------- light and motion ----------
    One accent, lit like a lamp: small lines, dots and edges glow; large areas never do.
    Motion is short and eased out, plays once, and only says where to look next. */
-::selection{background:var(--neon);color:#0B0B0B}
+::selection{background:var(--neon);color:var(--on-neon)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 18%,transparent)}
 body{transition:background-color .5s var(--ease),color .5s var(--ease)}
 
@@ -235,7 +241,7 @@ body{transition:background-color .5s var(--ease),color .5s var(--ease)}
 :is(.lead-text,.page-hd,.post-hd,.lesson-hd,.course-hd)>:nth-child(4){animation-delay:.21s}
 :is(.lead-text,.page-hd,.post-hd,.lesson-hd,.course-hd)>:nth-child(n+5){animation-delay:.28s}
 .lead-img{animation:rise 1.1s var(--ease) .2s both}
-:is(.toc,.lesson-intro){animation:fade .9s var(--ease) .3s both}
+:is(.toc,.lesson-intro,.secmap){animation:fade .9s var(--ease) .3s both}
 
 /* content further down rises as it reaches the screen (site.js adds .rv, then .in) */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -264,7 +270,7 @@ body{transition:background-color .5s var(--ease),color .5s var(--ease)}
 
 /* buttons: a lamp that switches on under the pointer */
 .btn{transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .45s var(--ease),transform .45s var(--ease)}
-.btn:hover,.btn:focus-visible{background:var(--neon);color:#0B0B0B;box-shadow:0 0 0 1px var(--neon),0 10px 28px -10px var(--glow),0 0 22px -6px var(--glow);transform:translateY(-1px)}
+.btn:hover,.btn:focus-visible{background:var(--neon);color:var(--on-neon);box-shadow:0 0 0 1px var(--neon),0 10px 28px -10px var(--glow),0 0 22px -6px var(--glow);transform:translateY(-1px)}
 .btn:active{transform:translateY(0);transition-duration:.1s}
 a.btn::after{content:"→";display:inline-block;margin-left:.55em;transition:transform .45s var(--ease)}
 a.btn:hover::after{transform:translateX(4px)}
@@ -281,11 +287,11 @@ a.btn:hover::after{transform:translateX(4px)}
 .topic-list a:hover b{color:var(--acc-ink)}
 
 /* the course panel on the home page: dark ground, so it uses the lit green */
-.learn-promo{position:relative;overflow:hidden;isolation:isolate;border-left-color:var(--neon);transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
+.learn-promo{--lit:#A6FF2E;position:relative;overflow:hidden;isolation:isolate;border-left-color:var(--lit);transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
 .learn-promo::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 0,rgba(166,255,46,.16),transparent 55%);opacity:.45;transition:opacity .6s var(--ease)}
-.learn-promo:hover{box-shadow:-8px 0 26px -14px var(--neon);transform:translateY(-1px)}
+.learn-promo:hover{box-shadow:-8px 0 26px -14px var(--lit),var(--shadow);transform:translateY(-1px)}
 .learn-promo:hover::after{opacity:1}
-.lp-k{color:var(--neon)}
+.lp-k{color:var(--lit)}
 
 /* the lead image settles slowly under the pointer */
 .lead-img{overflow:hidden}
@@ -322,3 +328,22 @@ a.btn:hover::after{transform:translateX(4px)}
   *,*::before,*::after{animation:none !important;transition:none !important}
   @view-transition{navigation:none}
 }
+
+/* ---------- frames ----------
+   Anything drawn as a box gets rounded corners and a soft shadow; lines and rules stay square. */
+.btn{border-radius:10px}
+.draft{border-radius:999px}
+.tags a,.chips button,.share a,.share button{border-radius:var(--r-sm)}
+.search input,.search select{border-radius:10px}
+:is(.tcard,.callout){border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.learn-promo{border-radius:var(--r-lg);box-shadow:var(--shadow)}
+:is(.tcard):hover{box-shadow:var(--shadow),0 14px 34px -22px var(--glow)}
+.lead-img{border-radius:var(--r-lg);box-shadow:var(--shadow),0 30px 80px -40px var(--glow) !important}
+.lead-img img{border-radius:var(--r-lg)}
+/* a cover can come in two inks: pink for the light theme, neon for the dark one (the hidden one is never fetched) */
+.lead-img img.for-dark,:root[data-theme=dark] .lead-img img.for-light{display:none}
+:root[data-theme=dark] .lead-img img.for-dark{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lead-img img.for-light{display:none}:root:not([data-theme=light]) .lead-img img.for-dark{display:block}}
+.prose figure>img,.prose figure>a>img,.prose p>img{border-radius:var(--r-md);box-shadow:var(--shadow-sm)}
+.prose pre{border-radius:var(--r-md)}
+.prose code{border-radius:6px}

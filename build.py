@@ -218,6 +218,7 @@ def load_posts(site, drafts=False):
             "url": f"/posts/{slug}/",
             "image": meta.get("image"),
             "cover": meta.get("cover"),
+            "cover_light": meta.get("cover_light"),
             "scripts": meta.get("scripts") or [],
             "styles": meta.get("styles") or [],
             "content": html,

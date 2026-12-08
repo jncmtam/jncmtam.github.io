@@ -7,13 +7,14 @@ tags: [Quantinuum, NVIDIA, GPU decoding, Helios, qLDPC codes, Industry race]
 featured: true
 image: og.png
 cover: cover.png
+cover_light: cover-light.png
 styles: [post.css]
 scripts: [figures.js]
 ---
 
 <figure class="wide">
 <div class="fig" id="tree" role="img" aria-label="A binary tree with seven levels of forks fanning out to 128 endings, all marked as observed, with one route highlighted"><svg></svg></div>
-<figcaption><b>Seven forks, 128 routes.</b> Each of the Toffoli gate's seven T steps ends at a fork: apply an extra correction or not. The GPU decoded the error signals and chose. Seven two-way forks make 2⁷ = 128 possible routes, and every one appeared among the kept runs (2 to 19 runs each). The green line follows one run.</figcaption>
+<figcaption><b>Seven forks, 128 routes.</b> Each of the Toffoli gate's seven T steps ends at a fork: apply an extra correction or not. The GPU decoded the error signals and chose. Seven two-way forks make 2⁷ = 128 possible routes, and every one appeared among the kept runs (2 to 19 runs each). The highlighted line follows one run.</figcaption>
 </figure>
 
 <div class="stats wide">

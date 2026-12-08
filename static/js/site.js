@@ -119,3 +119,124 @@ document.querySelectorAll('button[data-copy]').forEach(btn => {
     lead.addEventListener('pointerleave', () => lead.classList.remove('lit'));
   }
 })();
+
+// Lesson sections: the outline under the intro becomes a rail at the left on wide screens and a
+// section button at the bottom on narrow ones, shown once the outline has scrolled away.
+// The section being read is lit; sections already passed keep a dim mark.
+(() => {
+  const map = document.querySelector('[data-secmap]');
+  if (!map) return;
+  const items = [...map.querySelectorAll('a[href^="#"]')].map(a => ({
+    a, id: decodeURIComponent(a.hash.slice(1)),
+    num: a.querySelector('i').textContent, name: a.querySelector('span').textContent,
+  })).map(x => ({ ...x, el: document.getElementById(x.id) })).filter(x => x.el);
+  if (items.length < 2) return;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const total = String(items.length).padStart(2, '0');
+  const list = cls => `<ol class="${cls}">${items.map(x =>
+    `<li><a href="#${esc(x.id)}" title="${esc(x.name)}"><i>${esc(x.num)}</i><span>${esc(x.name)}</span></a></li>`).join('')}</ol>`;
+
+  const rail = document.createElement('nav');
+  rail.className = 'secrail';
+  rail.setAttribute('aria-label', 'Sections of this lesson');
+  rail.innerHTML = `<p class="sr-h"><b data-cur>${items[0].num}</b> / ${total}</p>${list('sr-list')}`;
+
+  const pill = document.createElement('nav');
+  pill.className = 'secpill';
+  pill.setAttribute('aria-label', 'Sections of this lesson');
+  pill.innerHTML = `<div class="sp-sheet" id="sp-sheet">${list('sp-list')}</div>
+    <button type="button" class="sp-btn" aria-expanded="false" aria-controls="sp-sheet">
+      <i data-cur>${items[0].num}</i><em>/ ${total}</em><b data-name>${esc(items[0].name)}</b>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>`;
+  document.body.append(rail, pill);
+
+  const btn = pill.querySelector('.sp-btn');
+  const sheet = pill.querySelector('.sp-sheet');
+  const setOpen = open => {
+    pill.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    const on = open && sheet.querySelector('li.is-on');
+    if (on) sheet.scrollTop = on.offsetTop - (sheet.clientHeight - on.offsetHeight) / 2;
+  };
+  btn.addEventListener('click', () => setOpen(!pill.classList.contains('open')));
+  sheet.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', e => { if (!pill.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+  // Widgets mount as they come near the screen and grow, which can leave a long
+  // smooth scroll short of its section. Once the scroll settles, finish the move.
+  // Any scrolling by the reader cancels the correction.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let gen = 0;
+  ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => gen++, { passive: true }));
+  const settle = (g, done) => {
+    let y = scrollY, still = 0;
+    const tick = () => {
+      if (g !== gen) return;
+      if (Math.abs(scrollY - y) < 1) { if (++still > 8) return done(); } else { still = 0; y = scrollY; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const jump = (el, tries = 0) => {
+    const g = tries ? gen : ++gen;
+    el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    settle(g, () => {
+      const gap = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+      const off = el.getBoundingClientRect().top - gap;
+      if (Math.abs(off) > 2 && tries < 3) jump(el, tries + 1);
+    });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!a.closest('.secrail,.secpill,[data-secmap]')) return;
+    const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    history.pushState(null, '', a.hash);
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+    jump(el);
+  });
+
+  const rows = [...rail.querySelectorAll('li'), ...pill.querySelectorAll('li')];
+  const foot = document.querySelector('.lesson-ft');
+  let cur = -2, queued = false;
+  const update = () => {
+    queued = false;
+    const line = innerHeight * 0.3;
+    let k = -1;
+    items.forEach((x, i) => { if (x.el.getBoundingClientRect().top < line) k = i; });
+    const show = map.getBoundingClientRect().bottom < 0 && (!foot || foot.getBoundingClientRect().top > innerHeight * 0.55);
+    rail.classList.toggle('show', show);
+    pill.classList.toggle('show', show);
+    if (!show) setOpen(false);
+    if (k === cur) return;
+    cur = k;
+    const n = items.length;
+    rows.forEach((li, j) => {
+      const i = j % n;
+      li.classList.toggle('is-on', i === k);
+      li.classList.toggle('is-read', i < k);
+    });
+    items.forEach((x, i) => x.a.classList.toggle('on', i === k));
+    const at = items[Math.max(k, 0)];
+    rail.querySelector('[data-cur]').textContent = at.num;
+    pill.querySelector('[data-cur]').textContent = at.num;
+    pill.querySelector('[data-name]').textContent = at.name;
+    // keep the lit entry in view when the rail has to scroll
+    const on = rail.querySelector('li.is-on');
+    // (set scrollTop by hand: scrollIntoView here would stop a smooth page scroll)
+    if (on && rail.scrollHeight > rail.clientHeight) {
+      const top = on.offsetTop, bot = top + on.offsetHeight;
+      if (top < rail.scrollTop + 32) rail.scrollTop = top - 32;
+      else if (bot > rail.scrollTop + rail.clientHeight - 16) rail.scrollTop = bot - rail.clientHeight + 16;
+    }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  update();
+})();

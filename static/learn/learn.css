@@ -2,7 +2,8 @@
    Widgets sit on the dark ground of the QURA posters; reading text stays on the site's own ground. */
 
 :root{--wg-bg:#101010;--wg-ink:#FAFAF7;--wg-mute:#A5A5A0;--wg-dim:#7E7E78;--wg-rule:#3A3A38;--wg-track:#2A2A28}
-@media (prefers-color-scheme:dark){:root{--wg-bg:#181817;--wg-rule:#45453F}}
+:root[data-theme=dark]{--wg-bg:#181817;--wg-rule:#45453F}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wg-bg:#181817;--wg-rule:#45453F}}
 
 /* ---------- course page ---------- */
 .kicker{font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc-ink);margin:0 0 12px}

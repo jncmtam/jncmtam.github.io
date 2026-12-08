@@ -9,10 +9,23 @@
   --sans:Inter,"Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",Menlo,Consolas,monospace;
   --gut:max(5vw,16px);
+  --promo:#101010; --logo-l:block; --logo-d:none; --i-moon:block; --i-sun:none;
+  color-scheme:light;
+}
+/* Dark theme. With no choice saved, the site follows the system setting; the header switch
+   sets data-theme on <html> (see the start of base.html), which wins over the system. */
+:root[data-theme=dark]{
+  --bg:#101010;--ink:#E9E9E4;--strong:#FAFAF7;--mute:#A5A5A0;--rule:#3A3A38;--panel:#191918;--acc-ink:#9BD12E;
+  --promo:#191918;--logo-l:none;--logo-d:block;--i-moon:none;--i-sun:block;color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#101010;--ink:#E9E9E4;--strong:#FAFAF7;--mute:#A5A5A0;--rule:#3A3A38;--panel:#191918;--acc-ink:#9BD12E}
+  :root:not([data-theme=light]){
+    --bg:#101010;--ink:#E9E9E4;--strong:#FAFAF7;--mute:#A5A5A0;--rule:#3A3A38;--panel:#191918;--acc-ink:#9BD12E;
+    --promo:#191918;--logo-l:none;--logo-d:block;--i-moon:none;--i-sun:block;color-scheme:dark;
+  }
 }
+.logo-l{display:var(--logo-l) !important}
+.logo-d{display:var(--logo-d) !important}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
@@ -36,6 +49,11 @@ a:hover{color:var(--strong)}
 .nav a{text-decoration:none;color:var(--mute);padding:6px 0;display:inline-flex;align-items:center;gap:6px}
 .nav a:hover,.nav a[aria-current]{color:var(--strong)}
 .nav a[aria-current]{box-shadow:inset 0 -2px var(--acc)}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;align-self:center;margin:0 -8px 0 0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);cursor:pointer}
+.theme-btn[hidden]{display:none}
+.theme-btn:hover{color:var(--strong);background:color-mix(in srgb,var(--rule) 45%,transparent)}
+.theme-btn .i-moon{display:var(--i-moon)}
+.theme-btn .i-sun{display:var(--i-sun)}
 
 /* shared bits */
 .topic{display:inline-block;font:600 13px/1.4 var(--sans);color:var(--acc-ink);text-decoration:none;margin-bottom:8px}
@@ -69,14 +87,13 @@ a:hover{color:var(--strong)}
 .topic-list .none a{color:var(--mute)}
 .topic-list a:hover span{text-decoration:underline;text-decoration-color:var(--acc)}
 
-.learn-promo{display:block;text-decoration:none;background:#101010;color:#FAFAF7;padding:20px 22px 18px;margin:0 0 32px;border-left:4px solid var(--acc)}
+.learn-promo{display:block;text-decoration:none;background:var(--promo);color:#FAFAF7;padding:20px 22px 18px;margin:0 0 32px;border-left:4px solid var(--acc)}
 .learn-promo:hover{color:#FAFAF7}
 .learn-promo:hover .lp-t{text-decoration:underline;text-decoration-color:var(--acc)}
 .lp-k{display:block;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 .lp-t{display:block;font:600 24px/1.15 var(--serif);margin:8px 0 8px;text-wrap:balance}
 .lp-t i{font-weight:500;color:#A5A5A0}
 .lp-d{display:block;font-size:14px;line-height:1.45;color:#A5A5A0}
-@media (prefers-color-scheme:dark){.learn-promo{background:var(--panel)}}
 
 /* post list */
 .plist{list-style:none;margin:0;padding:0}

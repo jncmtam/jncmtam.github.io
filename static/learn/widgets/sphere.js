@@ -8,7 +8,7 @@ export const el = (tag, attrs = {}, parent) => {
   return n;
 };
 const D = Math.PI / 180;
-const C = { acc: '#80B918', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#4A4A46' };
+const C = { acc: '#A6FF2E', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#4A4A46' };
 
 const LABELS = [
   { v: [0, 0, 1], t: '|0⟩', a: 'z' }, { v: [0, 0, -1], t: '|1⟩' },

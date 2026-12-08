@@ -61,16 +61,16 @@ export default function mount(root) {
   const line = (pts, attrs) => el('polyline', { points: pts.map(p => p.join(',')).join(' '), fill: 'none', ...attrs }, svg);
   const label = (x, y, t, attrs = {}) => { const n = el('text', { x, y, fill: '#A5A5A0', 'font-size': 13, 'font-family': 'Inter, Arial, sans-serif', ...attrs }, svg); n.textContent = t; return n; };
 
-  line([P.src, P.bs1], { stroke: '#80B918', 'stroke-width': 3 });
+  line([P.src, P.bs1], { stroke: '#A6FF2E', 'stroke-width': 3 });
   const armU = line(UPPER, { stroke: '#FAFAF7', 'stroke-opacity': .45, 'stroke-width': 2.5 });
   const armL = line(LOWER, { stroke: '#FAFAF7', 'stroke-opacity': .45, 'stroke-width': 2.5 });
-  const out0 = line([P.bs2, [P.d0[0] - 18, P.d0[1]]], { stroke: '#80B918', 'stroke-width': 3 });
-  const out1 = line([P.bs2, [P.d1[0], P.d1[1] - 18]], { stroke: '#80B918', 'stroke-width': 3 });
+  const out0 = line([P.bs2, [P.d0[0] - 18, P.d0[1]]], { stroke: '#A6FF2E', 'stroke-width': 3 });
+  const out1 = line([P.bs2, [P.d1[0], P.d1[1] - 18]], { stroke: '#A6FF2E', 'stroke-width': 3 });
 
   el('rect', { x: 12, y: 62, width: 58, height: 36, rx: 3, fill: '#2A2A28', stroke: '#7E7E78' }, svg);
   label(41, 85, 'Source', { 'text-anchor': 'middle', fill: '#FAFAF7', 'font-size': 12, class: 'boxed' });
   const splitter = ([x, y], name, dx, dy) => {
-    el('line', { x1: x - 16, y1: y - 16, x2: x + 16, y2: y + 16, stroke: '#80B918', 'stroke-width': 5, 'stroke-opacity': .75 }, svg);
+    el('line', { x1: x - 16, y1: y - 16, x2: x + 16, y2: y + 16, stroke: '#A6FF2E', 'stroke-width': 5, 'stroke-opacity': .75 }, svg);
     label(x + dx, y + dy, name, { 'font-size': 12, class: 'minor' });
   };
   const mirror = ([x, y], dx, dy) => {
@@ -85,7 +85,7 @@ export default function mount(root) {
   label(222, 326, 'lower path', { 'text-anchor': 'middle' });
 
   // phase plate on the lower path
-  el('rect', { x: 292, y: 282, width: 18, height: 36, fill: '#80B918', 'fill-opacity': .22, stroke: '#80B918' }, svg);
+  el('rect', { x: 292, y: 282, width: 18, height: 36, fill: '#A6FF2E', 'fill-opacity': .22, stroke: '#A6FF2E' }, svg);
   const phiTxt = label(301, 352, 'φ = 0°', { 'text-anchor': 'middle', fill: '#FAFAF7' });
 
   // which-path detector on the upper path
@@ -114,7 +114,7 @@ export default function mount(root) {
   });
 
   // photon dots for the animation
-  const dots = [0, 1].map(() => el('circle', { r: 6, fill: '#80B918', opacity: 0 }, svg));
+  const dots = [0, 1].map(() => el('circle', { r: 6, fill: '#A6FF2E', opacity: 0 }, svg));
 
   // ---------- physics ----------
   function amplitudes() {
@@ -137,7 +137,7 @@ export default function mount(root) {
   function drawArrows(svgEl, c, d) {
     svgEl.innerHTML = '';
     const heads = {};
-    for (const [k, color] of Object.entries({ w: '#FAFAF7', g: '#A5A5A0', a: '#80B918' })) {
+    for (const [k, color] of Object.entries({ w: '#FAFAF7', g: '#A5A5A0', a: '#A6FF2E' })) {
       const m = el('marker', { id: `${uid}h${d}${k}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto' }, svgEl);
       el('path', { d: 'M0 0L10 5L0 10z', fill: color }, m);
       heads[color] = `url(#${uid}h${d}${k})`;
@@ -155,8 +155,8 @@ export default function mount(root) {
     } else {
       arrow(0, 0, a[0], a[1], '#FAFAF7', 2);
       arrow(a[0], a[1], a[0] + b[0], a[1] + b[1], '#A5A5A0', 2, '4 3');
-      arrow(0, 0, a[0] + b[0], a[1] + b[1], '#80B918', 3.5);
-      if (Math.hypot(a[0] + b[0], a[1] + b[1]) < 1) el('circle', { cx: 0, cy: 0, r: 4, fill: '#80B918' }, svgEl);
+      arrow(0, 0, a[0] + b[0], a[1] + b[1], '#A6FF2E', 3.5);
+      if (Math.hypot(a[0] + b[0], a[1] + b[1]) < 1) el('circle', { cx: 0, cy: 0, r: 4, fill: '#A6FF2E' }, svgEl);
     }
   }
 
@@ -205,7 +205,7 @@ export default function mount(root) {
     return r < prob[0] ? 0 : r < prob[0] + prob[1] ? 1 : 2;
   };
   const flash = d => {
-    det[d].setAttribute('fill', '#80B918');
+    det[d].setAttribute('fill', '#A6FF2E');
     setTimeout(() => det[d].setAttribute('fill', '#2A2A28'), 220);
   };
   function along(pts, t) {

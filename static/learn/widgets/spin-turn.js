@@ -8,7 +8,7 @@ const D = Math.PI / 180;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const pc = p => `${Math.round(100 * p)}%`;
-const C = { acc: '#80B918', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38' };
+const C = { acc: '#A6FF2E', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38' };
 const SPIN = { across: fromAngles(Math.PI / 2, 0), along: fromAngles(0, 0) };
 
 function run(alpha, spin) {
@@ -67,7 +67,7 @@ export default function mount(root) {
   const mid = [(P.b1[0] + P.lo[0]) / 2, (P.b1[1] + P.lo[1]) / 2];
   const ang = Math.atan2(P.lo[1] - P.b1[1], P.lo[0] - P.b1[0]) / D;
   const mag = el('g', { transform: `translate(${mid[0]} ${mid[1]}) rotate(${ang})` }, svg);
-  el('rect', { x: -44, y: -19, width: 88, height: 38, rx: 3, fill: 'rgba(128,185,24,0.14)', stroke: C.acc, 'stroke-width': 1.4 }, mag);
+  el('rect', { x: -44, y: -19, width: 88, height: 38, rx: 3, fill: 'rgba(166,255,46,0.14)', stroke: C.acc, 'stroke-width': 1.4 }, mag);
   text(mid[0] + 12, mid[1] - 38, 'magnetic field', { fill: C.acc, 'font-size': 13, class: 'boxed', 'text-anchor': 'middle' });
   // outputs and detectors
   const out0 = [600, 120], out1 = [600, 210];

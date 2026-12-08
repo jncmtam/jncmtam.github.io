@@ -3,7 +3,7 @@
 // A CNOT with A as control can be applied; the product test c00 c11 - c01 c10 then fails.
 import { el } from './sphere.js';
 
-const C = { acc: '#80B918', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#2C2C2A' };
+const C = { acc: '#A6FF2E', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#2C2C2A' };
 const D = Math.PI / 180;
 const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const f3 = x => { const v = Math.abs(x) < 0.0005 ? 0 : x; return (v < 0 ? '−' : '') + Math.abs(v).toFixed(3); };

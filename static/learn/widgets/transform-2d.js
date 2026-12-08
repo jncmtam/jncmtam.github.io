@@ -3,7 +3,7 @@
 // unitary (orthogonal columns of length 1) and Hermitian (symmetric).
 import { el } from './sphere.js';
 
-const C = { acc: '#80B918', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#2C2C2A' };
+const C = { acc: '#A6FF2E', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#2C2C2A' };
 const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const W = 460, H = 400, O = [230, 200], U = 70;
 const toS = ([x, y]) => [O[0] + U * x, O[1] - U * y];

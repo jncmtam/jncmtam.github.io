@@ -2,7 +2,7 @@
 // the truth table, and Bennett's compute, copy, uncompute construction for the AND of three bits.
 import { el } from './sphere.js';
 
-const C = { acc: '#80B918', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#2C2C2A' };
+const C = { acc: '#A6FF2E', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#2C2C2A' };
 const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
 const X = t => ({ t: 'X', c: [], x: t }), CX = (c, t) => ({ t: 'CX', c: [c], x: t }), CCX = (a, b, t) => ({ t: 'CCX', c: [a, b], x: t });

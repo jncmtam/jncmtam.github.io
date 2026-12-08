@@ -2,7 +2,7 @@
 // Each filter projects the polarisation arrow onto its axis; the fraction passed is cos^2 of the angle between them.
 import { el } from './sphere.js';
 
-const C = { acc: '#80B918', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#2C2C2A' };
+const C = { acc: '#A6FF2E', ink: '#FAFAF7', mute: '#A5A5A0', dim: '#7E7E78', rule: '#3A3A38', faint: '#2C2C2A' };
 const D = Math.PI / 180;
 const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const pc = x => (x < 0.0005 ? '0%' : `${(100 * x).toFixed(x < 0.1 ? 1 : 0)}%`);

@@ -1,7 +1,9 @@
 /* Learn: course page, lesson pages, lesson blocks, quizzes and interactive widgets.
    Widgets sit on the dark ground of the QURA posters; reading text stays on the site's own ground. */
 
-:root{--wg-bg:#101010;--wg-ink:#FAFAF7;--wg-mute:#A5A5A0;--wg-dim:#7E7E78;--wg-rule:#3A3A38;--wg-track:#2A2A28}
+:root{--wg-bg:#101010;--wg-ink:#FAFAF7;--wg-mute:#A5A5A0;--wg-dim:#7E7E78;--wg-rule:#3A3A38;--wg-track:#2A2A28;--wg-acc:#A6FF2E}
+/* widgets and Try-it boxes are always dark, so inside them the accent is the lit neon in both themes */
+.wg,.prose .box.try{--acc:var(--wg-acc);--acc-ink:var(--wg-acc);--glow:rgba(166,255,46,.38)}
 :root[data-theme=dark]{--wg-bg:#181817;--wg-rule:#45453F}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wg-bg:#181817;--wg-rule:#45453F}}
 
@@ -124,7 +126,7 @@
 .lesson-ft{max-width:760px;padding-bottom:64px}
 .complete{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:24px 0;border-top:2px solid var(--strong)}
 .complete .btn{border:0;cursor:pointer;font-family:var(--sans)}
-.complete .btn[aria-pressed=true]{background:var(--acc);color:#101010}
+.complete .btn[aria-pressed=true]{background:var(--neon);color:#101010;box-shadow:0 0 22px -6px var(--glow)}
 .done-note{margin:0;color:var(--mute);font-size:14px}
 .lesson-ft .pn p.nx{margin:0;text-align:right;grid-column:2;font:500 19px/1.3 var(--serif);color:var(--mute)}
 .lesson-ft .pn p.nx span{display:block;font:500 13px var(--sans);color:var(--mute);margin-bottom:4px}
@@ -200,3 +202,28 @@
   .wg-stage svg text.minor{display:none}
   .wg-stage svg text.boxed{font-size:14px}
 }
+
+/* ---------- light and motion ---------- */
+/* a status light beside "Interactive", breathing slowly */
+@keyframes lamp{0%,100%{opacity:1;box-shadow:0 0 9px var(--wg-acc)}50%{opacity:.5;box-shadow:0 0 3px var(--wg-acc)}}
+.wg-head b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--wg-acc);margin:0 9px 2px 0;vertical-align:middle;animation:lamp 3.2s ease-in-out infinite}
+.wg-seg button,.wg .wg-btn,.q-actions button{transition:border-color .3s,background-color .3s,color .3s,box-shadow .35s var(--ease),transform .35s var(--ease)}
+.wg .wg-btn.primary:hover{box-shadow:0 0 0 1px var(--wg-acc),0 0 22px -4px var(--glow);transform:translateY(-1px)}
+.wg .wg-btn:active,.wg-seg button:active{transform:translateY(0);transition-duration:.1s}
+.q-actions button:hover{background:var(--neon);color:#0B0B0B;box-shadow:0 0 20px -6px var(--glow)}
+.quiz label{transition:border-color .3s,background-color .3s}
+.quiz label.right{box-shadow:0 0 18px -10px var(--glow)}
+/* course page */
+.path-ids a{transition:background-color .3s,color .3s,box-shadow .3s}
+.path-ids a:hover{background:var(--neon);border-color:var(--neon);color:#0B0B0B;box-shadow:0 0 14px -4px var(--glow)}
+.lrow{transition:background-color .35s var(--ease)}
+.lrow:has(a.lt):hover{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 9%,transparent),transparent 70%)}
+.lrow .lnum{transition:color .3s}
+.lrow:has(a.lt):hover .lnum{color:var(--acc-ink)}
+.lrow a.lt{text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 1.5px no-repeat;transition:background-size .55s var(--ease)}
+.lrow a.lt:hover{background-size:100% 1.5px}
+.lrow.done .done-mark{text-shadow:0 0 10px var(--glow)}
+/* lesson boxes: key results carry a faint light along their edge */
+.prose .box.result,.prose .box.definition{box-shadow:-6px 0 18px -14px var(--acc)}
+.prose details.box>summary{transition:background-color .3s}
+.prose details.box>summary:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}

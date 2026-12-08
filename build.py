@@ -10,6 +10,7 @@
 """
 import datetime as dt
 import functools
+import hashlib
 import http.server
 import json
 import re
@@ -417,8 +418,21 @@ def build(url_override=None, drafts=False, serve=False):
     env.filters["iso"] = lambda d: d.isoformat()
     env.filters["rfc822"] = lambda d: format_datetime(dt.datetime(d.year, d.month, d.day, 8, tzinfo=dt.timezone.utc))
     env.filters["inline"] = inline_md
+    # Every static file gets a content hash, so a changed CSS or JS file gets a new URL
+    # and browsers never pair fresh HTML with a stale cached asset.
+    ver = {f.relative_to(STATIC).as_posix(): hashlib.sha1(f.read_bytes()).hexdigest()[:10]
+           for f in STATIC.rglob("*") if f.is_file()}
+
+    def asset(path):
+        v = ver.get(path.removeprefix("/assets/"))
+        return base + path + (f"?v={v}" if v else "")
+
+    # Import map for the learn modules: relative imports between them (widgets, qsim)
+    # resolve to versioned URLs too.
+    modmap = {"imports": {base + "/assets/" + r: asset("/assets/" + r)
+                          for r in sorted(ver) if r.startswith("learn/") and r.endswith(".js")}}
     env.globals.update(site=site, topics=topics, tags=tags, posts=posts, learn=learn,
-                       u=lambda path="/": base + path,
+                       u=lambda path="/": base + path, asset=asset, modmap=modmap,
                        abs=lambda path="/": site["url"] + base + path)
 
     if OUT.exists():

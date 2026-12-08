@@ -4,7 +4,8 @@
 {% set meta_desc = learn.dek %}
 {% set meta_image = abs(learn.start.url ~ learn.start.image) if learn.start and learn.start.image else '' %}
 {% block head %}
-<link rel="stylesheet" href="{{ u('/assets/learn/learn.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/learn/learn.css') }}">
+<script type="importmap">{{ modmap|tojson }}</script>
 <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Course", "name": learn.title, "description": learn.dek, "isAccessibleForFree": true, "inLanguage": "en", "provider": {"@type": "Organization", "name": site.title, "url": abs('/')}}|tojson }}</script>
 {% endblock %}
 {% block main %}
@@ -104,5 +105,5 @@
   <p>{{ learn.mapped }}</p>
 </section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ u('/assets/learn/learn.js') }}"></script>
-{% if learn.map %}<script type="module" src="{{ u('/assets/learn/map.js') }}"></script>{% endif %}{% endblock %}
+{% block scripts %}<script type="module" src="{{ asset('/assets/learn/learn.js') }}"></script>
+{% if learn.map %}<script type="module" src="{{ asset('/assets/learn/map.js') }}"></script>{% endif %}{% endblock %}

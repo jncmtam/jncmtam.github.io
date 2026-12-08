@@ -7,8 +7,9 @@
 {% set meta_image = abs(L.url ~ L.image) if L.image else '' %}
 {% set meta_type = 'article' %}
 {% block head %}
-<link rel="stylesheet" href="{{ u('/assets/vendor/katex/katex.min.css') }}">
-<link rel="stylesheet" href="{{ u('/assets/learn/learn.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/vendor/katex/katex.min.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/learn/learn.css') }}">
+<script type="importmap">{{ modmap|tojson }}</script>
 {% for s in L.styles %}<link rel="stylesheet" href="{{ u(L.url ~ s) }}">
 {% endfor %}
 <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "LearningResource", "name": "Lesson " ~ L.num ~ ": " ~ L.title, "description": L.dek, "educationalLevel": L.level_name, "timeRequired": "PT" ~ L.minutes ~ "M", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "Course", "name": learn.title, "url": abs('/learn/')}, "provider": {"@type": "Organization", "name": site.title}}|tojson }}</script>
@@ -118,8 +119,8 @@
 </article>
 {% endblock %}
 {% block scripts %}
-<script src="{{ u('/assets/vendor/katex/katex.min.js') }}" defer></script>
-<script type="module" src="{{ u('/assets/learn/learn.js') }}"></script>
+<script src="{{ asset('/assets/vendor/katex/katex.min.js') }}" defer></script>
+<script type="module" src="{{ asset('/assets/learn/learn.js') }}"></script>
 {% for s in L.scripts %}<script src="{{ u(L.url ~ s) }}" defer></script>
 {% endfor %}
 {% endblock %}

@@ -44,7 +44,6 @@ a:hover{color:var(--strong)}
 .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-bottom:14px;border-bottom:2px solid var(--strong)}
 .brand{display:flex;align-items:flex-end;gap:14px;text-decoration:none}
 .brand img{display:block;height:30px;width:auto}
-.brand-sub{font-size:14px;color:var(--mute);line-height:1.1;padding-bottom:2px;white-space:nowrap}
 .nav{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:15px}
 .nav a{text-decoration:none;color:var(--mute);padding:6px 0;display:inline-flex;align-items:center;gap:6px}
 .nav a:hover,.nav a[aria-current]{color:var(--strong)}

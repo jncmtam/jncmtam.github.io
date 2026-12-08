@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% set mt = meta_title if meta_title is defined else ((title ~ ' | ' ~ site.title) if title is defined else (site.title ~ ' | ' ~ site.tagline)) %}
+{% set mt = meta_title if meta_title is defined else ((title ~ ' | ' ~ site.title) if title is defined else site.title) %}
 {% set md = meta_desc if meta_desc is defined and meta_desc else site.description %}
 {% set mi = meta_image if meta_image is defined and meta_image else abs('/assets/img/og-default.png') %}
 <title>{{ mt }}</title>
@@ -38,7 +38,6 @@
     <a class="brand" href="{{ u('/') }}" aria-label="{{ site.title }} home">
       <img class="logo-l" src="{{ u('/assets/img/logo-black.png') }}" alt="{{ site.title }}" width="135" height="30">
       <img class="logo-d" src="{{ u('/assets/img/logo-white.png') }}" alt="{{ site.title }}" width="135" height="30">
-      <span class="brand-sub">{{ site.tagline }}</span>
     </a>
     <nav class="nav" aria-label="Main">
       {% set a = active if active is defined else '' %}

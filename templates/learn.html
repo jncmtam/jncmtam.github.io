@@ -32,8 +32,13 @@
     <div class="path">
       <h3>{{ p.name }}</h3>
       <p>{{ p.who }}</p>
-      <p class="path-n">{{ p['items']|length }} lessons · about {{ ((p.minutes or 0) / 60)|round|int }} hours</p>
-      <p class="path-ids">{% for x in p['items'] %}{% if x.url %}<a href="{{ u(x.url) }}">{{ x.num }}</a>{% else %}<span>{{ x.num }}</span>{% endif %}{% endfor %}</p>
+      {% if p.live %}
+      {% set m = p.live_minutes or 0 %}
+      <p class="path-n">{{ p.live|length }} {{ 'lesson' if p.live|length == 1 else 'lessons' }} published · {% if m < 90 %}{{ m }} min{% else %}about {{ (m / 60)|round|int }} hours{% endif %}</p>
+      <p class="path-ids">{% for x in p.live %}<a href="{{ u(x.url) }}" title="{{ x.title }}">{{ x.num }}</a>{% endfor %}</p>
+      {% else %}
+      <p class="path-n">First lessons on this route are on the way.</p>
+      {% endif %}
     </div>
     {% endfor %}
   </div>

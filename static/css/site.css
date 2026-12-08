@@ -104,6 +104,9 @@ a:hover{color:var(--strong)}
 .prow h3 a{text-decoration:none}
 .prow h3 a:hover{text-decoration:underline;text-decoration-thickness:1.5px}
 .prow p{margin:0 0 12px;color:var(--ink);font-size:16px;max-width:64ch}
+.hit-secs{list-style:none;margin:-4px 0 12px;padding:0 0 0 14px;border-left:2px solid var(--acc)}
+.hit-secs li{margin:0 0 4px;font-size:15px;line-height:1.4}
+.hit-secs a{color:var(--strong)}
 .year{font:500 30px/1.2 var(--serif);margin:36px 0 8px}
 
 /* page headers */

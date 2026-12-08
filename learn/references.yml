@@ -60,3 +60,105 @@ bloch-1946:
   org: American Physical Society
   url: https://doi.org/10.1103/PhysRev.70.460
   free: false
+
+feynman-i-22:
+  source: "Feynman, Leighton and Sands, The Feynman Lectures on Physics, Vol. I"
+  org: Caltech
+  url: https://www.feynmanlectures.caltech.edu/I_22.html
+  free: true
+
+needham-vca:
+  source: "Tristan Needham, Visual Complex Analysis"
+  org: Oxford University Press
+  url: ""
+  free: false
+
+ramsey-1950:
+  source: "Norman F. Ramsey, A molecular beam resonance method with separated oscillating fields, Physical Review 78, 695 (1950)"
+  org: American Physical Society
+  url: https://doi.org/10.1103/PhysRev.78.695
+  free: false
+
+dirac-1939:
+  source: "P. A. M. Dirac, A new notation for quantum mechanics, Mathematical Proceedings of the Cambridge Philosophical Society 35, 416 (1939)"
+  org: Cambridge University Press
+  url: https://doi.org/10.1017/S0305004100021162
+  free: false
+
+axler-ladr:
+  source: "Sheldon Axler, Linear Algebra Done Right, 4th edition"
+  org: Springer (open access)
+  url: https://linear.axler.net/
+  free: true
+
+3b1b-linear:
+  source: "Grant Sanderson, Essence of Linear Algebra"
+  org: 3Blue1Brown
+  url: https://www.3blue1brown.com/topics/linear-algebra
+  free: true
+
+mit-1806:
+  source: "Gilbert Strang, 18.06 Linear Algebra"
+  org: MIT OpenCourseWare
+  url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+  free: true
+
+feynman-iii-8:
+  source: "Feynman, Leighton and Sands, The Feynman Lectures on Physics, Vol. III"
+  org: Caltech
+  url: https://www.feynmanlectures.caltech.edu/III_08.html
+  free: true
+
+born-jordan-1925:
+  source: "Max Born and Pascual Jordan, Zur Quantenmechanik, Zeitschrift für Physik 34, 858 (1925)"
+  org: Springer
+  url: https://doi.org/10.1007/BF01328531
+  free: false
+
+feynman-1982:
+  source: "Richard P. Feynman, Simulating physics with computers, International Journal of Theoretical Physics 21, 467 (1982)"
+  org: Springer
+  url: https://doi.org/10.1007/BF02650179
+  free: false
+
+arute-2019:
+  source: "Arute et al., Quantum supremacy using a programmable superconducting processor, Nature 574, 505 (2019)"
+  org: Google Quantum AI
+  url: https://doi.org/10.1038/s41586-019-1666-5
+  free: true
+
+blitzstein-hwang:
+  source: "Joseph K. Blitzstein and Jessica Hwang, Introduction to Probability, 2nd edition"
+  org: Harvard University (Stat 110)
+  url: http://probabilitybook.net
+  free: true
+
+mermin-qcs:
+  source: "N. David Mermin, Quantum Computer Science: An Introduction"
+  org: Cambridge University Press
+  url: ""
+  free: false
+
+landauer-1961:
+  source: "Rolf Landauer, Irreversibility and heat generation in the computing process, IBM Journal of Research and Development 5, 183 (1961)"
+  org: IBM
+  url: https://doi.org/10.1147/rd.53.0183
+  free: false
+
+bennett-1973:
+  source: "Charles H. Bennett, Logical reversibility of computation, IBM Journal of Research and Development 17, 525 (1973)"
+  org: IBM
+  url: https://doi.org/10.1147/rd.176.0525
+  free: false
+
+berut-2012:
+  source: "Bérut, Arakelyan, Petrosyan, Ciliberto, Dillenschneider and Lutz, Experimental verification of Landauer's principle linking information and thermodynamics, Nature 483, 187 (2012)"
+  org: ENS de Lyon
+  url: https://doi.org/10.1038/nature10872
+  free: false
+
+gidney-ekera-2021:
+  source: "Craig Gidney and Martin Ekerå, How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits, Quantum 5, 433 (2021)"
+  org: Quantum (open access)
+  url: https://doi.org/10.22331/q-2021-04-15-433
+  free: true

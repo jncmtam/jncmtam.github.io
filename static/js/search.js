@@ -23,12 +23,15 @@
     const hits = posts.filter(p => {
       if (topic.value && p.topic !== topic.value) return false;
       for (const t of picked) if (!p.tags.includes(t)) return false;
-      const hay = fold([p.title, p.dek, p.topic, p.tags.join(' '), p.text].join(' '));
+      const hay = fold([p.title, p.dek, p.topic, p.tags.join(' '), p.text, ...(p.keywords || []), ...(p.sections || []).map(x => x[0])].join(' '));
       return words.every(w => hay.includes(w));
     });
+    // inside a lesson, the sections and boxes whose titles carry every word
+    const secs = p => !words.length ? [] : (p.sections || []).filter(([t]) => words.every(w => fold(t).includes(w))).slice(0, 6);
     out.innerHTML = hits.map(p => `<li class="prow"><time datetime="${esc(p.date)}">${esc(p.dateText)}</time><div>
       <a class="topic" href="${p.kind === 'lesson' ? base + 'learn/' : `${base}topics/${slug(p.topic)}/`}">${esc(p.topic)}</a>
       <h3><a href="${esc(p.url)}">${esc(p.title)}</a></h3>${p.dek ? `<p>${esc(p.dek)}</p>` : ''}
+      ${secs(p).length ? `<ul class="hit-secs">${secs(p).map(([t, a]) => `<li><a href="${esc(p.url + a)}">${esc(t)}</a></li>`).join('')}</ul>` : ''}
       <ul class="tags">${p.tags.map(t => `<li><a href="${base}tags/${slug(t)}/">${esc(t)}</a></li>`).join('')}</ul></div></li>`).join('');
     const filtered = words.length || topic.value || picked.size;
     status.textContent = filtered ? `${hits.length} of ${posts.length} ${posts.length === 1 ? 'item' : 'items'} shown` : `${posts.length} ${posts.length === 1 ? 'item' : 'items'}`;

@@ -35,12 +35,12 @@ parts:
     folder: 0-toolkit
     summary: The mathematics the course uses, each piece introduced where it is needed. Dip in when a lesson points here.
     lessons:
-      - {id: F01, title: "Complex numbers and phase", level: L0, minutes: 30}
-      - {id: F02, title: "Vectors and Dirac notation", level: L0, minutes: 40}
-      - {id: F03, title: "Matrices, unitary and Hermitian operators", level: L0, minutes: 45}
-      - {id: F04, title: "Tensor products", level: L0, minutes: 40}
-      - {id: F05, title: "Probability for measurement", level: L0, minutes: 30}
-      - {id: F06, title: "Reversible classical computing", level: L0, minutes: 30}
+      - {id: F01, title: "Complex numbers and phase", level: L0, minutes: 45}
+      - {id: F02, title: "Vectors and Dirac notation", level: L0, minutes: 50}
+      - {id: F03, title: "Matrices, unitary and Hermitian operators", level: L0, minutes: 60}
+      - {id: F04, title: "Tensor products", level: L0, minutes: 50}
+      - {id: F05, title: "Probability for measurement", level: L0, minutes: 45}
+      - {id: F06, title: "Reversible classical computing", level: L0, minutes: 45}
   - num: 1
     title: Qubits and circuits
     folder: 1-qubits-and-circuits

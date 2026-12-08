@@ -82,6 +82,7 @@ BLOCKS = {"definition": "Definition", "result": "Key result", "example": "Worked
           "pitfall": "Pitfall", "try": "Try it", "lab": "In the lab", "exercise": "Exercise",
           "aside": "Aside", "solution": "Solution", "refresher": "Refresher"}
 FOLDED = {"solution", "refresher"}
+SEARCHABLE = {"definition", "result", "example", "pitfall", "lab", "aside"}
 
 
 def protect_math(text):
@@ -114,21 +115,30 @@ def inline_md(text):
     return restore_math(html, store)
 
 
-def expand_blocks(text, src="lesson"):
-    """Turn ::: kind Title ... ::: fences into styled boxes. Solutions and refreshers fold."""
-    out, stack = [], []
+def expand_blocks(text, src="lesson", boxes=None):
+    """Turn ::: kind Title ... ::: fences into styled boxes. Solutions and refreshers fold.
+    Titled boxes get an id, and are listed in boxes (when given) so search can link to them."""
+    out, stack, used = [], [], set()
     for n, line in enumerate(text.split("\n"), 1):
         m = BLOCK_OPEN.match(line)
         if m and m.group(1) in BLOCKS:
             kind, title = m.group(1), m.group(2)
-            head = f'<span class="box-k">{BLOCKS[kind]}</span>'
+            head, ident = f'<span class="box-k">{BLOCKS[kind]}</span>', ""
             if title:
                 head += f' <span class="box-t">{inline_md(title)}</span>'
+                base_id = "b-" + slugify(plain_text(inline_md(title)))
+                box_id, k = base_id, 2
+                while box_id in used:
+                    box_id, k = f"{base_id}-{k}", k + 1
+                used.add(box_id)
+                ident = f' id="{box_id}"'
+                if boxes is not None and kind in SEARCHABLE:
+                    boxes.append({"id": box_id, "name": plain_text(inline_md(title)), "kind": BLOCKS[kind]})
             if kind in FOLDED:
-                out += ["", f'<details class="box {kind}" markdown="1">', f"<summary>{head}</summary>", ""]
+                out += ["", f'<details class="box {kind}"{ident} markdown="1">', f"<summary>{head}</summary>", ""]
                 stack.append("</details>")
             else:
-                out += ["", f'<div class="box {kind}" markdown="1">', f'<p class="box-h">{head}</p>', ""]
+                out += ["", f'<div class="box {kind}"{ident} markdown="1">', f'<p class="box-h">{head}</p>', ""]
                 stack.append("</div>")
         elif line.strip() == ":::":
             if not stack:
@@ -141,11 +151,11 @@ def expand_blocks(text, src="lesson"):
     return "\n".join(out)
 
 
-def render_markdown(body, math=False, src=""):
+def render_markdown(body, math=False, src="", boxes=None):
     store = []
     if math:
         body, store = protect_math(body)
-        body = expand_blocks(body, src)
+        body = expand_blocks(body, src, boxes)
     md = markdown.Markdown(
         extensions=["extra", "toc", "sane_lists", "smarty"],
         extension_configs={"toc": {"toc_depth": "2-2"}},
@@ -285,7 +295,8 @@ def load_learn(posts, drafts=False):
                    "minutes": entry.get("minutes"), "num": f"{part['num']}.{i}", "part": part, "url": None}
             if les["id"] in written:
                 src, meta, body = written.pop(les["id"])
-                html, toc = render_markdown(body, math=True, src=str(src))
+                boxes = []
+                html, toc = render_markdown(body, math=True, src=str(src), boxes=boxes)
                 slug = meta.get("slug") or slugify(meta.get("title", les["title"]))
                 reading = []
                 for r in meta.get("reading") or []:
@@ -309,6 +320,8 @@ def load_learn(posts, drafts=False):
                     "posts": [post_by_slug[s] for s in meta.get("posts") or [] if s in post_by_slug],
                     "styles": meta.get("styles") or [], "scripts": meta.get("scripts") or [],
                     "text": plain_text(html)[:600],
+                    "sections": [[t["name"], "#" + t["id"]] for t in toc]
+                                + [[f'{x["kind"]}: {x["name"]}', "#" + x["id"]] for x in boxes],
                 })
             les["level_name"] = LEVELS.get(les["level"], les["level"])
             items.append(les)
@@ -330,6 +343,8 @@ def load_learn(posts, drafts=False):
     for path in course.get("paths", []):
         path["items"] = [by_id[x] for x in path["lessons"]]
         path["minutes"] = sum(x.get("minutes") or 0 for x in path["items"])
+        path["live"] = [x for x in path["items"] if x["url"]]
+        path["live_minutes"] = sum(x.get("minutes") or 0 for x in path["live"])
     course["lessons"] = lessons
     course["live"] = [x for x in lessons if x["url"]]
     course["start"] = next((x for x in course["live"] if x["id"] == course.get("start")), course["live"][0] if course["live"] else None)
@@ -414,7 +429,9 @@ def build(url_override=None, drafts=False, serve=False):
     if learn:
         index += [{"title": f"{x['num']} {x['title']}", "dek": x.get("dek", ""), "url": base + x["url"],
                    "date": "", "dateText": f"Lesson {x['num']}", "topic": "Learn", "tags": [],
-                   "text": x["text"], "kind": "lesson"} for x in learn["live"] if not x["draft"]]
+                   "text": x["text"], "sections": x.get("sections", []),
+                   "keywords": x.get("keywords") or [], "kind": "lesson"}
+                  for x in learn["live"] if not x["draft"]]
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     write("/feed.xml", "feed.xml")
     write("/sitemap.xml", "sitemap.xml")

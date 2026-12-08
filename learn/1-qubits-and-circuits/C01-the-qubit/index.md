@@ -115,7 +115,7 @@ A complex number $z = a + ib$ has a real part $a$, an imaginary part $b$, and $i
 
 Euler's formula, $e^{i\varphi} = \cos\varphi + i\sin\varphi$, is the arrow of length 1 at angle $\varphi$. Multiplying any number by $e^{i\varphi}$ rotates its arrow by $\varphi$ and keeps its length, which is why $|e^{i\varphi} z| = |z|$. Two cases worth remembering: $e^{i\pi} = -1$ is a half-turn, and $e^{i\pi/2} = i$ is a quarter-turn.
 
-Toolkit lesson 0.1 covers this properly.
+[Lesson 0.1](/learn/complex-numbers-and-phase/) covers this properly, and [Lesson 0.2](/learn/vectors-and-dirac-notation/) does the same for kets and inner products.
 :::
 
 ## Recording the path brings the coin back

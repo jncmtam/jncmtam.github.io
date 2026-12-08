@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% set active = 'search' %}
+{% set meta_desc = 'Search posts on ' ~ site.title ~ ' by word, topic or tag.' %}
+{% block main %}
+<section class="wrap page-hd">
+  <h1>Search</h1>
+  <form class="search" id="search" role="search" data-index="{{ u('/search.json') }}">
+    <label class="sr" for="q">Search posts</label>
+    <input id="q" name="q" type="search" placeholder="Search titles, summaries and text" autocomplete="off">
+    <label class="sr" for="topic">Topic</label>
+    <select id="topic" name="topic">
+      <option value="">All topics</option>
+      {% for t in topics if t.posts %}<option value="{{ t.name }}">{{ t.name }}</option>{% endfor %}
+    </select>
+  </form>
+  {% if tags %}
+  <div class="chips" id="chips" aria-label="Filter by tag">
+    {% for t in tags %}<button type="button" data-tag="{{ t.name }}" aria-pressed="false">{{ t.name }}</button>{% endfor %}
+  </div>
+  {% endif %}
+</section>
+<section class="wrap narrow">
+  <p class="count" id="status" aria-live="polite"></p>
+  <ol class="plist" id="results"></ol>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ u('/assets/js/search.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,62 @@
+# Bibliography for the Learn course. Lessons cite these by key under reading:.
+# Before citing a new source, open its link and check it is still there.
+
+feynman-iii:
+  source: "Feynman, Leighton and Sands, The Feynman Lectures on Physics, Vol. III"
+  org: Caltech
+  url: https://www.feynmanlectures.caltech.edu/III_01.html
+  free: true
+
+mit-8370-1x:
+  source: "MIT 8.370.1x, Quantum Information Science I, Part 1 (Chuang, Harrow, Shor)"
+  org: MIT
+  url: https://openlearninglibrary.mit.edu/courses/course-v1:MITx+8.370.1x+1T2018/about
+  free: true
+
+watrous-basics:
+  source: "John Watrous, Basics of Quantum Information"
+  org: IBM Quantum Learning
+  url: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/introduction
+  free: true
+
+dewolf-notes:
+  source: "Ronald de Wolf, Quantum Computing: Lecture Notes"
+  org: QuSoft, University of Amsterdam
+  url: https://arxiv.org/abs/1907.09415
+  free: true
+
+nielsen-chuang:
+  source: "Nielsen and Chuang, Quantum Computation and Quantum Information"
+  org: Cambridge University Press
+  url: ""
+  free: false
+
+grangier-1986:
+  source: "Grangier, Roger and Aspect, Experimental evidence for a photon anticorrelation effect on a beam splitter, Europhysics Letters 1, 173 (1986)"
+  org: Institut d'Optique, Orsay
+  url: ""
+  free: false
+
+feynman-iii-6:
+  source: "Feynman, Leighton and Sands, The Feynman Lectures on Physics, Vol. III"
+  org: Caltech
+  url: https://www.feynmanlectures.caltech.edu/III_06.html
+  free: true
+
+rauch-1975:
+  source: "Rauch, Zeilinger, Badurek, Wilfing, Bauspiess and Bonse, Verification of coherent spinor rotation of fermions, Physics Letters A 54, 425 (1975)"
+  org: Atominstitut, Vienna
+  url: https://doi.org/10.1016/0375-9601(75)90798-7
+  free: false
+
+werner-1975:
+  source: "Werner, Colella, Overhauser and Eagen, Observation of the phase shift of a neutron due to precession in a magnetic field, Physical Review Letters 35, 1053 (1975)"
+  org: American Physical Society
+  url: https://doi.org/10.1103/PhysRevLett.35.1053
+  free: false
+
+bloch-1946:
+  source: "Felix Bloch, Nuclear induction, Physical Review 70, 460 (1946)"
+  org: American Physical Society
+  url: https://doi.org/10.1103/PhysRev.70.460
+  free: false

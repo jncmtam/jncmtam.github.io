@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set active = 'learn' %}
+{% set meta_title = learn.title ~ ' | ' ~ site.title %}
+{% set meta_desc = learn.dek %}
+{% set meta_image = abs(learn.start.url ~ learn.start.image) if learn.start and learn.start.image else '' %}
+{% block head %}
+<link rel="stylesheet" href="{{ u('/assets/learn/learn.css') }}">
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Course", "name": learn.title, "description": learn.dek, "isAccessibleForFree": true, "inLanguage": "en", "provider": {"@type": "Organization", "name": site.title, "url": abs('/')}}|tojson }}</script>
+{% endblock %}
+{% block main %}
+<section class="wrap course-hd">
+  <p class="kicker">{{ learn.kicker }}</p>
+  <h1>{{ learn.title }}</h1>
+  <p class="dek">{{ learn.dek }}</p>
+  {% if learn.start %}
+  <p class="course-cta">
+    <a class="btn" href="{{ u(learn.start.url) }}">Start with Lesson {{ learn.start.num }}: {{ learn.start.title }}</a>
+    <span class="progress-note" data-progress-of="{{ learn.live|map(attribute='id')|join(',') }}"></span>
+  </p>
+  {% endif %}
+  <dl class="course-facts">
+    <div><dt>{{ learn.parts|length }} parts</dt><dd>from one experiment to research-level error correction</dd></div>
+    <div><dt>{{ learn.live|length }} of {{ learn.lessons|length }}</dt><dd>lessons published; new ones arrive part by part</dd></div>
+    <div><dt>Free</dt><dd>no account needed; your progress stays in this browser</dd></div>
+  </dl>
+</section>
+
+<section class="wrap paths" aria-labelledby="paths-h">
+  <h2 class="sec-h" id="paths-h">Choose a route</h2>
+  <div class="path-grid">
+    {% for p in learn.paths %}
+    <div class="path">
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.who }}</p>
+      <p class="path-n">{{ p['items']|length }} lessons · about {{ ((p.minutes or 0) / 60)|round|int }} hours</p>
+      <p class="path-ids">{% for x in p['items'] %}{% if x.url %}<a href="{{ u(x.url) }}">{{ x.num }}</a>{% else %}<span>{{ x.num }}</span>{% endif %}{% endfor %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap syllabus" aria-labelledby="syl-h">
+  <h2 class="sec-h" id="syl-h">Syllabus</h2>
+  {% for part in learn.parts %}
+  <section class="part" id="{{ part.slug }}">
+    <header class="part-hd">
+      <p class="part-num">Part {{ part.num }}</p>
+      <h3>{{ part.title }}</h3>
+      <p>{{ part.summary }}</p>
+      <p class="count">{{ part.live }} of {{ part['items']|length }} published</p>
+    </header>
+    <ol class="lessons">
+      {% for x in part['items'] %}
+      <li class="lrow{% if not x.url %} soon{% endif %}" data-lesson="{{ x.id }}">
+        <span class="lnum">{{ x.num }}</span>
+        {% if x.url %}<a class="lt" href="{{ u(x.url) }}">{{ x.title }}</a>{% else %}<span class="lt">{{ x.title }}</span>{% endif %}
+        <span class="lmeta">{{ x.level_name }}{% if x.minutes %} · {{ x.minutes }} min{% endif %}</span>
+        <span class="lstate">{% if x.url %}<span class="done-mark">Done</span>{% else %}Coming{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</section>
+
+<section class="wrap mapped">
+  <h2 class="sec-h">How the course is built</h2>
+  <p>{{ learn.mapped }}</p>
+</section>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ u('/assets/learn/learn.js') }}"></script>{% endblock %}

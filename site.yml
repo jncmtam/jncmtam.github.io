@@ -1,0 +1,34 @@
+# QURA LAB site settings
+title: QURA LAB
+tagline: Research Insights
+description: Close readings of new results in quantum computing. What a result shows, what it does not, and why it matters.
+language: en
+author: QURA LAB editorial desk
+
+# Full address of the site. On GitHub these two are filled in automatically
+# when the site is built, so you can leave them empty.
+url: ""
+baseurl: ""
+
+# How many posts the home page lists under "Latest"
+home_posts: 12
+
+# Links shown in the footer. Leave a value empty to hide it.
+social:
+  facebook: ""
+  email: ""
+  github: ""
+
+# Topics are the main sections of the site. Every post has exactly one topic
+# (topic: in the post) and any number of tags. Add, rename or reorder topics here.
+topics:
+  - name: Error correction
+    description: Codes, decoders and the classical machinery that keeps qubits honest.
+  - name: Quantum hardware
+    description: Qubit platforms, processors and the engineering behind them.
+  - name: Algorithms & software
+    description: What quantum computers are for, and the tools used to program them.
+  - name: Industry & policy
+    description: Companies, funding, alliances and the politics around the field.
+  - name: Explainers
+    description: Core ideas in quantum computing, one at a time.

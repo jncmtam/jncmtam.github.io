@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set active = 'topics' %}
+{% set meta_desc = 'The topics covered by ' ~ site.title ~ '.' %}
+{% block main %}
+<section class="wrap page-hd">
+  <h1>Topics</h1>
+  <p class="dek">Every post sits in one topic. Tags cut across them.</p>
+</section>
+<section class="wrap topic-grid">
+  {% for t in topics %}
+  <article class="tcard">
+    <h2><a href="{{ u('/topics/' ~ t.slug ~ '/') }}">{{ t.name }}</a></h2>
+    {% if t.description %}<p>{{ t.description }}</p>{% endif %}
+    <p class="count">{{ t.posts|length }} post{{ '' if t.posts|length == 1 else 's' }}</p>
+    {% if t.posts %}<ul>{% for p in t.posts[:3] %}<li><a href="{{ u(p.url) }}">{{ p.title }}</a></li>{% endfor %}</ul>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

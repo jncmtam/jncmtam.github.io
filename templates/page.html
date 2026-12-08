@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% set active = path.strip('/') %}
+{% set meta_desc = dek %}
+{% block main %}
+<section class="wrap page-hd">
+  <h1>{{ title }}</h1>
+  {% if dek %}<p class="dek">{{ dek }}</p>{% endif %}
+</section>
+<div class="prose">
+{{ content|safe }}
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="{{ site.language or 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set mt = meta_title if meta_title is defined else ((title ~ ' | ' ~ site.title) if title is defined else (site.title ~ ' | ' ~ site.tagline)) %}
+{% set md = meta_desc if meta_desc is defined and meta_desc else site.description %}
+{% set mi = meta_image if meta_image is defined and meta_image else abs('/assets/img/og-default.png') %}
+<title>{{ mt }}</title>
+<meta name="description" content="{{ md }}">
+<link rel="canonical" href="{{ abs(path) }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ meta_og if meta_og is defined else mt }}">
+<meta property="og:description" content="{{ md }}">
+<meta property="og:type" content="{{ meta_type if meta_type is defined else 'website' }}">
+<meta property="og:url" content="{{ abs(path) }}">
+<meta property="og:image" content="{{ mi }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ u('/feed.xml') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="{{ u('/assets/css/site.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-hd">
+  <div class="wrap hd">
+    <a class="brand" href="{{ u('/') }}" aria-label="{{ site.title }} home">
+      <picture>
+        <source srcset="{{ u('/assets/img/logo-white.png') }}" media="(prefers-color-scheme: dark)">
+        <img src="{{ u('/assets/img/logo-black.png') }}" alt="{{ site.title }}" width="135" height="30">
+      </picture>
+      <span class="brand-sub">{{ site.tagline }}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {% set a = active if active is defined else '' %}
+      {% if learn %}<a href="{{ u('/learn/') }}"{% if a == 'learn' %} aria-current="page"{% endif %}>Learn</a>{% endif %}
+      <a href="{{ u('/topics/') }}"{% if a == 'topics' %} aria-current="page"{% endif %}>Topics</a>
+      <a href="{{ u('/tags/') }}"{% if a == 'tags' %} aria-current="page"{% endif %}>Tags</a>
+      <a href="{{ u('/archive/') }}"{% if a == 'archive' %} aria-current="page"{% endif %}>Archive</a>
+      <a href="{{ u('/about/') }}"{% if a == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a class="nav-search" href="{{ u('/search/') }}"{% if a == 'search' %} aria-current="page"{% endif %}>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Search</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-ft">
+  <div class="wrap ft">
+    <div>
+      <picture>
+        <source srcset="{{ u('/assets/img/logo-white.png') }}" media="(prefers-color-scheme: dark)">
+        <img src="{{ u('/assets/img/logo-black.png') }}" alt="{{ site.title }}" width="108" height="24">
+      </picture>
+      <p>{{ site.description }}</p>
+    </div>
+    <nav class="ft-links" aria-label="Footer">
+      {% if learn %}<a href="{{ u('/learn/') }}">Learn</a>{% endif %}
+      <a href="{{ u('/topics/') }}">Topics</a>
+      <a href="{{ u('/archive/') }}">Archive</a>
+      <a href="{{ u('/feed.xml') }}">RSS</a>
+      {% if site.social.facebook %}<a href="{{ site.social.facebook }}" rel="me">Facebook</a>{% endif %}
+      {% if site.social.github %}<a href="{{ site.social.github }}" rel="me">GitHub</a>{% endif %}
+      {% if site.social.email %}<a href="mailto:{{ site.social.email }}">{{ site.social.email }}</a>{% endif %}
+    </nav>
+    <p class="copy">© {{ site.year }} {{ site.title }}</p>
+  </div>
+</footer>
+<script src="{{ u('/assets/js/site.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

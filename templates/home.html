@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set active = 'home' %}
+{% block main %}
+{% if featured %}
+<section class="wrap lead{% if featured.cover %} has-img{% endif %}">
+  <div class="lead-text">
+    <a class="topic" href="{{ u('/topics/' ~ featured.topic.slug ~ '/') }}">{{ featured.topic.name }}</a>
+    <h1><a href="{{ u(featured.url) }}">{{ featured.title }}</a></h1>
+    {% if featured.dek %}<p class="dek">{{ featured.dek }}</p>{% endif %}
+    <p class="meta"><time datetime="{{ featured.date|iso }}">{{ featured.date|fdate }}</time><span>{{ featured.minutes }} min read</span></p>
+    <a class="btn" href="{{ u(featured.url) }}">Read the insight</a>
+  </div>
+  {% if featured.cover %}<a class="lead-img" href="{{ u(featured.url) }}" tabindex="-1" aria-hidden="true"><img src="{{ u(featured.url ~ featured.cover) }}" alt="" width="1200" height="630"></a>{% endif %}
+</section>
+{% else %}
+<section class="wrap lead"><div class="lead-text"><h1>{{ site.tagline }}</h1><p class="dek">The first post is on its way.</p></div></section>
+{% endif %}
+<section class="wrap home-grid">
+  <div>
+    <h2 class="sec-h">Latest</h2>
+    {% if latest %}
+      {% set items = latest %}{% include "_list.html" %}
+      {% if more %}<p><a class="more" href="{{ u('/archive/') }}">All posts in the archive</a></p>{% endif %}
+    {% else %}
+      <p class="empty">The insight above is the first one. New posts will be listed here as they are published, and every post is also filed under its topic and tags.</p>
+    {% endif %}
+  </div>
+  <aside class="side">
+    {% if learn and learn.start %}
+    <a class="learn-promo" href="{{ u(learn.start.url) }}">
+      <span class="lp-k">{{ learn.kicker }} · Lesson {{ learn.start.num }}</span>
+      <span class="lp-t">{% if learn.start.headline %}<i>{{ learn.start.headline[0] }}</i> {{ learn.start.headline[1] }}{% else %}{{ learn.start.title }}{% endif %}</span>
+      <span class="lp-d">{{ learn.title }}. Free, interactive, from first principles.</span>
+    </a>
+    {% endif %}
+    <h2 class="sec-h">Topics</h2>
+    <ul class="topic-list">
+      {% for t in topics %}
+      <li{% if not t.posts %} class="none"{% endif %}><a href="{{ u('/topics/' ~ t.slug ~ '/') }}"><span>{{ t.name }}</span>{% if t.posts %}<b>{{ t.posts|length }}</b>{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+    {% if tags %}
+    <h2 class="sec-h">Tags</h2>
+    {% set ptags = tags %}{% include "_tags.html" %}
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

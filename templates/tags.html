@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set active = 'tags' %}
+{% set meta_desc = 'All tags used on ' ~ site.title ~ '.' %}
+{% block main %}
+<section class="wrap page-hd">
+  <h1>Tags</h1>
+  <p class="dek">Companies, technologies and ideas, each linked to every post that mentions them.</p>
+</section>
+<section class="wrap">
+  {% if tags %}
+  <ul class="tag-index">
+    {% for t in tags|sort(attribute='name') %}
+    <li><a href="{{ u('/tags/' ~ t.slug ~ '/') }}"><span>{{ t.name }}</span><b>{{ t.posts|length }}</b></a></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="empty">No tags yet.</p>{% endif %}
+</section>
+{% endblock %}

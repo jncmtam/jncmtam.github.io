@@ -1,0 +1,1 @@
+{% if ptags %}<ul class="tags">{% for t in ptags %}<li><a href="{{ u('/tags/' ~ t.slug ~ '/') }}">{{ t.name }}</a></li>{% endfor %}</ul>{% endif %}

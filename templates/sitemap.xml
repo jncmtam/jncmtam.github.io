@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ abs('/') }}</loc></url>
+  {% for p in posts if not p.draft %}<url><loc>{{ abs(p.url) }}</loc><lastmod>{{ (p.updated or p.date)|iso }}</lastmod></url>
+  {% endfor %}
+  {% for t in topics if t.posts %}<url><loc>{{ abs('/topics/' ~ t.slug ~ '/') }}</loc></url>
+  {% endfor %}
+  {% if learn %}<url><loc>{{ abs('/learn/') }}</loc></url>
+  {% for x in learn.live if not x.draft %}<url><loc>{{ abs(x.url) }}</loc>{% if x.updated or x.date %}<lastmod>{{ (x.updated or x.date)|iso }}</lastmod>{% endif %}</url>
+  {% endfor %}{% endif %}
+  <url><loc>{{ abs('/about/') }}</loc></url>
+  <url><loc>{{ abs('/archive/') }}</loc></url>
+</urlset>

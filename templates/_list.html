@@ -1,0 +1,13 @@
+<ol class="plist">
+{% for p in items %}
+  <li class="prow">
+    <time datetime="{{ p.date|iso }}">{{ p.date|fdate }}</time>
+    <div>
+      <a class="topic" href="{{ u('/topics/' ~ p.topic.slug ~ '/') }}">{{ p.topic.name }}</a>
+      <h3><a href="{{ u(p.url) }}">{{ p.title }}</a>{% if p.draft %} <span class="draft">Draft</span>{% endif %}</h3>
+      {% if p.dek %}<p>{{ p.dek }}</p>{% endif %}
+      {% set ptags = p.tags %}{% include "_tags.html" %}
+    </div>
+  </li>
+{% endfor %}
+</ol>

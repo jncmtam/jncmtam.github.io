@@ -1,0 +1,18 @@
+# Build output and local tools
+_site/
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+
+# Internal notes stay on this machine. Site content lives in posts/, pages/ and learn/,
+# so every Markdown file at the top level is a private document (plans, style guide, how-tos).
+/*.md
+/notes/
+/drafts/
+
+# Design sources and exports are kept outside the site
+*.psd
+*.psb
+*.ai
+*.jsx

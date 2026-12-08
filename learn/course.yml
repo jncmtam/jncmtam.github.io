@@ -1,0 +1,158 @@
+# The full syllabus of the Learn course.
+# Every lesson is listed here, written or not. A lesson goes live when its folder
+# learn/<part folder>/<ID>-<slug>/index.md exists (start one with: python build.py lesson C02).
+# Lesson numbers (1.1, 1.2 ...) come from the order below, so reordering renumbers them.
+
+title: Quantum Computing from First Principles
+kicker: Learn
+dek: >-
+  A free course that builds quantum computing from one experiment upwards, through
+  algorithms, error correction and hardware. Every lesson starts from something real,
+  lets you run the idea yourself, and maps to the syllabi of leading universities.
+start: C01
+
+mapped: >-
+  The order and depth of the course are checked against university syllabi and texts,
+  including MIT 8.370, Stanford CS 259Q and CS 269Q, EPFL CS-308, the Paris-Saclay and
+  IP Paris QMI master's, TU Delft's QuTech courses, John Watrous's course for IBM Quantum,
+  Ronald de Wolf's lecture notes and Nielsen and Chuang. The explanations, figures and
+  exercises are our own; each lesson lists where to read further.
+
+paths:
+  - name: Explorer
+    who: Curious readers with school algebra who want the real ideas, not the slogans.
+    lessons: [C01, C02, C03, C04, C05, C06, C07, C08, C09, A01, A06, K01, K03, H01]
+  - name: Builder
+    who: Engineers and students who want to write, run and reason about quantum programs.
+    lessons: [C01, C02, C03, C04, C05, C06, C08, C10, C11, C12, A01, A03, A04, A05, A06, A09, A12, I01, I04, E01, E02, E04, E07, H08, H09, P01, P02, P03, P05]
+  - name: Researcher
+    who: Readers heading for papers on algorithms, error correction or hardware.
+    lessons: [C01, C06, C09, C11, A03, A04, A05, A08, A12, I01, I02, I03, I04, I05, I06, I08, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, T01, T03, H09]
+
+parts:
+  - num: 0
+    title: Toolkit
+    folder: 0-toolkit
+    summary: The mathematics the course uses, each piece introduced where it is needed. Dip in when a lesson points here.
+    lessons:
+      - {id: F01, title: "Complex numbers and phase", level: L0, minutes: 30}
+      - {id: F02, title: "Vectors and Dirac notation", level: L0, minutes: 40}
+      - {id: F03, title: "Matrices, unitary and Hermitian operators", level: L0, minutes: 45}
+      - {id: F04, title: "Tensor products", level: L0, minutes: 40}
+      - {id: F05, title: "Probability for measurement", level: L0, minutes: 30}
+      - {id: F06, title: "Reversible classical computing", level: L0, minutes: 30}
+  - num: 1
+    title: Qubits and circuits
+    folder: 1-qubits-and-circuits
+    summary: What a qubit is, how gates move it, how entanglement links qubits, and how circuits are read and simulated.
+    lessons:
+      - {id: C01, title: "The qubit", level: L1, minutes: 45}
+      - {id: C02, title: "The Bloch sphere", level: L1, minutes: 40}
+      - {id: C03, title: "Measurement and bases", level: L1, minutes: 40}
+      - {id: C04, title: "Single-qubit gates", level: L1, minutes: 50}
+      - {id: C05, title: "Many qubits and CNOT", level: L1, minutes: 50}
+      - {id: C06, title: "Entanglement and Bell states", level: L1, minutes: 45}
+      - {id: C07, title: "The no-cloning theorem", level: L1, minutes: 30}
+      - {id: C08, title: "Teleportation and superdense coding", level: L1, minutes: 50}
+      - {id: C09, title: "Bell inequalities and the CHSH game", level: L1, minutes: 45}
+      - {id: C10, title: "Universal gate sets", level: L1, minutes: 40}
+      - {id: C11, title: "Mid-circuit measurement and feed-forward", level: L1, minutes: 40}
+      - {id: C12, title: "Simulating qubits on a classical computer", level: L1, minutes: 35}
+  - num: 2
+    title: Quantum algorithms
+    folder: 2-algorithms
+    summary: Where the speed-ups come from, from the first oracle problems to Shor, Grover, simulation and variational methods, and where they stop.
+    lessons:
+      - {id: A01, title: "Oracles and the Deutsch–Jozsa algorithm", level: L1, minutes: 45}
+      - {id: A02, title: "Bernstein–Vazirani and Simon", level: L1, minutes: 50}
+      - {id: A03, title: "The quantum Fourier transform", level: L2, minutes: 60}
+      - {id: A04, title: "Phase estimation", level: L2, minutes: 60}
+      - {id: A05, title: "Shor's algorithm", level: L2, minutes: 75}
+      - {id: A06, title: "Grover search and amplitude amplification", level: L1, minutes: 60}
+      - {id: A07, title: "What quantum computers cannot speed up", level: L2, minutes: 40}
+      - {id: A08, title: "Hamiltonian simulation", level: L2, minutes: 60}
+      - {id: A09, title: "Variational algorithms: VQE and QAOA", level: L2, minutes: 60}
+      - {id: A10, title: "Quantum linear algebra and its fine print", level: L2, minutes: 50}
+      - {id: A11, title: "Quantum walks", level: L2, minutes: 45}
+      - {id: A12, title: "Resource estimation", level: L2, minutes: 45}
+  - num: 3
+    title: Quantum information
+    folder: 3-quantum-information
+    summary: Mixed states, noise, channels and entropy, the language for real, imperfect quantum systems.
+    lessons:
+      - {id: I01, title: "Density matrices and mixed states", level: L2, minutes: 50}
+      - {id: I02, title: "Subsystems, partial trace and purification", level: L2, minutes: 50}
+      - {id: I03, title: "Quantum channels", level: L2, minutes: 60}
+      - {id: I04, title: "Noise and decoherence", level: L2, minutes: 50}
+      - {id: I05, title: "Trace distance and fidelity", level: L2, minutes: 40}
+      - {id: I06, title: "Von Neumann entropy", level: L2, minutes: 50}
+      - {id: I07, title: "The Holevo bound", level: L2, minutes: 40}
+      - {id: I08, title: "General measurements and state discrimination", level: L2, minutes: 45}
+      - {id: I09, title: "Measuring entanglement", level: L2, minutes: 45}
+  - num: 4
+    title: Error correction and fault tolerance
+    folder: 4-error-correction
+    summary: How fragile qubits become reliable ones, from the three-qubit code to surface codes, decoders, magic states and qLDPC codes.
+    lessons:
+      - {id: E01, title: "Why errors need correcting", level: L2, minutes: 35}
+      - {id: E02, title: "The three-qubit codes", level: L2, minutes: 45}
+      - {id: E03, title: "Shor's nine-qubit code", level: L2, minutes: 50}
+      - {id: E04, title: "The stabilizer formalism", level: L2, minutes: 60}
+      - {id: E05, title: "CSS codes and the Steane code", level: L2, minutes: 50}
+      - {id: E06, title: "The Clifford group and Gottesman–Knill", level: L2, minutes: 45}
+      - {id: E07, title: "Toric and surface codes", level: L2, minutes: 60}
+      - {id: E08, title: "Decoders and real-time decoding", level: L3, minutes: 60}
+      - {id: E09, title: "Thresholds", level: L3, minutes: 50}
+      - {id: E10, title: "Fault-tolerant gates", level: L3, minutes: 45}
+      - {id: E11, title: "Magic states and distillation", level: L3, minutes: 50}
+      - {id: E12, title: "Lattice surgery", level: L3, minutes: 50}
+      - {id: E13, title: "qLDPC codes", level: L3, minutes: 60}
+      - {id: E14, title: "Reading the error-correction experiments", level: L3, minutes: 60}
+  - num: 5
+    title: Hardware
+    folder: 5-hardware
+    summary: What a good qubit needs and how each platform tries to provide it, from transmons and ions to atoms, photons and spins.
+    lessons:
+      - {id: H01, title: "What makes a good qubit", level: L2, minutes: 35}
+      - {id: H02, title: "Superconducting qubits", level: L2, minutes: 50}
+      - {id: H03, title: "Trapped ions", level: L2, minutes: 50}
+      - {id: H04, title: "Neutral atoms", level: L2, minutes: 45}
+      - {id: H05, title: "Photonic qubits", level: L2, minutes: 45}
+      - {id: H06, title: "Spins in semiconductors and diamond", level: L2, minutes: 40}
+      - {id: H07, title: "Topological qubits", level: L2, minutes: 35}
+      - {id: H08, title: "Benchmarking a quantum computer", level: L2, minutes: 50}
+      - {id: H09, title: "The control stack", level: L2, minutes: 45}
+  - num: 6
+    title: Complexity and theory
+    folder: 6-complexity
+    summary: What quantum computers can and cannot do in principle, and how claims of quantum advantage are tested.
+    lessons:
+      - {id: T01, title: "BQP and its neighbours", level: L2, minutes: 45}
+      - {id: T02, title: "Query complexity and lower bounds", level: L3, minutes: 60}
+      - {id: T03, title: "Quantum advantage experiments", level: L2, minutes: 50}
+      - {id: T04, title: "QMA and the local Hamiltonian problem", level: L3, minutes: 50}
+      - {id: T05, title: "Dequantization", level: L3, minutes: 40}
+      - {id: T06, title: "Other models: measurement-based, adiabatic, annealing", level: L2, minutes: 50}
+  - num: 7
+    title: Cryptography and networks
+    folder: 7-crypto-networks
+    summary: Quantum key distribution, the real threat to today's encryption, post-quantum cryptography and quantum networks.
+    lessons:
+      - {id: K01, title: "The BB84 protocol", level: L1, minutes: 45}
+      - {id: K02, title: "Entanglement-based key distribution", level: L2, minutes: 45}
+      - {id: K03, title: "Shor versus RSA: the real timeline", level: L1, minutes: 35}
+      - {id: K04, title: "Post-quantum cryptography", level: L1, minutes: 40}
+      - {id: K05, title: "Quantum networks and repeaters", level: L2, minutes: 45}
+      - {id: K06, title: "Blind and verifiable quantum computing", level: L2, minutes: 40}
+  - num: 8
+    title: Practice
+    folder: 8-practice
+    summary: Writing, compiling and running quantum programs on simulators and real machines.
+    lessons:
+      - {id: P01, title: "Your first circuits in code", level: L1, minutes: 45}
+      - {id: P02, title: "Compiling for real hardware", level: L1, minutes: 45}
+      - {id: P03, title: "Error mitigation", level: L2, minutes: 50}
+      - {id: P04, title: "Hybrid quantum-classical loops", level: L2, minutes: 50}
+      - {id: P05, title: "Running on a real machine", level: L1, minutes: 50}
+      - {id: P06, title: "High-performance simulation", level: L2, minutes: 45}
+      - {id: P07, title: "Capstone project", level: L2, minutes: 240}

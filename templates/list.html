@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set active = 'topics' if kind == 'Topic' else 'tags' %}
+{% set meta_desc = intro or (kind ~ ': ' ~ title ~ '. Posts from ' ~ site.title ~ '.') %}
+{% block main %}
+<section class="wrap page-hd">
+  <p class="crumb"><a href="{{ u('/topics/' if kind == 'Topic' else '/tags/') }}">{{ 'All topics' if kind == 'Topic' else 'All tags' }}</a></p>
+  <h1>{{ title }}</h1>
+  {% if intro %}<p class="dek">{{ intro }}</p>{% endif %}
+  <p class="count">{{ items|length }} post{{ '' if items|length == 1 else 's' }}</p>
+</section>
+<section class="wrap narrow">
+  {% if items %}{% include "_list.html" %}{% else %}<p class="empty">Nothing here yet. Posts filed under this {{ kind|lower }} will appear here.</p>{% endif %}
+</section>
+{% endblock %}

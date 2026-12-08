@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set meta_title = post.title ~ ' | ' ~ site.title %}
+{% set meta_og = post.title %}
+{% set meta_desc = post.dek or post.excerpt[:160] %}
+{% set meta_image = abs(post.url ~ post.image) if post.image else '' %}
+{% set meta_type = 'article' %}
+{% block head %}
+<meta property="article:published_time" content="{{ post.date|iso }}">
+{% for t in post.tags %}<meta property="article:tag" content="{{ t.name }}">
+{% endfor %}
+{% for s in post.styles %}<link rel="stylesheet" href="{{ u(post.url ~ s) }}">
+{% endfor %}
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Article", "headline": post.title, "description": post.dek, "datePublished": post.date|iso, "author": {"@type": "Organization", "name": post.author}, "publisher": {"@type": "Organization", "name": site.title}, "keywords": post.tags|map(attribute='name')|join(', '), "mainEntityOfPage": abs(post.url)}|tojson }}</script>
+{% endblock %}
+{% block main %}
+<article class="post">
+  <header class="wrap post-hd">
+    <a class="topic" href="{{ u('/topics/' ~ post.topic.slug ~ '/') }}">{{ post.topic.name }}</a>
+    <h1>{{ post.title }}</h1>
+    {% if post.dek %}<p class="dek">{{ post.dek }}</p>{% endif %}
+    <p class="meta"><span>By {{ post.author }}</span><time datetime="{{ post.date|iso }}">{{ post.date|fdate }}</time><span>{{ post.minutes }} min read</span>{% if post.updated %}<span>Updated {{ post.updated|fdate }}</span>{% endif %}</p>
+    {% if post.draft %}<p class="draft">Draft. Visible in local preview only.</p>{% endif %}
+  </header>
+  {% if post.toc %}
+  <nav class="wrap toc" aria-label="In this article">
+    <span>In this article</span>
+    {% for h in post.toc %}<a href="#{{ h.id }}">{{ h.name }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  <div class="prose">
+{{ post.content|safe }}
+  </div>
+  <footer class="wrap post-ft">
+    <div class="filed">
+      <span>Filed under</span>
+      <a class="topic" href="{{ u('/topics/' ~ post.topic.slug ~ '/') }}">{{ post.topic.name }}</a>
+      {% set ptags = post.tags %}{% include "_tags.html" %}
+    </div>
+    <div class="share">
+      <span>Share</span>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ abs(post.url)|urlencode }}" rel="noopener" target="_blank">Facebook</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ abs(post.url)|urlencode }}" rel="noopener" target="_blank">LinkedIn</a>
+      <a href="https://x.com/intent/post?url={{ abs(post.url)|urlencode }}&amp;text={{ post.title|urlencode }}" rel="noopener" target="_blank">X</a>
+      <button type="button" class="copy" data-copy="{{ abs(post.url) }}">Copy link</button>
+    </div>
+    {% if post.older or post.newer %}
+    <nav class="pn" aria-label="More posts">
+      {% if post.older %}<a href="{{ u(post.older.url) }}"><span>Older</span>{{ post.older.title }}</a>{% else %}<span></span>{% endif %}
+      {% if post.newer %}<a class="nx" href="{{ u(post.newer.url) }}"><span>Newer</span>{{ post.newer.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% if post.related %}
+    <section class="related">
+      <h2 class="sec-h">Related</h2>
+      {% set items = post.related %}{% include "_list.html" %}
+    </section>
+    {% endif %}
+  </footer>
+</article>
+{% endblock %}
+{% block scripts %}{% for s in post.scripts %}<script src="{{ u(post.url ~ s) }}" defer></script>
+{% endfor %}{% endblock %}

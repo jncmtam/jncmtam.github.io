@@ -25,6 +25,37 @@
   </dl>
 </section>
 
+{% if learn.map %}
+{# The course map. map.js draws it from the JSON below; the syllabus further down lists the same lessons as plain links. #}
+<section class="wrap cmap" aria-labelledby="cmap-h" data-cmap data-base="{{ u('') }}">
+  <header class="cm-hd">
+    <div>
+      <h2 class="sec-h" id="cmap-h">Course map</h2>
+      <p class="cm-dek">The toolkit sits at the centre, Part 1 circles it like a shell, and the seven fields it opens orbit outside. Point at a lesson to see what it builds on and what it leads to. Click a part to look inside.</p>
+    </div>
+    <div class="cm-tools">
+      <div class="cm-routes" role="group" aria-label="Trace a route on the map">
+        {% for p in learn.paths %}<button type="button" data-route="{{ loop.index0 }}" aria-pressed="false">{{ p.name }}</button>{% endfor %}
+      </div>
+      <div class="cm-find">
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" placeholder="Find a concept" aria-label="Find a concept or lesson on the map" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cm-results">
+        <ul class="cm-results" id="cm-results" role="listbox" hidden></ul>
+      </div>
+    </div>
+  </header>
+  <div class="cm-body">
+    <div class="cm-stage">
+      <svg class="cm-svg" aria-hidden="true"></svg>
+      <button type="button" class="cm-back" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 3L5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Whole map</button>
+      <div class="cm-tip" hidden></div>
+    </div>
+    <aside class="cm-card" aria-live="polite"></aside>
+  </div>
+  <script type="application/json" id="cmap-data">{{ learn.map|tojson }}</script>
+</section>
+{% endif %}
+
 <section class="wrap paths" aria-labelledby="paths-h">
   <h2 class="sec-h" id="paths-h">Choose a route</h2>
   <div class="path-grid">
@@ -73,4 +104,5 @@
   <p>{{ learn.mapped }}</p>
 </section>
 {% endblock %}
-{% block scripts %}<script type="module" src="{{ u('/assets/learn/learn.js') }}"></script>{% endblock %}
+{% block scripts %}<script type="module" src="{{ u('/assets/learn/learn.js') }}"></script>
+{% if learn.map %}<script type="module" src="{{ u('/assets/learn/map.js') }}"></script>{% endif %}{% endblock %}

@@ -349,7 +349,56 @@ def load_learn(posts, drafts=False):
     course["lessons"] = lessons
     course["live"] = [x for x in lessons if x["url"]]
     course["start"] = next((x for x in course["live"] if x["id"] == course.get("start")), course["live"][0] if course["live"] else None)
+    course["map"] = load_map(course, by_id)
     return course
+
+
+def load_map(course, by_id):
+    """The data for the course map on the Learn page, from learn/map.yml and the lessons themselves."""
+    src = LEARN / "map.yml"
+    if not src.exists():
+        return None
+    data = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
+    entries = data.get("lessons") or {}
+    unknown = [k for k in entries if k not in by_id]
+    if unknown:
+        sys.exit(f"learn/map.yml: unknown lesson {', '.join(unknown)}")
+    lessons = {}
+    for les in course["lessons"]:
+        entry = entries.get(les["id"]) or {}
+        needs = les.get("prereqs") if les["url"] else entry.get("needs")
+        needs = list(needs or [])
+        bad = [p for p in needs if p not in by_id]
+        if bad:
+            sys.exit(f"learn/map.yml: {les['id']} needs unknown lesson {', '.join(bad)}")
+        anchors = {t["id"] for t in les.get("toc") or []}
+        concepts = []
+        for c in entry.get("concepts") or []:
+            name, _, anchor = str(c).partition("#")
+            if anchor:
+                if not les["url"]:
+                    sys.exit(f"learn/map.yml: {les['id']} is not written yet, so '{c}' cannot point at a section")
+                if anchor not in anchors:
+                    sys.exit(f"learn/map.yml: {les['id']} has no section #{anchor}")
+            concepts.append([name.strip(), f"#{anchor}" if anchor else ""])
+        lessons[les["id"]] = {
+            "num": les["num"], "title": les["title"], "part": les["part"]["num"],
+            "level": les["level_name"], "minutes": les.get("minutes"), "url": les["url"],
+            "needs": needs, "concepts": concepts, "keywords": les.get("keywords") or [],
+        }
+    links = []
+    for row in data.get("links") or []:
+        a, b, says = row
+        if a not in by_id or b not in by_id:
+            sys.exit(f"learn/map.yml: link {row} names an unknown lesson")
+        links.append([a, b, says])
+    return {
+        "parts": [{"num": p["num"], "title": p["title"], "summary": p["summary"], "slug": p["slug"],
+                   "lessons": [x["id"] for x in p["items"]]} for p in course["parts"]],
+        "lessons": lessons,
+        "links": links,
+        "paths": [{"name": p["name"], "who": p["who"], "lessons": p["lessons"]} for p in course.get("paths", [])],
+    }
 
 
 # ---------- output ----------

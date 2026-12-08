@@ -1,0 +1,189 @@
+# The course map at the top of the Learn page.
+#
+# Parts hold lessons and lessons hold concepts. For each lesson:
+#   concepts  short names of the ideas it teaches. In a written lesson a concept can point
+#             at one of its sections as "Name#section-id"; the build checks that the section exists.
+#   needs     the lessons it builds on, used until the lesson is written. Once it is written,
+#             the `prereqs` in its own index.md take over.
+#
+# links are named relations, drawn when one of the two lessons is in focus:
+#   [from, to, "relation"], read as "<from> <relation> <to>".
+
+lessons:
+  # Part 0, Toolkit
+  F01:
+    concepts:
+      - "Complex plane#every-complex-number-is-a-length-and-an-angle"
+      - "Euler's formula#eulers-formula-why-the-exponential-turns"
+      - "Conjugate#the-conjugate-and-the-squared-size"
+      - "Phase#phase-the-part-a-probability-cannot-see"
+      - "Roots of unity#roots-of-unity-the-circle-cut-into-equal-slices"
+  F02:
+    concepts:
+      - "Kets and bras#kets-bras-and-the-inner-product"
+      - "Born rule#the-born-rule-is-a-squared-overlap"
+      - "Bases#orthonormal-bases-and-how-to-change-between-them"
+      - "Projectors#outer-products-and-projectors"
+      - "Global phase#a-state-is-a-direction-and-only-up-to-phase"
+  F03:
+    concepts:
+      - "Unitary#unitary-matrices-keep-lengths-and-every-gate-is-one"
+      - "Hermitian#hermitian-matrices-describe-what-you-measure"
+      - "Eigenvalues#eigenvectors-directions-a-matrix-only-stretches"
+      - "Spectral theorem#the-spectral-theorem-every-observable-is-diagonal-somewhere"
+      - "Matrix exponential#exponentials-turn-hermitian-matrices-into-gates"
+      - "Pauli matrices#the-pauli-matrices"
+  F04:
+    concepts:
+      - "Tensor product#the-tensor-product-multiplies-independent-amplitudes"
+      - "Entanglement#most-states-are-not-products-entanglement"
+      - "Operators on parts#operators-on-parts-a-b"
+      - "CNOT#gates-that-are-not-products-cnot"
+      - "Partial measurement#measuring-one-qubit-of-many"
+  F05:
+    concepts:
+      - "Conditional probability#joint-marginal-and-conditional-probabilities"
+      - "Expectation#random-variables-averages-and-spread"
+      - "1/√N rule#averages-of-many-shots-the-1n-rule"
+      - "Confidence intervals#the-bell-curve-and-confidence-intervals"
+      - "Hoeffding's bound#how-many-shots-hoeffdings-bound"
+      - "Confusion matrix#readout-that-lies-the-confusion-matrix"
+  F06:
+    concepts:
+      - "XOR#xor-is-the-reversible-workhorse"
+      - "Information loss#which-gates-lose-information"
+      - "Toffoli and Fredkin#reversible-gates-not-cnot-swap-toffoli-fredkin"
+      - "Uncomputation#garbage-and-bennetts-way-to-clean-it"
+      - "Reversible arithmetic#arithmetic-reversibly"
+
+  # Part 1, Qubits and circuits
+  C01:
+    concepts:
+      - "Interference#amplitudes-add-and-they-can-cancel"
+      - "Which-path information#recording-the-path-brings-the-coin-back"
+      - "Amplitudes#a-qubit-is-a-pair-of-amplitudes"
+      - "Measurement#measurement-gives-one-bit"
+      - "Relative phase#only-the-relative-phase-is-physical"
+  C02:
+    concepts:
+      - "Bloch angles#two-angles-place-every-state-on-a-sphere"
+      - "Opposite points#opposite-points-are-the-states-a-measurement-always-tells-apart"
+      - "Gates as turns#every-gate-on-one-qubit-turns-the-sphere"
+      - "Sign after 360°#one-turn-of-the-arrow-is-half-a-turn-of-the-amplitudes"
+      - "What it leaves out#what-the-sphere-leaves-out"
+  C03: {needs: [C02, F05], concepts: [Measurement bases, Projective measurement]}
+  C04: {needs: [C02, F03], concepts: [Pauli gates, Hadamard, S and T, Rotations]}
+  C05: {needs: [C04, F04], concepts: [Two-qubit states, CNOT, Reading a circuit]}
+  C06: {needs: [C05], concepts: [Entanglement, Bell states]}
+  C07: {needs: [C05], concepts: [No-cloning, Linearity]}
+  C08: {needs: [C06, C03], concepts: [Teleportation, Superdense coding]}
+  C09: {needs: [C06, C03], concepts: [Bell inequalities, CHSH game]}
+  C10: {needs: [C05], concepts: [Universal gate sets, Solovay–Kitaev]}
+  C11: {needs: [C03, C08], concepts: [Mid-circuit measurement, Feed-forward, Conditional circuits]}
+  C12: {needs: [C05], concepts: [State-vector simulation, Exponential cost]}
+
+  # Part 2, Quantum algorithms
+  A01: {needs: [C05, F06], concepts: [Query model, Oracles, Deutsch–Jozsa]}
+  A02: {needs: [A01], concepts: [Bernstein–Vazirani, Simon's problem]}
+  A03: {needs: [C05, F01], concepts: [Quantum Fourier transform]}
+  A04: {needs: [A03, F03], concepts: [Phase estimation]}
+  A05: {needs: [A04], concepts: [Period finding, Factoring]}
+  A06: {needs: [A01], concepts: [Grover search, Amplitude amplification]}
+  A07: {needs: [A06], concepts: [Optimality of Grover, Limits of speed-up]}
+  A08: {needs: [F03, C10], concepts: [Trotter formulas, Qubitization]}
+  A09: {needs: [A08, F05], concepts: [VQE, QAOA, Barren plateaus]}
+  A10: {needs: [A04, A08], concepts: [HHL, Fine print]}
+  A11: {needs: [A06], concepts: [Quantum walks]}
+  A12: {needs: [A05, E09], concepts: [Resource estimation, Physical qubit counts]}
+
+  # Part 3, Quantum information
+  I01: {needs: [C03, F03], concepts: [Density matrix, Mixed states]}
+  I02: {needs: [I01, C06], concepts: [Partial trace, Schmidt decomposition, Purification]}
+  I03: {needs: [I02], concepts: [Kraus operators, Choi matrix, Stinespring]}
+  I04: {needs: [I03], concepts: [T1 and T2, Depolarizing noise, Amplitude damping]}
+  I05: {needs: [I01], concepts: [Trace distance, Fidelity]}
+  I06: {needs: [I02], concepts: [Von Neumann entropy, Mutual information]}
+  I07: {needs: [I06], concepts: [Holevo bound]}
+  I08: {needs: [I01, C03], concepts: [POVMs, State discrimination]}
+  I09: {needs: [I06, C06], concepts: [Entanglement measures, LOCC]}
+
+  # Part 4, Error correction and fault tolerance
+  E01: {needs: [C05, I04], concepts: [Repetition code]}
+  E02: {needs: [E01], concepts: [Bit-flip code, Phase-flip code]}
+  E03: {needs: [E02], concepts: [Shor code, Discrete errors]}
+  E04: {needs: [E03], concepts: [Stabilizers, Syndromes]}
+  E05: {needs: [E04], concepts: [CSS codes, Steane code]}
+  E06: {needs: [E04, C12], concepts: [Clifford group, Gottesman–Knill]}
+  E07: {needs: [E04], concepts: [Toric code, Surface code]}
+  E08: {needs: [E07], concepts: [MWPM, Union-find, BP+OSD, Real-time decoding]}
+  E09: {needs: [E08], concepts: [Threshold theorem]}
+  E10: {needs: [E05, E06], concepts: [Transversal gates, Eastin–Knill]}
+  E11: {needs: [E10], concepts: [Magic states, Distillation]}
+  E12: {needs: [E07, E10], concepts: [Lattice surgery]}
+  E13: {needs: [E07, E08], concepts: [Bivariate bicycle codes, Hyperbolic codes]}
+  E14: {needs: [E09, E13], concepts: [Recent experiments]}
+
+  # Part 5, Hardware
+  H01: {needs: [C04], concepts: [DiVincenzo criteria]}
+  H02: {needs: [H01], concepts: [Transmon, Circuit QED]}
+  H03: {needs: [H01], concepts: [Trapped ions, QCCD]}
+  H04: {needs: [H01], concepts: [Optical tweezers, Rydberg gates]}
+  H05: {needs: [H01], concepts: [Photonic qubits]}
+  H06: {needs: [H01], concepts: [Spin qubits, NV centres]}
+  H07: {needs: [H01, E07], concepts: [Topological qubits]}
+  H08: {needs: [H01, F05, I05], concepts: [Randomized benchmarking, XEB, Quantum volume, Tomography]}
+  H09: {needs: [H02, C11, E08], concepts: [Control electronics, Readout, Cryogenics, GPU in the loop]}
+
+  # Part 6, Complexity and theory
+  T01: {needs: [A01, C12], concepts: [BQP, Complexity classes]}
+  T02: {needs: [T01, A06], concepts: [Polynomial method, Adversary method]}
+  T03: {needs: [T01, H08], concepts: [Random circuit sampling, Advantage claims]}
+  T04: {needs: [T01, A08], concepts: [QMA, Local Hamiltonian]}
+  T05: {needs: [T01, A10], concepts: [Dequantization]}
+  T06: {needs: [C08, A08], concepts: [Measurement-based, Adiabatic, Annealing]}
+
+  # Part 7, Cryptography and networks
+  K01: {needs: [C03, C07], concepts: [BB84]}
+  K02: {needs: [K01, C09], concepts: [E91, Device-independent QKD]}
+  K03: {needs: [A05], concepts: [RSA, Timeline]}
+  K04: {needs: [K03], concepts: [NIST standards]}
+  K05: {needs: [C08, K02], concepts: [Repeaters, Entanglement distribution]}
+  K06: {needs: [C08, T06], concepts: [Blind computing, Verification]}
+
+  # Part 8, Practice
+  P01: {needs: [C05], concepts: [Qiskit, Cirq, CUDA-Q]}
+  P02: {needs: [P01, C10], concepts: [Transpiling, Qubit mapping, Native gates]}
+  P03: {needs: [P02, I04], concepts: [ZNE, PEC, Readout correction]}
+  P04: {needs: [P01, A09], concepts: [Variational loop]}
+  P05: {needs: [P02, F05], concepts: [Cloud access, Shot statistics]}
+  P06: {needs: [C12, P01], concepts: [State vectors, Tensor networks, GPU simulation]}
+  P07: {needs: [P03, P04, P05], concepts: [Capstone]}
+
+links:
+  - [F06, A01, "builds the oracles of"]
+  - [C02, C04, "pictures as turns"]
+  - [C06, C08, "powers"]
+  - [C06, C09, "is tested by"]
+  - [C07, K01, "exposes eavesdroppers in"]
+  - [C09, K02, "certifies"]
+  - [C08, K05, "moves states across"]
+  - [C10, P02, "sets the targets of"]
+  - [C12, P06, "is scaled up in"]
+  - [A03, A04, "runs inverted at the end of"]
+  - [A04, A05, "does the order finding in"]
+  - [A05, K03, "is the threat weighed in"]
+  - [A06, T02, "is proved optimal in"]
+  - [A06, A11, "generalises to"]
+  - [A09, P04, "runs as"]
+  - [A10, T05, "is challenged by"]
+  - [I04, E01, "motivates"]
+  - [I04, P03, "is softened, without codes, by"]
+  - [E04, E05, "describes"]
+  - [E04, E07, "describes"]
+  - [C12, E06, "finds its easy cases in"]
+  - [E10, E11, "gets its missing T gate from"]
+  - [E08, H09, "runs in real time inside"]
+  - [E09, A12, "sets the overhead in"]
+  - [E13, E07, "encodes more per qubit than"]
+  - [T06, K06, "underlies"]
+  - [H08, T03, "scores"]

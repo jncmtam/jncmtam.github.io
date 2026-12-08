@@ -19,4 +19,4 @@ Every post sits in one [topic](../topics/). Tags link the companies, machines an
 
 ## Follow
 
-New posts are announced on our social pages and through the [RSS feed](../feed.xml).
+New posts are announced on our [Facebook page](https://www.facebook.com/profile.php?id=61595148204232) and through the [RSS feed](../feed.xml).

@@ -162,3 +162,231 @@ gidney-ekera-2021:
   org: Quantum (open access)
   url: https://doi.org/10.22331/q-2021-04-15-433
   free: true
+
+gerlach-stern-1922:
+  source: "Walther Gerlach and Otto Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, Zeitschrift für Physik 9, 349 (1922)"
+  org: Springer
+  url: https://doi.org/10.1007/BF01326983
+  free: false
+
+gerlach-stern-1922-en:
+  source: "Gerlach and Stern 1922, English translation by Martin Bauer, arXiv:2301.11343"
+  org: arXiv
+  url: https://arxiv.org/abs/2301.11343
+  free: true
+
+friedrich-herschbach-2003:
+  source: "Bretislav Friedrich and Dudley Herschbach, Stern and Gerlach: how a bad cigar helped reorient atomic physics, Physics Today 56(12), 53 (2003)"
+  org: American Institute of Physics
+  url: https://doi.org/10.1063/1.1650229
+  free: false
+
+monroe-1995:
+  source: "Monroe, Meekhof, King, Itano and Wineland, Demonstration of a fundamental quantum logic gate, Physical Review Letters 75, 4714 (1995)"
+  org: NIST
+  url: https://doi.org/10.1103/PhysRevLett.75.4714
+  free: false
+
+cirac-zoller-1995:
+  source: "J. I. Cirac and P. Zoller, Quantum computations with cold trapped ions, Physical Review Letters 74, 4091 (1995)"
+  org: University of Innsbruck
+  url: https://doi.org/10.1103/PhysRevLett.74.4091
+  free: false
+
+epr-1935:
+  source: "Einstein, Podolsky and Rosen, Can quantum-mechanical description of physical reality be considered complete?, Physical Review 47, 777 (1935)"
+  org: Institute for Advanced Study
+  url: https://doi.org/10.1103/PhysRev.47.777
+  free: false
+
+herbert-1982:
+  source: "Nick Herbert, FLASH: a superluminal communicator based upon a new kind of quantum measurement, Foundations of Physics 12, 1171 (1982)"
+  org: Springer
+  url: https://doi.org/10.1007/BF00729622
+  free: false
+
+wootters-zurek-1982:
+  source: "W. K. Wootters and W. H. Zurek, A single quantum cannot be cloned, Nature 299, 802 (1982)"
+  org: Nature
+  url: https://doi.org/10.1038/299802a0
+  free: false
+
+dieks-1982:
+  source: "D. Dieks, Communication by EPR devices, Physics Letters A 92, 271 (1982)"
+  org: Elsevier
+  url: https://doi.org/10.1016/0375-9601(82)90084-6
+  free: false
+
+peres-2003:
+  source: "Asher Peres, How the no-cloning theorem got its name, arXiv:quant-ph/0205076"
+  org: Technion
+  url: https://arxiv.org/abs/quant-ph/0205076
+  free: true
+
+bennett-1993:
+  source: "Bennett, Brassard, Crépeau, Jozsa, Peres and Wootters, Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels, Physical Review Letters 70, 1895 (1993)"
+  org: IBM Research
+  url: https://doi.org/10.1103/PhysRevLett.70.1895
+  free: false
+
+bennett-wiesner-1992:
+  source: "Charles H. Bennett and Stephen J. Wiesner, Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states, Physical Review Letters 69, 2881 (1992)"
+  org: IBM Research
+  url: https://doi.org/10.1103/PhysRevLett.69.2881
+  free: false
+
+bouwmeester-1997:
+  source: "Bouwmeester, Pan, Mattle, Eibl, Weinfurter and Zeilinger, Experimental quantum teleportation, Nature 390, 575 (1997)"
+  org: University of Innsbruck
+  url: https://doi.org/10.1038/37539
+  free: false
+
+mattle-1996:
+  source: "Mattle, Weinfurter, Kwiat and Zeilinger, Dense coding in experimental quantum communication, Physical Review Letters 76, 4656 (1996)"
+  org: University of Innsbruck
+  url: https://doi.org/10.1103/PhysRevLett.76.4656
+  free: false
+
+ren-2017:
+  source: "Ren et al., Ground-to-satellite quantum teleportation, Nature 549, 70 (2017)"
+  org: University of Science and Technology of China
+  url: https://doi.org/10.1038/nature23675
+  free: false
+
+bell-1964:
+  source: "J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics 1, 195 (1964)"
+  org: American Physical Society (open access)
+  url: https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195
+  free: true
+
+chsh-1969:
+  source: "Clauser, Horne, Shimony and Holt, Proposed experiment to test local hidden-variable theories, Physical Review Letters 23, 880 (1969)"
+  org: American Physical Society
+  url: https://doi.org/10.1103/PhysRevLett.23.880
+  free: false
+
+aspect-1982:
+  source: "Aspect, Dalibard and Roger, Experimental test of Bell's inequalities using time-varying analyzers, Physical Review Letters 49, 1804 (1982)"
+  org: Institut d'Optique
+  url: https://doi.org/10.1103/PhysRevLett.49.1804
+  free: false
+
+hensen-2015:
+  source: "Hensen et al., Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres, Nature 526, 682 (2015)"
+  org: QuTech, TU Delft
+  url: https://doi.org/10.1038/nature15759
+  free: false
+
+nobel-2022:
+  source: "The Nobel Prize in Physics 2022, press release and popular information"
+  org: Royal Swedish Academy of Sciences
+  url: https://www.nobelprize.org/prizes/physics/2022/summary/
+  free: true
+
+barenco-1995:
+  source: "Barenco, Bennett, Cleve, DiVincenzo, Margolus, Shor, Sleator, Smolin and Weinfurter, Elementary gates for quantum computation, Physical Review A 52, 3457 (1995)"
+  org: arXiv:quant-ph/9503016
+  url: https://arxiv.org/abs/quant-ph/9503016
+  free: true
+
+dawson-nielsen-2005:
+  source: "Christopher M. Dawson and Michael A. Nielsen, The Solovay-Kitaev algorithm, arXiv:quant-ph/0505030"
+  org: University of Queensland
+  url: https://arxiv.org/abs/quant-ph/0505030
+  free: true
+
+ross-selinger-2016:
+  source: "Neil J. Ross and Peter Selinger, Optimal ancilla-free Clifford+T approximation of z-rotations, Quantum Information and Computation 16, 901 (2016)"
+  org: arXiv:1403.2975
+  url: https://arxiv.org/abs/1403.2975
+  free: true
+
+ryan-anderson-2021:
+  source: "Ryan-Anderson et al., Realization of real-time fault-tolerant quantum error correction, Physical Review X 11, 041058 (2021)"
+  org: Honeywell Quantum Solutions (open access)
+  url: https://doi.org/10.1103/PhysRevX.11.041058
+  free: true
+
+corcoles-2021:
+  source: "Córcoles et al., Exploiting dynamic quantum circuits in a quantum algorithm with superconducting qubits, Physical Review Letters 127, 100501 (2021)"
+  org: IBM Quantum
+  url: https://doi.org/10.1103/PhysRevLett.127.100501
+  free: false
+
+brown-2026:
+  source: "Brown et al., Real-time decoding of quantum kirigami for fast computation with a high-rate code, arXiv:2612.02257 (preprint)"
+  org: Quantinuum and NVIDIA
+  url: https://arxiv.org/abs/2612.02257
+  free: true
+
+pednault-2019:
+  source: "Pednault, Gunnels, Nannicini, Horesh and Wisnieff, Leveraging secondary storage to simulate deep 54-qubit Sycamore circuits, arXiv:1910.09534 (preprint)"
+  org: IBM Research
+  url: https://arxiv.org/abs/1910.09534
+  free: true
+
+pan-chen-zhang-2022:
+  source: "Feng Pan, Keyang Chen and Pan Zhang, Solving the sampling problem of the Sycamore quantum circuits, Physical Review Letters 129, 090502 (2022)"
+  org: Institute of Theoretical Physics, Chinese Academy of Sciences
+  url: https://doi.org/10.1103/PhysRevLett.129.090502
+  free: false
+
+mckay-2017:
+  source: "McKay, Wood, Sheldon, Chow and Gambetta, Efficient Z gates for quantum computing, Physical Review A 96, 022330 (2017)"
+  org: IBM Research
+  url: https://doi.org/10.1103/PhysRevA.96.022330
+  free: false
+
+schrodinger-1935:
+  source: "Erwin Schrödinger, Discussion of probability relations between separated systems, Proceedings of the Cambridge Philosophical Society 31, 555 (1935)"
+  org: Cambridge University Press
+  url: https://doi.org/10.1017/S0305004100013554
+  free: false
+
+yin-2017:
+  source: "Yin et al., Satellite-based entanglement distribution over 1200 kilometers, Science 356, 1140 (2017)"
+  org: University of Science and Technology of China
+  url: https://doi.org/10.1126/science.aan3211
+  free: false
+
+buzek-hillery-1996:
+  source: "Vladimír Bužek and Mark Hillery, Quantum copying: beyond the no-cloning theorem, Physical Review A 54, 1844 (1996)"
+  org: American Physical Society
+  url: https://doi.org/10.1103/PhysRevA.54.1844
+  free: false
+
+ekert-1991:
+  source: "Artur K. Ekert, Quantum cryptography based on Bell's theorem, Physical Review Letters 67, 661 (1991)"
+  org: University of Oxford
+  url: https://doi.org/10.1103/PhysRevLett.67.661
+  free: false
+
+riebe-2004:
+  source: "Riebe et al., Deterministic quantum teleportation with atoms, Nature 429, 734 (2004)"
+  org: University of Innsbruck
+  url: https://doi.org/10.1038/nature02570
+  free: false
+
+barrett-2004:
+  source: "Barrett et al., Deterministic quantum teleportation of atomic qubits, Nature 429, 737 (2004)"
+  org: NIST Boulder
+  url: https://doi.org/10.1038/nature02608
+  free: false
+
+aaronson-gottesman-2004:
+  source: "Scott Aaronson and Daniel Gottesman, Improved simulation of stabilizer circuits, Physical Review A 70, 052328 (2004)"
+  org: arXiv:quant-ph/0406196
+  url: https://arxiv.org/abs/quant-ph/0406196
+  free: true
+
+markov-shi-2008:
+  source: "Igor L. Markov and Yaoyun Shi, Simulating quantum computation by contracting tensor networks, SIAM Journal on Computing 38, 963 (2008)"
+  org: arXiv:quant-ph/0511069
+  url: https://arxiv.org/abs/quant-ph/0511069
+  free: true
+
+gidney-2021:
+  source: "Craig Gidney, Stim: a fast stabilizer circuit simulator, Quantum 5, 497 (2021)"
+  org: Quantum (open access)
+  url: https://doi.org/10.22331/q-2021-07-06-497
+  free: true

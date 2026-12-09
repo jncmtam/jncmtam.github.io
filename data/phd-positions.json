@@ -1,0 +1,80 @@
+{
+ "fetched": "2026-12-09T07:51:43+00:00",
+ "sources": [
+  {
+   "name": "Times Higher Education Unijobs",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "Science Careers",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "name": "AcademicJobsOnline",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "name": "University of Cambridge jobs",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "name": "KTH Royal Institute of Technology jobs",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "name": "Lund University jobs",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "name": "Uppsala University jobs",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "name": "Stockholm University jobs",
+   "ok": true,
+   "count": 0
+  }
+ ],
+ "items": [
+  {
+   "title": "Doktorand inom kvantmaskininlärning",
+   "org": "KTH Royal Institute of Technology",
+   "country": "Sweden",
+   "place": "",
+   "url": "https://kth.varbi.com/en/what:job/jobID:993221/",
+   "posted": "2026-12-03",
+   "deadline": null,
+   "source": "KTH Royal Institute of Technology jobs",
+   "region": "europe"
+  },
+  {
+   "title": "Doktorand inom kvantfelkorrigering",
+   "org": "KTH Royal Institute of Technology",
+   "country": "Sweden",
+   "place": "",
+   "url": "https://kth.varbi.com/en/what:job/jobID:993259/",
+   "posted": "2026-12-03",
+   "deadline": null,
+   "source": "KTH Royal Institute of Technology jobs",
+   "region": "europe"
+  },
+  {
+   "title": "Doctoral Researcher in Theoretical Quantum Materials",
+   "org": "Aalto University",
+   "country": "Finland",
+   "place": "Finland (FI)",
+   "url": "https://www.timeshighereducation.com/unijobs/listing/418169/doctoral-researcher-in-theoretical-quantum-materials/",
+   "posted": "2026-12-01",
+   "deadline": null,
+   "source": "Times Higher Education Unijobs",
+   "region": "europe"
+  }
+ ]
+}

@@ -3,6 +3,9 @@ name: Publish site
 on:
   push:
     branches: [main]
+  # Daily rebuild: refreshes the PhD openings and the deadline countdowns on /phd/
+  schedule:
+    - cron: "37 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +31,9 @@ jobs:
         with:
           node-version: "22"
       - run: node tests/qsim.test.mjs
+      - name: Refresh PhD openings
+        run: python tools/fetch_phd.py
+        continue-on-error: true
       - id: pages
         uses: actions/configure-pages@v5
       - run: python build.py --url "${{ steps.pages.outputs.base_url }}"

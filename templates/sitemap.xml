@@ -8,6 +8,7 @@
   {% if learn %}<url><loc>{{ abs('/learn/') }}</loc></url>
   {% for x in learn.live if not x.draft %}<url><loc>{{ abs(x.url) }}</loc>{% if x.updated or x.date %}<lastmod>{{ (x.updated or x.date)|iso }}</lastmod>{% endif %}</url>
   {% endfor %}{% endif %}
-  <url><loc>{{ abs('/about/') }}</loc></url>
+  {% if phd %}<url><loc>{{ abs('/phd/') }}</loc></url>
+  {% endif %}<url><loc>{{ abs('/about/') }}</loc></url>
   <url><loc>{{ abs('/archive/') }}</loc></url>
 </urlset>

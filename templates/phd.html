@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% set active = 'phd' %}
+{% set meta_desc = phd.dek %}
+{% block main %}
+<section class="wrap page-hd">
+  <h1>{{ phd.title }}</h1>
+  <p class="dek">{{ phd.dek }}</p>
+  <div class="phd-filters" id="phd-filters">
+    <div class="chips" role="group" aria-label="Region">
+      <button type="button" data-f="region" data-v="" aria-pressed="true">All regions</button>
+      <button type="button" data-f="region" data-v="us" aria-pressed="false">United States</button>
+      <button type="button" data-f="region" data-v="uk" aria-pressed="false">United Kingdom</button>
+      <button type="button" data-f="region" data-v="europe" aria-pressed="false">Europe</button>
+    </div>
+    <div class="chips" role="group" aria-label="Type">
+      <button type="button" data-f="kind" data-v="" aria-pressed="true">All types</button>
+      <button type="button" data-f="kind" data-v="programme" aria-pressed="false">PhD programmes</button>
+      <button type="button" data-f="kind" data-v="scholarship" aria-pressed="false">Scholarships</button>
+      <button type="button" data-f="kind" data-v="positions" aria-pressed="false">Positions</button>
+    </div>
+    <label class="phd-toggle"><input type="checkbox" id="phd-open"> Hide routes closed for {{ phd.cycle|lower }}</label>
+  </div>
+</section>
+
+<section class="wrap phd-sec" aria-labelledby="h-routes">
+  <h2 class="sec-h" id="h-routes">Programmes and scholarships, by deadline</h2>
+  <p class="count" id="phd-count" aria-live="polite">{{ phd["items"]|length }} routes for {{ phd.cycle|lower }}. Checked against official pages on {{ phd.checked|fdate }}.</p>
+  <div class="phd-grid" id="phd-list" data-cycle="{{ phd.cycle|lower }}">
+    {% for it in phd["items"] %}
+    <article class="phd-card" data-region="{{ it.region }}" data-kind="{{ it.kind }}" data-dates="{{ it.dates|join(',') }}"{% if it.rolling %} data-rolling{% endif %} data-state="{{ it.state }}">
+      <p class="phd-top"><span class="phd-status" data-status>{{ it.status }}</span><span class="phd-kind">{{ it.kind_name }} · {{ it.region_name }}</span></p>
+      <h3><a href="{{ it.url }}" rel="noopener">{{ it.name }}</a></h3>
+      <p class="phd-org">{{ it.org }}{% if it.place %}, {{ it.place }}{% endif %}</p>
+      <dl class="phd-facts">
+        {% if it.deadline_text %}<div><dt>Deadline</dt><dd>{{ it.deadline_text }}</dd></div>{% endif %}
+        {% if it.funding %}<div><dt>Funding</dt><dd>{{ it.funding }}</dd></div>{% endif %}
+        {% if it.eligibility %}<div><dt>Who can apply</dt><dd>{{ it.eligibility }}</dd></div>{% endif %}
+        {% if it.note %}<div><dt>Note</dt><dd>{{ it.note }}</dd></div>{% endif %}
+      </dl>
+      <p class="phd-src"><a href="{{ it.url }}" rel="noopener">Official page</a></p>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="empty" id="phd-none" hidden>Nothing matches these filters.</p>
+</section>
+
+<section class="wrap phd-sec" aria-labelledby="h-open">
+  <h2 class="sec-h" id="h-open">New PhD openings</h2>
+  <p class="count">Read every day from public job feeds{% if phd.feed.fetched_text %}, last on {{ phd.feed.fetched_text }}{% endif %}. Only posts whose title names a PhD and a quantum topic, at the universities and institutes this page follows, are kept.</p>
+  {% if phd.feed["items"] %}
+  <ol class="phd-open" id="phd-feed">
+    {% for x in phd.feed["items"] %}
+    <li data-region="{{ x.region }}">
+      <a href="{{ x.url }}" rel="noopener"{% if x.lang %} lang="{{ x.lang }}"{% endif %}>{{ x.title }}</a>
+      <span class="phd-meta">{{ x.org }} · {{ x.country }}{% if x.posted_text %} · posted {{ x.posted_text }}{% endif %}{% if x.deadline_text %} · closes {{ x.deadline_text }}{% endif %} · via {{ x.source }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="empty" id="phd-feed-none" hidden>No openings in this region right now.</p>
+  {% else %}
+  <p class="empty">No matching openings in the feeds right now. The boards below list many more.</p>
+  {% endif %}
+</section>
+
+<section class="wrap phd-sec narrow" aria-labelledby="h-how">
+  <h2 class="sec-h" id="h-how">How to read this page</h2>
+  <div class="prose phd-prose">
+    <p>In the United States, most physics and engineering PhD students are admitted to a department's programme in a yearly cycle rather than hired into an advertised post, so US entries here are programmes with a fixed deadline. In much of Europe, a doctorate is a paid position in a research group, advertised when the group has funding, so European entries are a mix of doctoral schools, fellowships and places where positions appear.</p>
+    <p>Dates and funding lines were read on each official page on {{ phd.checked|fdate }}. Universities change details between cycles, so confirm on the official page before you apply. The page covers the United States and Europe only.</p>
+  </div>
+  <h3 class="phd-h3">Where else PhD positions are posted</h3>
+  <ul class="phd-boards">
+    {% for b in phd.boards %}<li><a href="{{ b.url }}" rel="noopener">{{ b.name }}</a> <span>{{ b.what }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('/assets/js/phd.js') }}" defer></script>{% endblock %}

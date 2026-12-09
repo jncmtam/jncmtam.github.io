@@ -1,0 +1,215 @@
+# Funded PhD routes in quantum computing, United States and Europe only.
+# Every date and funding line here was read on the official page given in `url`
+# on the date in `checked`. Leave a field out rather than guess it.
+#
+# kind:      programme (yearly PhD admissions), scholarship, positions (hired into advertised posts)
+# region:    us, uk or europe
+# deadlines: one or more ISO dates for the current cycle; the page shows the next one still ahead
+# rolling:   true when positions open and close through the year
+title: Funded PhDs in quantum computing
+dek: "Doctoral programmes, scholarships and open positions at leading universities in the United States and Europe, with deadlines checked against each official page. Openings from public job feeds are refreshed every day."
+cycle: Autumn 2027 entry
+checked: 2026-12-09
+
+items:
+  - name: Physics PhD
+    org: Massachusetts Institute of Technology
+    place: Cambridge, Massachusetts
+    region: us
+    kind: programme
+    deadlines: [2026-12-15]
+    time: "11:59 pm US Eastern"
+    note: "One application through MIT's graduate admissions portal, which opens on 15 September."
+    url: https://oge.mit.edu/programs/physics/
+
+  - name: Electrical Engineering and Computer Science PhD
+    org: Massachusetts Institute of Technology
+    place: Cambridge, Massachusetts
+    region: us
+    kind: programme
+    deadlines: [2026-12-01]
+    url: https://www.eecs.mit.edu/academics/graduate-programs/admission-process/
+
+  - name: Quantum Science and Engineering PhD
+    org: Harvard University
+    place: Cambridge, Massachusetts
+    region: us
+    kind: programme
+    deadlines: [2026-12-15]
+    time: "5:00 pm"
+    note: "A dedicated quantum PhD. Applications go to Harvard Griffin GSAS through the Quantum Science and Engineering programme, which admits for the PhD only."
+    url: https://gsas.harvard.edu/program/quantum-science-and-engineering
+
+  - name: Physics PhD
+    org: Stanford University
+    place: Stanford, California
+    region: us
+    kind: programme
+    deadlines: [2026-12-14]
+    time: "11:59 pm US Pacific"
+    funding: "Stanford commits to funding five years of doctoral study for all admitted students in good academic standing."
+    url: https://physics.stanford.edu/graduate/graduate-admissions/application-faqs
+
+  - name: Knight-Hennessy Scholars
+    org: Stanford University
+    place: Stanford, California
+    region: us
+    kind: scholarship
+    deadlines: [2026-10-06]
+    funding: "Up to three years of funding for graduate study at Stanford, PhD programmes included."
+    note: "The scholarship application is separate and earlier. For physics, the PhD application was due by 1 December 2026."
+    url: https://knight-hennessy.stanford.edu/program
+
+  - name: Physics PhD
+    org: University of California, Berkeley
+    place: Berkeley, California
+    region: us
+    kind: programme
+    deadlines: [2026-12-15]
+    time: "8:59 pm US Pacific"
+    note: "Letters and all materials are due by the deadline. Offers start in mid-February."
+    url: https://physics.berkeley.edu/academic/graduate-degree/graduate-admissions
+
+  - name: Physics PhD
+    org: California Institute of Technology
+    place: Pasadena, California
+    region: us
+    kind: programme
+    deadlines: [2026-12-15]
+    note: "For the autumn 2027 cohort the physics GRE subject test is required and the general GRE is recommended."
+    url: https://pma.caltech.edu/research-and-academics/physics/physics-graduate-studies/information-for-applicants-2
+
+  - name: Quantum Science and Engineering PhD
+    org: University of Chicago, Pritzker School of Molecular Engineering
+    place: Chicago, Illinois
+    region: us
+    kind: programme
+    deadlines: [2026-12-14]
+    time: "11:59 pm US Central"
+    note: "Choose “2027 Regular” in the application. The school's Molecular Engineering PhD has already closed for 2027."
+    url: https://pme.uchicago.edu/admissions/phd-programs-admissions/how-apply
+
+  - name: Gates Cambridge Scholarship
+    org: University of Cambridge
+    place: Cambridge
+    region: uk
+    kind: scholarship
+    deadlines: [2026-12-08, 2027-01-06]
+    deadline_note: "8 December 2026 or 6 January 2027, depending on the course"
+    funding: "Full cost of study, including fees and a maintenance allowance, for up to four years for PhD scholars. Around 70 awards a year, about two thirds of them for PhDs."
+    eligibility: "Citizens of any country outside the United Kingdom. US residents with US citizenship apply in an earlier round, which closed on 14 October 2026."
+    url: https://www.gatescambridge.org/apply/timeline/
+
+  - name: Clarendon Scholarships
+    org: University of Oxford
+    place: Oxford
+    region: uk
+    kind: scholarship
+    deadline_note: "Your course's December or January admissions deadline"
+    funding: "Course fees in full for Home and Overseas students, plus a living grant of at least the UKRI minimum doctoral stipend."
+    note: "No separate form: applicants to a DPhil who apply by the course deadline are considered automatically."
+    url: https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
+
+  - name: EPSRC CDT in Quantum Informatics
+    org: University of Edinburgh, with Heriot-Watt, UCL, Oxford and Strathclyde
+    place: Edinburgh
+    region: uk
+    kind: programme
+    deadlines: [2027-01-07]
+    funding: "Stipend, tuition fees at UK or overseas rates, and a research and travel grant for four years. Visa fees and the immigration health surcharge are not covered."
+    eligibility: "The centre expects to take around six international students per cohort."
+    url: https://study.ed.ac.uk/programmes/postgraduate-research/1130-centre-for-doctoral-training-in-quantum-informatics
+
+  - name: EPSRC CDT in Applied Quantum Technologies
+    org: University of Strathclyde, University of Glasgow and Heriot-Watt University
+    place: Glasgow and Edinburgh
+    region: uk
+    kind: programme
+    deadline_note: "Applications for 2027/28 are open; see the centre's page for the closing date"
+    funding: "Fully funded studentships at one of the three host universities. Applicants pick up to three projects."
+    note: "An online information session for international applicants is planned for 14 January 2027."
+    url: https://www.aqt.ac.uk/apply
+
+  - name: PhD programme
+    org: Institute of Science and Technology Austria (ISTA)
+    place: Klosterneuburg, near Vienna
+    region: europe
+    kind: programme
+    deadlines: [2027-01-08]
+    time: "3:00 pm CET"
+    funding: "All PhD students are fully funded. No tuition fees and no application fee."
+    note: "Letters of recommendation are due by 12 January 2027."
+    url: https://phd.ista.ac.at/phd-application-admission/
+
+  - name: MCQST Doctoral Fellowships
+    org: Munich Center for Quantum Science and Technology, with Munich Quantum Valley
+    place: Munich
+    region: europe
+    kind: scholarship
+    deadlines: [2027-01-11]
+    eligibility: "External applicants only: anyone who did their Master's studies or thesis in Munich cannot apply."
+    note: "Replaces the former IMPRS-QST fellowships. Letters are due by 15 January 2027; applications by e-mail are not accepted."
+    url: https://www.mcqst.de/support/doctoral-program/join/application.html
+
+  - name: Doctoral Program in Physics (EDPY)
+    org: EPFL
+    place: Lausanne
+    region: europe
+    kind: programme
+    deadlines: [2027-04-30, 2027-10-31]
+    deadline_note: "30 April and 31 October every year"
+    note: "Admission has two parts: the committee accepts you, and a thesis advisor offers you a position after an interview."
+    url: https://www.epfl.ch/education/phd/edpy-physics/edpy-how-to-apply/
+
+  - name: Doctoral positions
+    org: ETH Zurich
+    place: Zurich
+    region: europe
+    kind: positions
+    rolling: true
+    funding: "With few exceptions, ETH doctoral students are employed as scientific assistants."
+    note: "Doctorates are research projects under a professor, so you apply to a group with an opening."
+    url: https://ethz.ch/en/doctorate.html
+
+  - name: NQCP PhD positions
+    org: Niels Bohr Institute, University of Copenhagen
+    place: Copenhagen
+    region: europe
+    kind: positions
+    rolling: true
+    note: "The Novo Nordisk Foundation Quantum Computing Programme posts PhD projects with their own deadlines."
+    url: https://nqcp.ku.dk/join-us/job-openings/
+
+  - name: QuTech vacancies
+    org: QuTech, TU Delft and TNO
+    place: Delft
+    region: europe
+    kind: positions
+    rolling: true
+    note: "Research institute for quantum computing and the quantum internet, founded by TU Delft and TNO. Openings are listed on its careers page."
+    url: https://qutech.nl/careers/
+
+  - name: Marie Skłodowska-Curie Doctoral Networks
+    org: European Commission, at host universities across Europe
+    place: Across Europe
+    region: europe
+    kind: positions
+    rolling: true
+    funding: "A living allowance and a mobility allowance, paid through the host."
+    eligibility: "Any nationality. In general you must not have lived or worked in the host's country for more than 12 of the 36 months before recruitment."
+    note: "Each network recruits its own doctoral candidates; vacancies are listed on EURAXESS."
+    url: https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks
+
+boards:
+  - name: EURAXESS
+    what: "The European Commission's research jobs portal, where Marie Skłodowska-Curie posts and many university PhD positions appear."
+    url: https://euraxess.ec.europa.eu/jobs/search
+  - name: FindAPhD
+    what: "PhD projects posted by universities, searchable by subject, country and funding."
+    url: https://www.findaphd.com/phds/
+  - name: jobs.ac.uk
+    what: "The main UK academic jobs board, including PhD studentships and doctoral training centres."
+    url: https://www.jobs.ac.uk/
+  - name: AcademicTransfer
+    what: "The Dutch academic jobs board, where universities in the Netherlands post PhD vacancies."
+    url: https://www.academictransfer.com/en/

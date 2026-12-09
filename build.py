@@ -354,6 +354,53 @@ def load_learn(posts, drafts=False):
     return course
 
 
+def load_phd():
+    """Funded PhD routes (data/phd.yml, checked by hand) and openings from job feeds
+    (data/phd-positions.json, refreshed by tools/fetch_phd.py before each build on GitHub)."""
+    src = ROOT / "data" / "phd.yml"
+    if not src.exists():
+        return None
+    phd = yaml.safe_load(src.read_text(encoding="utf-8"))
+    today = dt.date.today()
+    names = {"us": "United States", "uk": "United Kingdom", "europe": "Europe"}
+    kinds = {"programme": "PhD programme", "scholarship": "Scholarship", "positions": "Positions"}
+    for it in phd["items"]:
+        dates = sorted(to_date(d) for d in it.get("deadlines") or [])
+        nxt = next((d for d in dates if d >= today), None)
+        it["dates"] = [d.isoformat() for d in dates]
+        it["next"] = nxt
+        it["region_name"] = names[it["region"]]
+        it["kind_name"] = kinds[it["kind"]]
+        if it.get("rolling"):
+            it["status"], it["state"], rank = "Openings through the year", "rolling", (2, "")
+        elif not dates:
+            it["status"], it["state"], rank = "See the official page for dates", "check", (2, "")
+        elif nxt is None:
+            it["status"], it["state"], rank = f"Closed for {phd['cycle'].lower()}", "closed", (3, "")
+        else:
+            days = (nxt - today).days
+            soon = "today" if days == 0 else "tomorrow" if days == 1 else f"in {days} days"
+            it["status"] = f"Closes {soon}" if days <= 21 else f"Next deadline {nxt.day} {MONTHS[nxt.month - 1][:3]} {nxt.year}"
+            it["state"], rank = ("soon" if days <= 21 else "open"), (1, nxt.isoformat())
+        it["rank"] = rank
+        if not it.get("deadline_note") and dates:
+            it["deadline_text"] = " or ".join(fdate(d) for d in dates) + (f", {it['time']}" if it.get("time") else "")
+        else:
+            it["deadline_text"] = it.get("deadline_note", "")
+    phd["items"].sort(key=lambda x: x["rank"])
+    phd["checked"] = to_date(phd["checked"])
+    feed = ROOT / "data" / "phd-positions.json"
+    phd["feed"] = json.loads(feed.read_text(encoding="utf-8")) if feed.exists() else {"items": [], "sources": []}
+    for x in phd["feed"]["items"]:
+        x["region_name"] = names[x["region"]]
+        x["posted_text"] = fdate(to_date(x["posted"])) if x.get("posted") else ""
+        x["deadline_text"] = fdate(to_date(x["deadline"])) if x.get("deadline") else ""
+    if phd["feed"].get("fetched"):
+        f = dt.datetime.fromisoformat(phd["feed"]["fetched"])
+        phd["feed"]["fetched_text"] = fdate(f.date())
+    return phd
+
+
 def load_map(course, by_id):
     """The data for the course map on the Learn page, from learn/map.yml and the lessons themselves."""
     src = LEARN / "map.yml"
@@ -410,6 +457,7 @@ def build(url_override=None, drafts=False, serve=False):
     topics = group_topics(site, posts)
     tags = group_tags(posts)
     learn = load_learn(posts, drafts)
+    phd = load_phd()
     base = site["baseurl"]
 
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "xml"]),
@@ -431,7 +479,7 @@ def build(url_override=None, drafts=False, serve=False):
     # resolve to versioned URLs too.
     modmap = {"imports": {base + "/assets/" + r: asset("/assets/" + r)
                           for r in sorted(ver) if r.startswith("learn/") and r.endswith(".js")}}
-    env.globals.update(site=site, topics=topics, tags=tags, posts=posts, learn=learn,
+    env.globals.update(site=site, topics=topics, tags=tags, posts=posts, learn=learn, phd=phd,
                        u=lambda path="/": base + path, asset=asset, modmap=modmap,
                        abs=lambda path="/": site["url"] + base + path)
 
@@ -467,6 +515,9 @@ def build(url_override=None, drafts=False, serve=False):
                 if f.name != "index.md" and not f.name.startswith("."):
                     dest = OUT / les["url"].strip("/") / f.name
                     (shutil.copytree if f.is_dir() else shutil.copy2)(f, dest)
+
+    if phd:
+        write("/phd/", "phd.html", title=phd["title"])
 
     write("/topics/", "topics.html", title="Topics")
     for t in topics:

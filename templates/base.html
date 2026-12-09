@@ -42,6 +42,7 @@
     <nav class="nav" aria-label="Main">
       {% set a = active if active is defined else '' %}
       {% if learn %}<a href="{{ u('/learn/') }}"{% if a == 'learn' %} aria-current="page"{% endif %}>Learn</a>{% endif %}
+      {% if phd %}<a href="{{ u('/phd/') }}"{% if a == 'phd' %} aria-current="page"{% endif %}>PhD</a>{% endif %}
       <a href="{{ u('/topics/') }}"{% if a == 'topics' %} aria-current="page"{% endif %}>Topics</a>
       <a href="{{ u('/tags/') }}"{% if a == 'tags' %} aria-current="page"{% endif %}>Tags</a>
       <a href="{{ u('/archive/') }}"{% if a == 'archive' %} aria-current="page"{% endif %}>Archive</a>
@@ -67,6 +68,7 @@
     </div>
     <nav class="ft-links" aria-label="Footer">
       {% if learn %}<a href="{{ u('/learn/') }}">Learn</a>{% endif %}
+      {% if phd %}<a href="{{ u('/phd/') }}">PhD funding</a>{% endif %}
       <a href="{{ u('/topics/') }}">Topics</a>
       <a href="{{ u('/archive/') }}">Archive</a>
       {% if site.social.facebook %}<a href="{{ site.social.facebook }}" rel="me">Facebook</a>{% endif %}

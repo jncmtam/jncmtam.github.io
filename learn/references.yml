@@ -390,3 +390,304 @@ gidney-2021:
   org: Quantum (open access)
   url: https://doi.org/10.22331/q-2021-07-06-497
   free: true
+
+# ---------- Part 4: error correction and fault tolerance ----------
+hamming-1950:
+  source: "Richard Hamming, Error detecting and error correcting codes, Bell System Technical Journal 29, 147 (1950)"
+  org: Bell Labs
+  url: https://doi.org/10.1002/j.1538-7305.1950.tb00463.x
+  free: false
+
+unruh-1995:
+  source: "W. G. Unruh, Maintaining coherence in quantum computers, Physical Review A 51, 992 (1995)"
+  org: arXiv version
+  url: https://arxiv.org/abs/hep-th/9406058
+  free: true
+
+preskill-ch7:
+  source: "John Preskill, Lecture notes for Physics 229, Chapter 7: Quantum error correction"
+  org: Caltech
+  url: https://www.preskill.caltech.edu/ph229/notes/chap7.pdf
+  free: true
+
+gottesman-2009:
+  source: "Daniel Gottesman, An introduction to quantum error correction and fault-tolerant quantum computation, arXiv:0904.2557"
+  org: arXiv
+  url: https://arxiv.org/abs/0904.2557
+  free: true
+
+kelly-2015:
+  source: "Kelly et al., State preservation by repetitive error detection in a superconducting quantum circuit, Nature 519, 66 (2015)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1411.7403
+  free: true
+
+google-2021:
+  source: "Google Quantum AI, Exponential suppression of bit or phase flip errors with repetitive error correction, Nature 595, 383 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2102.06132
+  free: true
+
+cory-1998:
+  source: "Cory et al., Experimental quantum error correction, Physical Review Letters 81, 2152 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9802018
+  free: true
+
+shor-1995:
+  source: "Peter Shor, Scheme for reducing decoherence in quantum computer memory, Physical Review A 52, R2493 (1995)"
+  org: AT&T Bell Laboratories
+  url: https://doi.org/10.1103/PhysRevA.52.R2493
+  free: false
+
+laflamme-1996:
+  source: "Laflamme, Miquel, Paz and Zurek, Perfect quantum error correcting code, Physical Review Letters 77, 198 (1996)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9602019
+  free: true
+
+bennett-1996:
+  source: "Bennett, DiVincenzo, Smolin and Wootters, Mixed-state entanglement and quantum error correction, Physical Review A 54, 3824 (1996)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9604024
+  free: true
+
+gottesman-1997:
+  source: "Daniel Gottesman, Stabilizer codes and quantum error correction, PhD thesis, Caltech (1997)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/9705052
+  free: true
+
+steane-1996:
+  source: "Andrew Steane, Error correcting codes in quantum theory, Physical Review Letters 77, 793 (1996)"
+  org: American Physical Society
+  url: https://doi.org/10.1103/PhysRevLett.77.793
+  free: false
+
+calderbank-shor-1996:
+  source: "Calderbank and Shor, Good quantum error-correcting codes exist, Physical Review A 54, 1098 (1996)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9512032
+  free: true
+
+nigg-2014:
+  source: "Nigg et al., Quantum computations on a topologically encoded qubit, Science 345, 302 (2014)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1403.5426
+  free: true
+
+gottesman-1998:
+  source: "Daniel Gottesman, The Heisenberg representation of quantum computers, arXiv:quant-ph/9807006 (1998)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/9807006
+  free: true
+
+kitaev-2003:
+  source: "Alexei Kitaev, Fault-tolerant quantum computation by anyons, Annals of Physics 303, 2 (2003)"
+  org: arXiv version (1997)
+  url: https://arxiv.org/abs/quant-ph/9707021
+  free: true
+
+bravyi-kitaev-1998:
+  source: "Bravyi and Kitaev, Quantum codes on a lattice with boundary, arXiv:quant-ph/9811052 (1998)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/9811052
+  free: true
+
+dennis-2002:
+  source: "Dennis, Kitaev, Landahl and Preskill, Topological quantum memory, Journal of Mathematical Physics 43, 4452 (2002)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0110143
+  free: true
+
+fowler-2012:
+  source: "Fowler, Mariantoni, Martinis and Cleland, Surface codes: towards practical large-scale quantum computation, Physical Review A 86, 032324 (2012)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1208.0928
+  free: true
+
+edmonds-1965:
+  source: "Jack Edmonds, Paths, trees, and flowers, Canadian Journal of Mathematics 17, 449 (1965)"
+  org: Cambridge University Press
+  url: https://doi.org/10.4153/CJM-1965-045-4
+  free: false
+
+delfosse-nickerson-2021:
+  source: "Delfosse and Nickerson, Almost-linear time decoding algorithm for topological codes, Quantum 5, 595 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1709.06218
+  free: true
+
+higgott-gidney-2025:
+  source: "Higgott and Gidney, Sparse blossom: correcting a million errors per core second with minimum-weight matching, Quantum 9, 1600 (2025)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2303.15933
+  free: true
+
+panteleev-kalachev-2021:
+  source: "Panteleev and Kalachev, Degenerate quantum LDPC codes with good finite length performance, Quantum 5, 585 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1904.02703
+  free: true
+
+roffe-2020:
+  source: "Roffe, White, Burton and Campbell, Decoding across the quantum low-density parity-check code landscape, Physical Review Research 2, 043423 (2020)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2005.07016
+  free: true
+
+bausch-2024:
+  source: "Bausch et al., Learning high-accuracy error decoding for quantum processors, Nature 635, 834 (2024)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2310.05900
+  free: true
+
+acharya-2023:
+  source: "Google Quantum AI, Suppressing quantum errors by scaling a surface code logical qubit, Nature 614, 676 (2023)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2207.06431
+  free: true
+
+acharya-2025:
+  source: "Google Quantum AI and collaborators, Quantum error correction below the surface code threshold, Nature 638, 920 (2025)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2408.13687
+  free: true
+
+shor-1996:
+  source: "Peter Shor, Fault-tolerant quantum computation, 37th Symposium on Foundations of Computer Science, 56 (1996)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9605011
+  free: true
+
+aharonov-benor-1996:
+  source: "Aharonov and Ben-Or, Fault-tolerant quantum computation with constant error, arXiv:quant-ph/9611025 (1996)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/9611025
+  free: true
+
+klz-1998:
+  source: "Knill, Laflamme and Zurek, Resilient quantum computation: error models and thresholds, Proceedings of the Royal Society A (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9702058
+  free: true
+
+whp-2003:
+  source: "Wang, Harrington and Preskill, Confinement-Higgs transition in a disordered gauge theory and the accuracy threshold for quantum memory, Annals of Physics 303, 31 (2003)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0207088
+  free: true
+
+knill-2005:
+  source: "Emanuel Knill, Quantum computing with realistically noisy devices, Nature 434, 39 (2005)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0410199
+  free: true
+
+eastin-knill-2009:
+  source: "Eastin and Knill, Restrictions on transversal encoded quantum gate sets, Physical Review Letters 102, 110502 (2009)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0811.4262
+  free: true
+
+chao-reichardt-2018:
+  source: "Chao and Reichardt, Quantum error correction with only two extra qubits, Physical Review Letters 121, 050502 (2018)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1705.02329
+  free: true
+
+bravyi-kitaev-2005:
+  source: "Bravyi and Kitaev, Universal quantum computation with ideal Clifford gates and noisy ancillas, Physical Review A 71, 022316 (2005)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0403025
+  free: true
+
+litinski-2019-magic:
+  source: "Daniel Litinski, Magic state distillation: not as costly as you think, Quantum 3, 205 (2019)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1905.06903
+  free: true
+
+gidney-2024-cultivation:
+  source: "Gidney, Shutty and Jones, Magic state cultivation: growing T states as cheap as CNOT gates, arXiv:2409.17595 (preprint)"
+  org: Google Quantum AI
+  url: https://arxiv.org/abs/2409.17595
+  free: true
+
+rodriguez-2025:
+  source: "Sales Rodriguez et al., Experimental demonstration of logical magic state distillation, Nature 645, 620 (2025)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2412.15165
+  free: true
+
+horsman-2012:
+  source: "Horsman, Fowler, Devitt and Van Meter, Surface code quantum computing by lattice surgery, New Journal of Physics 14, 123011 (2012)"
+  org: New Journal of Physics (open access)
+  url: https://doi.org/10.1088/1367-2630/14/12/123011
+  free: true
+
+litinski-2019-game:
+  source: "Daniel Litinski, A game of surface codes: large-scale quantum computing with lattice surgery, Quantum 3, 128 (2019)"
+  org: Quantum (open access)
+  url: https://doi.org/10.22331/q-2019-03-05-128
+  free: true
+
+erhard-2021:
+  source: "Erhard et al., Entangling logical qubits with lattice surgery, Nature 589, 220 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2006.03071
+  free: true
+
+bravyi-2024:
+  source: "Bravyi et al., High-threshold and low-overhead fault-tolerant quantum memory, Nature 627, 778 (2024)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2308.07915
+  free: true
+
+breuckmann-eberhardt-2021:
+  source: "Breuckmann and Eberhardt, Quantum low-density parity-check codes, PRX Quantum 2, 040101 (2021)"
+  org: PRX Quantum (open access)
+  url: https://doi.org/10.1103/PRXQuantum.2.040101
+  free: true
+
+tillich-zemor-2014:
+  source: "Tillich and Zémor, Quantum LDPC codes with positive rate and minimum distance proportional to the square root of the blocklength, IEEE Transactions on Information Theory 60, 1193 (2014)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0903.0566
+  free: true
+
+bpt-2010:
+  source: "Bravyi, Poulin and Terhal, Tradeoffs for reliable quantum information storage in 2D systems, Physical Review Letters 104, 050503 (2010)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0909.5200
+  free: true
+
+panteleev-kalachev-2022:
+  source: "Panteleev and Kalachev, Asymptotically good quantum and locally testable classical LDPC codes, arXiv:2111.03654"
+  org: arXiv
+  url: https://arxiv.org/abs/2111.03654
+  free: true
+
+bluvstein-2024:
+  source: "Bluvstein et al., Logical quantum processor based on reconfigurable atom arrays, Nature 626, 58 (2024)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2312.03982
+  free: true
+
+maurer-2025:
+  source: "Maurer et al., Real-time decoding of the gross code memory with FPGAs, arXiv:2510.21600 (preprint)"
+  org: IBM Quantum
+  url: https://arxiv.org/abs/2510.21600
+  free: true
+
+egan-2021:
+  source: "Egan et al., Fault-tolerant control of an error-corrected qubit, Nature 598, 281 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2009.11482
+  free: true
+
+terhal-2015:
+  source: "Barbara Terhal, Quantum error correction for quantum memories, Reviews of Modern Physics 87, 307 (2015)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1302.3428
+  free: true

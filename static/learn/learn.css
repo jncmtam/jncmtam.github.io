@@ -199,7 +199,7 @@
 .prose .wg .wg-alt{font-size:15px}
 @media (max-width:600px){
   .wg-stage svg text{font-size:22px}
-  .wg-stage svg text.minor{display:none}
+  .wg-stage svg text.minor,.wg-stage svg .minor{display:none}
   .wg-stage svg text.boxed{font-size:14px}
 }
 

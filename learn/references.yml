@@ -1099,3 +1099,183 @@ karski-2009:
   org: arXiv version
   url: https://arxiv.org/abs/0907.1565
   free: true
+
+preskill-ch2:
+  source: "John Preskill, Lecture notes for Physics 229, Chapter 2: Foundations of quantum theory I, states and ensembles"
+  org: Caltech
+  url: https://www.preskill.caltech.edu/ph229/notes/chap2.pdf
+  free: true
+
+preskill-ch3:
+  source: "John Preskill, Lecture notes for Physics 229, Chapter 3: Foundations of quantum theory II, measurement and evolution"
+  org: Caltech
+  url: https://www.preskill.caltech.edu/ph229/notes/chap3.pdf
+  free: true
+
+preskill-ch4:
+  source: "John Preskill, Lecture notes for Physics 229, Chapter 4: Quantum entanglement"
+  org: Caltech
+  url: https://www.preskill.caltech.edu/ph229/notes/chap4.pdf
+  free: true
+
+preskill-ch5:
+  source: "John Preskill, Lecture notes for Physics 229, Chapter 5: Quantum information theory"
+  org: Caltech
+  url: https://www.preskill.caltech.edu/ph229/notes/chap5.pdf
+  free: true
+
+watrous-tqi:
+  source: "John Watrous, The Theory of Quantum Information, Cambridge University Press (2018)"
+  org: Author's free draft
+  url: https://cs.uwaterloo.ca/~watrous/TQI/
+  free: true
+
+wilde-2011:
+  source: "Mark Wilde, From classical to quantum Shannon theory (2011), the free version of Quantum Information Theory, Cambridge University Press"
+  org: arXiv
+  url: https://arxiv.org/abs/1106.1445
+  free: true
+
+landau-1927:
+  source: "Lev Landau, Das Dämpfungsproblem in der Wellenmechanik, Zeitschrift für Physik 45, 430 (1927)"
+  org: Springer
+  url: https://doi.org/10.1007/BF01343064
+  free: false
+
+schumacher-1995:
+  source: "Benjamin Schumacher, Quantum coding, Physical Review A 51, 2738 (1995)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevA.51.2738
+  free: false
+
+werner-1989:
+  source: "Reinhard Werner, Quantum states with Einstein-Podolsky-Rosen correlations admitting a hidden-variable model, Physical Review A 40, 4277 (1989)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevA.40.4277
+  free: false
+
+hahn-1950:
+  source: "Erwin Hahn, Spin echoes, Physical Review 80, 580 (1950)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRev.80.580
+  free: false
+
+stinespring-1955:
+  source: "W. Forrest Stinespring, Positive functions on C*-algebras, Proceedings of the American Mathematical Society 6, 211 (1955)"
+  org: AMS (open access)
+  url: https://doi.org/10.1090/S0002-9939-1955-0069403-4
+  free: true
+
+choi-1975:
+  source: "Man-Duen Choi, Completely positive linear maps on complex matrices, Linear Algebra and its Applications 10, 285 (1975)"
+  org: Elsevier
+  url: https://doi.org/10.1016/0024-3795(75)90075-0
+  free: false
+
+kraus-1983:
+  source: "Karl Kraus, States, Effects, and Operations: Fundamental Notions of Quantum Theory, Lecture Notes in Physics 190, Springer (1983)"
+  org: Springer
+  url: https://doi.org/10.1007/3-540-12732-1
+  free: false
+
+lindblad-1976:
+  source: "Göran Lindblad, On the generators of quantum dynamical semigroups, Communications in Mathematical Physics 48, 119 (1976)"
+  org: Springer
+  url: https://doi.org/10.1007/BF01608499
+  free: false
+
+uhlmann-1976:
+  source: "Armin Uhlmann, The transition probability in the state space of a *-algebra, Reports on Mathematical Physics 9, 273 (1976)"
+  org: Elsevier
+  url: https://doi.org/10.1016/0034-4877(76)90060-4
+  free: false
+
+jozsa-1994:
+  source: "Richard Jozsa, Fidelity for mixed quantum states, Journal of Modern Optics 41, 2315 (1994)"
+  org: Taylor & Francis
+  url: https://doi.org/10.1080/09500349414552171
+  free: false
+
+fuchs-vandegraaf-1999:
+  source: "Christopher Fuchs and Jeroen van de Graaf, Cryptographic distinguishability measures for quantum-mechanical states (1997)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/9712042
+  free: true
+
+helstrom-1969:
+  source: "Carl Helstrom, Quantum detection and estimation theory, Journal of Statistical Physics 1, 231 (1969)"
+  org: Springer
+  url: https://doi.org/10.1007/BF01007479
+  free: false
+
+ivanovic-1987:
+  source: "Igor Ivanovic, How to differentiate between non-orthogonal states, Physics Letters A 123, 257 (1987)"
+  org: Elsevier
+  url: https://doi.org/10.1016/0375-9601(87)90222-2
+  free: false
+
+peres-1988:
+  source: "Asher Peres, How to differentiate between non-orthogonal states, Physics Letters A 128, 19 (1988)"
+  org: Elsevier
+  url: https://doi.org/10.1016/0375-9601(88)91034-1
+  free: false
+
+barnett-croke-2009:
+  source: "Stephen Barnett and Sarah Croke, Quantum state discrimination (2008)"
+  org: arXiv
+  url: https://arxiv.org/abs/0810.1970
+  free: true
+
+holevo-1998:
+  source: "Alexander Holevo, The capacity of the quantum channel with general signal states, IEEE Transactions on Information Theory 44, 269 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9611023
+  free: true
+
+peres-1996:
+  source: "Asher Peres, Separability criterion for density matrices, Physical Review Letters 77, 1413 (1996)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9604005
+  free: true
+
+horodecki-1996:
+  source: "Michał, Paweł and Ryszard Horodecki, Separability of mixed states: necessary and sufficient conditions (1996)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/9605038
+  free: true
+
+wootters-1998:
+  source: "William Wootters, Entanglement of formation of an arbitrary state of two qubits, Physical Review Letters 80, 2245 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9709029
+  free: true
+
+horodecki-2009:
+  source: "Ryszard, Paweł, Michał and Karol Horodecki, Quantum entanglement, Reviews of Modern Physics 81, 865 (2009)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0702225
+  free: true
+
+krantz-2019:
+  source: "Philip Krantz and colleagues, A quantum engineer's guide to superconducting qubits, Applied Physics Reviews 6, 021318 (2019)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1904.06560
+  free: true
+
+schlosshauer-2019:
+  source: "Maximilian Schlosshauer, Quantum decoherence, Physics Reports 831, 1 (2019)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1911.06282
+  free: true
+
+zurek-2003:
+  source: "Wojciech Zurek, Decoherence, einselection, and the quantum origins of the classical, Reviews of Modern Physics 75, 715 (2003)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0105127
+  free: true
+
+place-2021:
+  source: "Alexander Place and colleagues, New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds (2020)"
+  org: arXiv
+  url: https://arxiv.org/abs/2003.00024
+  free: true

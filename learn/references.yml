@@ -691,3 +691,411 @@ terhal-2015:
   org: arXiv version
   url: https://arxiv.org/abs/1302.3428
   free: true
+
+deutsch-1985:
+  source: "David Deutsch, Quantum theory, the Church–Turing principle and the universal quantum computer, Proceedings of the Royal Society A 400, 97 (1985)"
+  org: Royal Society
+  url: https://royalsocietypublishing.org/doi/10.1098/rspa.1985.0070
+  free: false
+
+deutsch-jozsa-1992:
+  source: "David Deutsch and Richard Jozsa, Rapid solution of problems by quantum computation, Proceedings of the Royal Society A 439, 553 (1992)"
+  org: Royal Society
+  url: https://royalsocietypublishing.org/doi/10.1098/rspa.1992.0167
+  free: false
+
+cleve-1998:
+  source: "Richard Cleve, Artur Ekert, Chiara Macchiavello and Michele Mosca, Quantum algorithms revisited, Proceedings of the Royal Society A 454, 339 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9708016
+  free: true
+
+jones-mosca-1998:
+  source: "Jonathan Jones and Michele Mosca, Implementation of a quantum algorithm on a nuclear magnetic resonance quantum computer, Journal of Chemical Physics 109, 1648 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9801027
+  free: true
+
+bernstein-vazirani-1997:
+  source: "Ethan Bernstein and Umesh Vazirani, Quantum complexity theory, SIAM Journal on Computing 26, 1411 (1997)"
+  org: SIAM
+  url: https://doi.org/10.1137/S0097539796300921
+  free: false
+
+simon-1997:
+  source: "Daniel Simon, On the power of quantum computation, SIAM Journal on Computing 26, 1474 (1997)"
+  org: SIAM
+  url: https://doi.org/10.1137/S0097539796298637
+  free: false
+
+shor-1997:
+  source: "Peter Shor, Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer, SIAM Journal on Computing 26, 1484 (1997)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9508027
+  free: true
+
+shor-physics-today:
+  source: "Peter Shor on the genesis of Shor's algorithm, interview, Physics Today"
+  org: Physics Today
+  url: https://physicstoday.aip.org/features/peter-shor-on-the-genesis-of-shors-algorithm
+  free: true
+
+coppersmith-1994:
+  source: "Don Coppersmith, An approximate Fourier transform useful in quantum factoring, IBM Research Report RC 19642 (1994)"
+  org: arXiv version (2002)
+  url: https://arxiv.org/abs/quant-ph/0201067
+  free: true
+
+kitaev-1995:
+  source: "Alexei Kitaev, Quantum measurements and the Abelian stabilizer problem (1995)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/9511026
+  free: true
+
+vandersypen-2001:
+  source: "Lieven Vandersypen and colleagues, Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance, Nature 414, 883 (2001)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0112176
+  free: true
+
+grover-1996:
+  source: "Lov Grover, A fast quantum mechanical algorithm for database search, Proceedings of STOC 1996"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9605043
+  free: true
+
+bbht-1998:
+  source: "Michel Boyer, Gilles Brassard, Peter Høyer and Alain Tapp, Tight bounds on quantum searching, Fortschritte der Physik 46, 493 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9605034
+  free: true
+
+bhmt-2002:
+  source: "Gilles Brassard, Peter Høyer, Michele Mosca and Alain Tapp, Quantum amplitude amplification and estimation (2002)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0005055
+  free: true
+
+bbbv-1997:
+  source: "Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani, Strengths and weaknesses of quantum computing, SIAM Journal on Computing 26, 1510 (1997)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9701001
+  free: true
+
+zalka-1999:
+  source: "Christof Zalka, Grover's quantum searching algorithm is optimal, Physical Review A 60, 2746 (1999)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9711070
+  free: true
+
+babbush-2021:
+  source: "Ryan Babbush, Jarrod McClean, Michael Newman, Craig Gidney, Sergio Boixo and Hartmut Neven, Focus beyond quadratic speedups for error-corrected quantum advantage, PRX Quantum 2, 010103 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2011.04149
+  free: true
+
+aaronson-2015:
+  source: "Scott Aaronson, Read the fine print, Nature Physics 11, 291 (2015)"
+  org: Author's copy
+  url: https://www.scottaaronson.com/papers/qml.pdf
+  free: true
+
+lloyd-1996:
+  source: "Seth Lloyd, Universal quantum simulators, Science 273, 1073 (1996)"
+  org: Science
+  url: https://doi.org/10.1126/science.273.5278.1073
+  free: false
+
+childs-2021:
+  source: "Andrew Childs, Yuan Su, Minh Tran, Nathan Wiebe and Shuchen Zhu, Theory of Trotter error with commutator scaling, Physical Review X 11, 011020 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1912.08854
+  free: true
+
+low-chuang-2019:
+  source: "Guang Hao Low and Isaac Chuang, Hamiltonian simulation by qubitization, Quantum 3, 163 (2019)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1610.06546
+  free: true
+
+peruzzo-2014:
+  source: "Alberto Peruzzo and colleagues, A variational eigenvalue solver on a photonic quantum processor, Nature Communications 5, 4213 (2014)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1304.3061
+  free: true
+
+farhi-2014:
+  source: "Edward Farhi, Jeffrey Goldstone and Sam Gutmann, A quantum approximate optimization algorithm (2014)"
+  org: arXiv
+  url: https://arxiv.org/abs/1411.4028
+  free: true
+
+mcclean-2018:
+  source: "Jarrod McClean, Sergio Boixo, Vadim Smelyanskiy, Ryan Babbush and Hartmut Neven, Barren plateaus in quantum neural network training landscapes, Nature Communications 9, 4812 (2018)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1803.11173
+  free: true
+
+cerezo-2021:
+  source: "Marco Cerezo and colleagues, Variational quantum algorithms, Nature Reviews Physics 3, 625 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2012.09265
+  free: true
+
+hhl-2009:
+  source: "Aram Harrow, Avinatan Hassidim and Seth Lloyd, Quantum algorithm for linear systems of equations, Physical Review Letters 103, 150502 (2009)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0811.3171
+  free: true
+
+tang-2019:
+  source: "Ewin Tang, A quantum-inspired classical algorithm for recommendation systems, Proceedings of STOC 2019"
+  org: arXiv version
+  url: https://arxiv.org/abs/1807.04271
+  free: true
+
+aharonov-1993:
+  source: "Yakir Aharonov, Luiz Davidovich and Nicim Zagury, Quantum random walks, Physical Review A 48, 1687 (1993)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevA.48.1687
+  free: false
+
+childs-2003:
+  source: "Andrew Childs, Richard Cleve, Enrico Deotto, Edward Farhi, Sam Gutmann and Daniel Spielman, Exponential algorithmic speedup by quantum walk, Proceedings of STOC 2003"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0209131
+  free: true
+
+kempe-2003:
+  source: "Julia Kempe, Quantum random walks: an introductory overview, Contemporary Physics 44, 307 (2003)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0303081
+  free: true
+
+gidney-2025:
+  source: "Craig Gidney, How to factor 2048 bit RSA integers with less than a million noisy qubits (2025)"
+  org: arXiv
+  url: https://arxiv.org/abs/2505.15917
+  free: true
+
+beverland-2022:
+  source: "Michael Beverland and colleagues, Assessing requirements to scale to practical quantum advantage (2022)"
+  org: arXiv
+  url: https://arxiv.org/abs/2211.07629
+  free: true
+
+montanaro-2016:
+  source: "Ashley Montanaro, Quantum algorithms: an overview, npj Quantum Information 2, 15023 (2016)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1511.04206
+  free: true
+
+dalzell-2023:
+  source: "Alexander Dalzell and colleagues, Quantum algorithms: a survey of applications and end-to-end complexities (2023)"
+  org: arXiv
+  url: https://arxiv.org/abs/2310.03011
+  free: true
+
+kaplan-2016:
+  source: "Marc Kaplan, Gaëtan Leurent, Anthony Leverrier and María Naya-Plasencia, Breaking symmetric cryptosystems using quantum period finding, CRYPTO 2016"
+  org: arXiv version
+  url: https://arxiv.org/abs/1602.05973
+  free: true
+
+roetteler-2017:
+  source: "Martin Roetteler, Michael Naehrig, Krysta Svore and Kristin Lauter, Quantum resource estimates for computing elliptic curve discrete logarithms, ASIACRYPT 2017"
+  org: arXiv version
+  url: https://arxiv.org/abs/1706.06752
+  free: true
+
+smolin-2013:
+  source: "John Smolin, Graeme Smith and Alex Vargo, Oversimplifying quantum factoring, Nature 499, 163 (2013)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1301.7007
+  free: true
+
+beals-2001:
+  source: "Robert Beals, Harry Buhrman, Richard Cleve, Michele Mosca and Ronald de Wolf, Quantum lower bounds by polynomials, Journal of the ACM 48, 778 (2001)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9802049
+  free: true
+
+griffiths-niu-1996:
+  source: "Robert Griffiths and Chi-Sheng Niu, Semiclassical Fourier transform for quantum computation, Physical Review Letters 76, 3228 (1996)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9511007
+  free: true
+
+draper-2000:
+  source: "Thomas Draper, Addition on a quantum computer (2000)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/0008033
+  free: true
+
+cooley-tukey-1965:
+  source: "James Cooley and John Tukey, An algorithm for the machine calculation of complex Fourier series, Mathematics of Computation 19, 297 (1965)"
+  org: AMS
+  url: https://www.ams.org/mcom/1965-19-090/S0025-5718-1965-0178586-1/
+  free: true
+
+abrams-lloyd-1999:
+  source: "Daniel Abrams and Seth Lloyd, Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors, Physical Review Letters 83, 5162 (1999)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9807070
+  free: true
+
+aspuru-guzik-2005:
+  source: "Alán Aspuru-Guzik, Anthony Dutoi, Peter Love and Martin Head-Gordon, Simulated quantum computation of molecular energies, Science 309, 1704 (2005)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0604193
+  free: true
+
+reiher-2017:
+  source: "Markus Reiher, Nathan Wiebe, Krysta Svore, Dave Wecker and Matthias Troyer, Elucidating reaction mechanisms on quantum computers, PNAS 114, 7555 (2017)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1605.03590
+  free: true
+
+lee-2021:
+  source: "Joonho Lee, Dominic Berry, Craig Gidney, William Huggins, Jarrod McClean, Nathan Wiebe and Ryan Babbush, Even more efficient quantum computations of chemistry through tensor hypercontraction, PRX Quantum 2, 030305 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2011.03494
+  free: true
+
+beauregard-2003:
+  source: "Stéphane Beauregard, Circuit for Shor's algorithm using 2n+3 qubits, Quantum Information and Computation 3, 175 (2003)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0205095
+  free: true
+
+monz-2016:
+  source: "Thomas Monz and colleagues, Realization of a scalable Shor algorithm, Science 351, 1068 (2016)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1507.08852
+  free: true
+
+rsa-250:
+  source: "Paul Zimmermann, Factorization of RSA-250, announcement of 28 February 2020"
+  org: CARAMBA, Loria
+  url: https://caramba.loria.fr/rsa250.txt
+  free: true
+
+bht-1998:
+  source: "Gilles Brassard, Peter Høyer and Alain Tapp, Quantum counting, Proceedings of ICALP 1998"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9805082
+  free: true
+
+montanaro-2015:
+  source: "Ashley Montanaro, Quantum speedup of Monte Carlo methods, Proceedings of the Royal Society A 471, 20150301 (2015)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1504.06987
+  free: true
+
+jones-mosca-hansen-1998:
+  source: "Jonathan Jones, Michele Mosca and Rasmus Hansen, Implementation of a quantum search algorithm on a quantum computer, Nature 393, 344 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9805069
+  free: true
+
+fggs-1998:
+  source: "Edward Farhi, Jeffrey Goldstone, Sam Gutmann and Michael Sipser, A limit on the speed of quantum computation in determining parity, Physical Review Letters 81, 5442 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9802045
+  free: true
+
+abkrt-2021:
+  source: "Scott Aaronson, Shalev Ben-David, Robin Kothari, Shravas Rao and Avishay Tal, Degree vs. approximate degree and quantum implications of Huang's sensitivity theorem, Proceedings of STOC 2021"
+  org: arXiv version
+  url: https://arxiv.org/abs/2010.12629
+  free: true
+
+berry-2007:
+  source: "Dominic Berry, Graeme Ahokas, Richard Cleve and Barry Sanders, Efficient quantum algorithms for simulating sparse Hamiltonians, Communications in Mathematical Physics 270, 359 (2007)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0508139
+  free: true
+
+kim-2023:
+  source: "Youngseok Kim and colleagues, Evidence for the utility of quantum computing before fault tolerance, Nature 618, 500 (2023)"
+  org: Nature (open access)
+  url: https://www.nature.com/articles/s41586-023-06096-3
+  free: true
+
+tindall-2024:
+  source: "Joseph Tindall, Matthew Fishman, E. Miles Stoudenmire and Dries Sels, Efficient tensor network simulation of IBM's Eagle kicked Ising experiment, PRX Quantum 5, 010308 (2024)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2306.14887
+  free: true
+
+kandala-2017:
+  source: "Abhinav Kandala and colleagues, Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets, Nature 549, 242 (2017)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1704.05018
+  free: true
+
+wang-2021-nibp:
+  source: "Samson Wang, Enrico Fontana, M. Cerezo, Kunal Sharma, Akira Sone, Lukasz Cincio and Patrick Coles, Noise-induced barren plateaus in variational quantum algorithms, Nature Communications 12, 6961 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2007.14384
+  free: true
+
+goemans-williamson-1995:
+  source: "Michel Goemans and David Williamson, Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming, Journal of the ACM 42, 1115 (1995)"
+  org: ACM
+  url: https://doi.org/10.1145/227683.227684
+  free: false
+
+ambainis-2012:
+  source: "Andris Ambainis, Variable time amplitude amplification and a faster quantum algorithm for solving systems of linear equations, STACS 2012"
+  org: arXiv version
+  url: https://arxiv.org/abs/1010.4458
+  free: true
+
+childs-kothari-somma-2017:
+  source: "Andrew Childs, Robin Kothari and Rolando Somma, Quantum algorithm for systems of linear equations with exponentially improved dependence on precision, SIAM Journal on Computing 46, 1920 (2017)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1511.02306
+  free: true
+
+costa-2022:
+  source: "Pedro Costa, Dong An, Yuval Sanders, Yuan Su, Ryan Babbush and Dominic Berry, Optimal scaling quantum linear-systems solver via discrete adiabatic theorem, PRX Quantum 3, 040303 (2022)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2111.08152
+  free: true
+
+nayak-vishwanath-2000:
+  source: "Ashwin Nayak and Ashvin Vishwanath, Quantum walk on the line (2000)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/0010117
+  free: true
+
+farhi-gutmann-1998:
+  source: "Edward Farhi and Sam Gutmann, Quantum computation and decision trees, Physical Review A 58, 915 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/9706062
+  free: true
+
+ambainis-2007:
+  source: "Andris Ambainis, Quantum walk algorithm for element distinctness, SIAM Journal on Computing 37, 210 (2007)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0311001
+  free: true
+
+szegedy-2004:
+  source: "Mario Szegedy, Quantum speed-up of Markov chain based algorithms, Proceedings of FOCS 2004"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0401053
+  free: true
+
+childs-2009:
+  source: "Andrew Childs, Universal computation by quantum walk, Physical Review Letters 102, 180501 (2009)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0806.1972
+  free: true
+
+karski-2009:
+  source: "Michał Karski and colleagues, Quantum walk in position space with single optically trapped atoms, Science 325, 174 (2009)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0907.1565
+  free: true

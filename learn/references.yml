@@ -1621,3 +1621,291 @@ petit-2020:
   org: arXiv version
   url: https://arxiv.org/abs/1910.05289
   free: true
+
+watrous-2008:
+  source: "John Watrous, Quantum computational complexity, in the Encyclopedia of Complexity and Systems Science (2009)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0804.3401
+  free: true
+
+adleman-1997:
+  source: "Leonard Adleman, Jonathan DeMarrais and Ming-Deh Huang, Quantum computability, SIAM Journal on Computing 26, 1524 (1997)"
+  org: SIAM
+  url: https://doi.org/10.1137/S0097539795293639
+  free: false
+
+fortnow-rogers-1999:
+  source: "Lance Fortnow and John Rogers, Complexity limitations on quantum computation, Journal of Computer and System Sciences 59, 240 (1999)"
+  org: arXiv version
+  url: https://arxiv.org/abs/cs/9811023
+  free: true
+
+raz-tal-2022:
+  source: "Ran Raz and Avishay Tal, Oracle separation of BQP and PH, Journal of the ACM 69 (2022)"
+  org: ACM
+  url: https://doi.org/10.1145/3530258
+  free: false
+
+nisan-szegedy-1994:
+  source: "Noam Nisan and Mario Szegedy, On the degree of Boolean functions as real polynomials, Computational Complexity 4, 301 (1994)"
+  org: Springer
+  url: https://doi.org/10.1007/BF01263419
+  free: false
+
+ambainis-2002:
+  source: "Andris Ambainis, Quantum lower bounds by quantum arguments, Journal of Computer and System Sciences 64, 750 (2002)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0002066
+  free: true
+
+aaronson-shi-2004:
+  source: "Scott Aaronson and Yaoyun Shi, Quantum lower bounds for the collision and the element distinctness problems, Journal of the ACM 51, 595 (2004)"
+  org: ACM
+  url: https://doi.org/10.1145/1008731.1008735
+  free: false
+
+reichardt-2009:
+  source: "Ben Reichardt, Span programs and quantum query complexity: the general adversary bound is nearly tight for every Boolean function, FOCS 2009"
+  org: arXiv version
+  url: https://arxiv.org/abs/0904.2759
+  free: true
+
+abblss-2017:
+  source: "Andris Ambainis, Kaspars Balodis, Aleksandrs Belovs, Troy Lee, Miklos Santha and Juris Smotrovs, Separations in query complexity based on pointer functions, Journal of the ACM 64 (2017)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1506.04719
+  free: true
+
+aaronson-arkhipov-2013:
+  source: "Scott Aaronson and Alex Arkhipov, The computational complexity of linear optics, Theory of Computing 9, 143 (2013)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1011.3245
+  free: true
+
+bouland-2019:
+  source: "Adam Bouland, Bill Fefferman, Chinmay Nirkhe and Umesh Vazirani, On the complexity and verification of quantum random circuit sampling, Nature Physics 15, 159 (2019)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1803.04402
+  free: true
+
+wu-2021:
+  source: "Yulin Wu and colleagues, Strong quantum computational advantage using a superconducting quantum processor, Physical Review Letters 127, 180501 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2106.14734
+  free: true
+
+morvan-2024:
+  source: "Alexis Morvan and colleagues, Phase transitions in random circuit sampling, Nature 634, 328 (2024)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2304.11119
+  free: true
+
+hangleiter-eisert-2023:
+  source: "Dominik Hangleiter and Jens Eisert, Computational advantage of quantum random sampling, Reviews of Modern Physics 95, 035001 (2023)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2206.04079
+  free: true
+
+kitaev-shen-vyalyi-2002:
+  source: "Alexei Kitaev, Alexander Shen and Mikhail Vyalyi, Classical and Quantum Computation, American Mathematical Society (2002)"
+  org: AMS
+  url: https://doi.org/10.1090/gsm/047
+  free: false
+
+kempe-kitaev-regev-2006:
+  source: "Julia Kempe, Alexei Kitaev and Oded Regev, The complexity of the local Hamiltonian problem, SIAM Journal on Computing 35, 1070 (2006)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0406180
+  free: true
+
+aharonov-line-2009:
+  source: "Dorit Aharonov, Daniel Gottesman, Sandy Irani and Julia Kempe, The power of quantum systems on a line, Communications in Mathematical Physics 287, 41 (2009)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0705.4077
+  free: true
+
+schuch-verstraete-2009:
+  source: "Norbert Schuch and Frank Verstraete, Computational complexity of interacting electrons and fundamental limitations of density functional theory, Nature Physics 5, 732 (2009)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0712.0483
+  free: true
+
+gharibian-2015:
+  source: "Sevag Gharibian, Yichen Huang, Zeph Landau and Seung Woo Shin, Quantum Hamiltonian complexity, Foundations and Trends in Theoretical Computer Science 10, 159 (2015)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1401.3916
+  free: true
+
+anshu-2023:
+  source: "Anurag Anshu, Nikolas Breuckmann and Chinmay Nirkhe, NLTS Hamiltonians from good quantum codes, STOC 2023"
+  org: arXiv version
+  url: https://arxiv.org/abs/2206.13228
+  free: true
+
+marriott-watrous-2005:
+  source: "Chris Marriott and John Watrous, Quantum Arthur–Merlin games, Computational Complexity 14, 122 (2005)"
+  org: arXiv version
+  url: https://arxiv.org/abs/cs/0506068
+  free: true
+
+lee-2023:
+  source: "Seunghoon Lee and colleagues, Evaluating the evidence for exponential quantum advantage in ground-state quantum chemistry, Nature Communications 14, 1952 (2023)"
+  org: Nature Communications
+  url: https://doi.org/10.1038/s41467-023-37587-6
+  free: true
+
+kerenidis-prakash-2017:
+  source: "Iordanis Kerenidis and Anupam Prakash, Quantum recommendation systems, ITCS 2017"
+  org: arXiv version
+  url: https://arxiv.org/abs/1603.08675
+  free: true
+
+chia-2022:
+  source: "Nai-Hui Chia, András Gilyén, Tongyang Li, Han-Hsuan Lin, Ewin Tang and Chunhao Wang, Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning, Journal of the ACM 69 (2022)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1910.06151
+  free: true
+
+frieze-kannan-vempala-2004:
+  source: "Alan Frieze, Ravi Kannan and Santosh Vempala, Fast Monte-Carlo algorithms for finding low-rank approximations, Journal of the ACM 51, 1025 (2004)"
+  org: ACM
+  url: https://doi.org/10.1145/1039488.1039494
+  free: false
+
+tang-2021:
+  source: "Ewin Tang, Quantum principal component analysis only achieves an exponential speedup because of its state preparation assumptions, Physical Review Letters 127, 060503 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1811.00414
+  free: true
+
+arrazola-2020:
+  source: "Juan Miguel Arrazola, Alain Delgado, Bhaskar Roy Bardhan and Seth Lloyd, Quantum-inspired algorithms in practice, Quantum 4, 307 (2020)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1905.10415
+  free: true
+
+raussendorf-2003:
+  source: "Robert Raussendorf, Daniel Browne and Hans Briegel, Measurement-based quantum computation on cluster states, Physical Review A 68, 022312 (2003)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0301052
+  free: true
+
+briegel-2009:
+  source: "Hans Briegel and colleagues, Measurement-based quantum computation, Nature Physics 5, 19 (2009)"
+  org: Nature Physics
+  url: https://doi.org/10.1038/nphys1157
+  free: false
+
+farhi-2000:
+  source: "Edward Farhi, Jeffrey Goldstone, Sam Gutmann and Michael Sipser, Quantum computation by adiabatic evolution (2000)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/0001106
+  free: true
+
+farhi-2001:
+  source: "Edward Farhi and colleagues, A quantum adiabatic evolution algorithm applied to random instances of an NP-complete problem, Science 292, 472 (2001)"
+  org: Science
+  url: https://doi.org/10.1126/science.1057726
+  free: false
+
+aharonov-adiabatic-2007:
+  source: "Dorit Aharonov, Wim van Dam, Julia Kempe, Zeph Landau and Seth Lloyd, Adiabatic quantum computation is equivalent to standard quantum computation, SIAM Journal on Computing 37, 166 (2007)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0405098
+  free: true
+
+roland-cerf-2002:
+  source: "Jérémie Roland and Nicolas Cerf, Quantum search by local adiabatic evolution, Physical Review A 65, 042308 (2002)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0107015
+  free: true
+
+kadowaki-nishimori-1998:
+  source: "Tadashi Kadowaki and Hidetoshi Nishimori, Quantum annealing in the transverse Ising model, Physical Review E 58, 5355 (1998)"
+  org: arXiv version
+  url: https://arxiv.org/abs/cond-mat/9804280
+  free: true
+
+johnson-2011:
+  source: "Mark Johnson and colleagues, Quantum annealing with manufactured spins, Nature 473, 194 (2011)"
+  org: Nature
+  url: https://doi.org/10.1038/nature10012
+  free: false
+
+ronnow-2014:
+  source: "Troels Rønnow and colleagues, Defining and detecting quantum speedup, Science 345, 420 (2014)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1401.2910
+  free: true
+
+altshuler-2010:
+  source: "Boris Altshuler, Hari Krovi and Jérémie Roland, Anderson localization makes adiabatic quantum optimization fail, PNAS 107, 12446 (2010)"
+  org: arXiv version
+  url: https://arxiv.org/abs/0908.2782
+  free: true
+
+albash-lidar-2018:
+  source: "Tameem Albash and Daniel Lidar, Adiabatic quantum computation, Reviews of Modern Physics 90, 015002 (2018)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1611.04471
+  free: true
+
+king-2023:
+  source: "Andrew King and colleagues, Quantum critical dynamics in a 5,000-qubit programmable spin glass, Nature 617, 61 (2023)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2207.13800
+  free: true
+
+king-2025:
+  source: "Andrew King and colleagues, Beyond-classical computation in quantum simulation, Science 388, 199 (2025)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2403.00910
+  free: true
+
+bremner-2011:
+  source: "Michael Bremner, Richard Jozsa and Dan Shepherd, Classical simulation of commuting quantum computations implies collapse of the polynomial hierarchy, Proceedings of the Royal Society A 467, 459 (2011)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1005.1407
+  free: true
+
+preskill-2012:
+  source: "John Preskill, Quantum computing and the entanglement frontier (2012)"
+  org: arXiv
+  url: https://arxiv.org/abs/1203.5813
+  free: true
+
+bravyi-2sat-2006:
+  source: "Sergey Bravyi, Efficient algorithm for a quantum analogue of 2-SAT (2006)"
+  org: arXiv
+  url: https://arxiv.org/abs/quant-ph/0602108
+  free: true
+
+oliveira-terhal-2008:
+  source: "Roberto Oliveira and Barbara Terhal, The complexity of quantum spin systems on a two-dimensional square lattice, Quantum Information and Computation 8, 900 (2008)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0504050
+  free: true
+
+gilyen-lloyd-tang-2018:
+  source: "András Gilyén, Seth Lloyd and Ewin Tang, Quantum-inspired low-rank stochastic regression with logarithmic dependence on the dimension (2018)"
+  org: arXiv
+  url: https://arxiv.org/abs/1811.04909
+  free: true
+
+chia-lin-wang-2018:
+  source: "Nai-Hui Chia, Han-Hsuan Lin and Chunhao Wang, Quantum-inspired sublinear classical algorithms for solving low-rank linear systems (2018)"
+  org: arXiv
+  url: https://arxiv.org/abs/1811.04852
+  free: true
+
+tindall-2025:
+  source: "Joseph Tindall, Antonio Mello, Matt Fishman, Miles Stoudenmire and Dries Sels, Dynamics of disordered quantum systems with two- and three-dimensional tensor networks (2025)"
+  org: arXiv
+  url: https://arxiv.org/abs/2503.05693
+  free: true
+
+mauron-carleo-2025:
+  source: "Linda Mauron and Giuseppe Carleo, Challenging the quantum advantage frontier with large-scale classical simulations of annealing dynamics (2025)"
+  org: arXiv
+  url: https://arxiv.org/abs/2503.08247
+  free: true

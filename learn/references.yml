@@ -2197,3 +2197,141 @@ chrome-mlkem-2024:
   org: Google
   url: https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
   free: true
+
+temme-2017:
+  source: "Kristan Temme, Sergey Bravyi and Jay M. Gambetta, Error mitigation for short-depth quantum circuits, Physical Review Letters 119, 180509 (2017)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1612.02058
+  free: true
+
+li-benjamin-2017:
+  source: "Ying Li and Simon C. Benjamin, Efficient variational quantum simulator incorporating active error minimisation, Physical Review X 7, 021050 (2017)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1611.09301
+  free: true
+
+kandala-2019:
+  source: "Abhinav Kandala and colleagues, Extending the computational reach of a noisy superconducting quantum processor, Nature 567, 491 (2019)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1805.04492
+  free: true
+
+giurgica-tiron-2020:
+  source: "Tudor Giurgica-Tiron and colleagues, Digital zero noise extrapolation for quantum error mitigation, IEEE International Conference on Quantum Computing and Engineering (2020)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2005.10921
+  free: true
+
+van-den-berg-2023:
+  source: "Ewout van den Berg, Zlatko K. Minev, Abhinav Kandala and Kristan Temme, Probabilistic error cancellation with sparse Pauli-Lindblad models on noisy quantum processors, Nature Physics 19, 1116 (2023)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2201.09866
+  free: true
+
+cai-2023:
+  source: "Zhenyu Cai and colleagues, Quantum error mitigation, Reviews of Modern Physics 95, 045005 (2023)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2210.00921
+  free: true
+
+bravyi-2021:
+  source: "Sergey Bravyi and colleagues, Mitigating measurement errors in multiqubit experiments, Physical Review A 103, 042605 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2006.14044
+  free: true
+
+nation-2021:
+  source: "Paul D. Nation, Hwajung Kang, Neereja Sundaresan and Jay M. Gambetta, Scalable mitigation of measurement errors on quantum computers, PRX Quantum 2, 040326 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2108.12518
+  free: true
+
+li-ding-xie-2019:
+  source: "Gushu Li, Yufei Ding and Yuan Xie, Tackling the qubit mapping problem for NISQ-era quantum devices, ASPLOS 2019, pages 1001 to 1014"
+  org: arXiv version
+  url: https://arxiv.org/abs/1809.02573
+  free: true
+
+javadi-abhari-2024:
+  source: "Ali Javadi-Abhari and colleagues, Quantum computing with Qiskit (2024)"
+  org: arXiv
+  url: https://arxiv.org/abs/2405.08810
+  free: true
+
+mitarai-2018:
+  source: "Kosuke Mitarai, Makoto Negoro, Masahiro Kitagawa and Keisuke Fujii, Quantum circuit learning, Physical Review A 98, 032309 (2018)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1803.00745
+  free: true
+
+schuld-2019:
+  source: "Maria Schuld and colleagues, Evaluating analytic gradients on quantum hardware, Physical Review A 99, 032331 (2019)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1811.11184
+  free: true
+
+preskill-2018:
+  source: "John Preskill, Quantum computing in the NISQ era and beyond, Quantum 2, 79 (2018)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1801.00862
+  free: true
+
+bharti-2022:
+  source: "Kishor Bharti and colleagues, Noisy intermediate-scale quantum algorithms, Reviews of Modern Physics 94, 015004 (2022)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2101.08448
+  free: true
+
+vidal-2003:
+  source: "Guifré Vidal, Efficient classical simulation of slightly entangled quantum computations, Physical Review Letters 91, 147902 (2003)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0301063
+  free: true
+
+schollwock-2011:
+  source: "Ulrich Schollwöck, The density-matrix renormalization group in the age of matrix product states, Annals of Physics 326, 96 (2011)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1008.3477
+  free: true
+
+haner-steiger-2017:
+  source: "Thomas Häner and Damian S. Steiger, 0.5 petabyte simulation of a 45-qubit quantum circuit, SC17 (2017)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1704.01127
+  free: true
+
+bayraktar-2023:
+  source: "Harun Bayraktar and colleagues, cuQuantum SDK: a high-performance library for accelerating quantum science (2023)"
+  org: arXiv
+  url: https://arxiv.org/abs/2308.01999
+  free: true
+
+qiskit-repo:
+  source: "Qiskit, source code, tutorials and API reference"
+  org: GitHub
+  url: https://github.com/Qiskit/qiskit
+  free: true
+
+qiskit-ibm-runtime-repo:
+  source: "Qiskit IBM Runtime, the client for IBM's cloud quantum computers"
+  org: GitHub
+  url: https://github.com/Qiskit/qiskit-ibm-runtime
+  free: true
+
+qiskit-aer-docs:
+  source: "Qiskit Aer, documentation of the high-performance simulators"
+  org: Qiskit
+  url: https://qiskit.github.io/qiskit-aer/
+  free: true
+
+cirq-docs:
+  source: "Cirq documentation"
+  org: Google Quantum AI
+  url: https://quantumai.google/cirq
+  free: true
+
+cudaq-docs:
+  source: "CUDA-Q documentation"
+  org: NVIDIA
+  url: https://nvidia.github.io/cuda-quantum/latest/index.html
+  free: true

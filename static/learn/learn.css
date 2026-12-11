@@ -82,6 +82,10 @@
 .prose .box.try{background:var(--wg-bg);color:var(--wg-ink);border-color:var(--wg-rule);border-left-color:var(--acc)}
 .prose .box.try .box-k{color:var(--acc)}
 .prose .box.try .box-t{color:var(--wg-ink)}
+.prose .nb-links{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+.prose .nb-links a{font:500 14px/1.2 var(--sans);color:var(--wg-ink);text-decoration:none;border:1px solid var(--wg-rule);border-radius:3px;padding:9px 13px}
+.prose .nb-links a:first-child{background:var(--acc);border-color:var(--acc);color:#101010;font-weight:600}
+.prose .nb-links a:hover{border-color:var(--acc)}
 .prose .box.exercise{background:transparent}
 .prose .box.aside{background:transparent;border-left-color:var(--rule)}
 .prose details.box{padding:0;border-left-color:var(--rule)}

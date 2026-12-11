@@ -42,16 +42,16 @@ quiz:
     answer: 2
     why: "S multiplies the amplitude of $\\ket{1}$ by $i$, a phase of 90°. T is half of that, 45°, and Z is twice, 180°."
   - q: "A run of 100 one-qubit gates acts on a single qubit. Which statement is true?"
-    options: ["It needs at least 100 steps on any hardware", "It equals one turn about one axis, up to a global phase", "It can only be simplified if all the gates commute", "It equals the identity on average"]
-    answer: 1
+    options: ["It needs at least 100 steps on any hardware", "It equals the identity on average", "It can only be simplified if all the gates commute", "It equals one turn about one axis, up to a global phase"]
+    answer: 3
     why: "The product of the 100 matrices is one 2×2 unitary, and every 2×2 unitary is a turn of the sphere times a global phase."
   - q: "How do $XZ$ and $ZX$ compare?"
     options: ["They are equal", "$XZ = -ZX$: on a lone qubit they do the same thing", "$XZ = -ZX$: they turn the sphere about different axes", "$XZ$ is not a valid gate"]
     answer: 1
     why: "The Pauli matrices anticommute, so $XZ = -ZX$. The factor $-1$ is a global phase: both products are a half turn about $y$."
   - q: "$R_x(90°)$ is applied to $\\ket{0}$. Where does the arrow point?"
-    options: ["Along $+y$", "Along $-y$", "Along $+x$", "45° from the north pole"]
-    answer: 1
+    options: ["Along $+y$", "45° from the north pole", "Along $+x$", "Along $-y$"]
+    answer: 3
     why: "$R_x(90°)$ turns the arrow by the full 90° about $x$, carrying the north pole to $-y$. The state is $\\cos 45°\\ket{0} - i\\sin 45°\\ket{1} = \\ket{-i}$. Only the amplitudes turn by half the angle."
 ---
 

@@ -34,12 +34,12 @@ reading:
     why: "Felix Bloch's account of nuclear spins turning in magnetic fields. The sphere is named after him, and the same physics runs every MRI scanner."
 quiz:
   - q: "Where on the Bloch sphere is $\\frac{1}{\\sqrt2}\\left(\\ket{0} - i\\ket{1}\\right)$?"
-    options: ["At the north pole", "On the equator, at the end of the $-y$ axis", "On the equator, at the end of the $-x$ axis", "At the south pole"]
-    answer: 1
+    options: ["On the equator, at the end of the $-y$ axis", "At the north pole", "On the equator, at the end of the $-x$ axis", "At the south pole"]
+    answer: 0
     why: "Both amplitudes have size $\\frac{1}{\\sqrt2}$, so $\\theta = 90°$ and the point is on the equator. The relative phase is the angle of $-i$, which is $-90°$ or $270°$, so the arrow points along $-y$. This state is called $\\ket{-i}$."
   - q: "Two states sit at opposite ends of a diameter of the Bloch sphere. What does that tell you?"
-    options: ["One is the other multiplied by $-1$", "A suitable measurement tells them apart every time", "They give the same probabilities for 0 and 1", "One of them must be $\\ket{0}$"]
-    answer: 1
+    options: ["One is the other multiplied by $-1$", "They give the same probabilities for 0 and 1", "A suitable measurement tells them apart every time", "One of them must be $\\ket{0}$"]
+    answer: 2
     why: "Opposite points are perpendicular states, as $\\ket{0}$ and $\\ket{1}$ are, and a measurement set up for one of them never confuses it with the other. Multiplying a state by $-1$ does not move its point at all."
   - q: "A qubit's arrow points at height $z = 0.6$. Measured as 0 or 1, what is $P(0)$?"
     options: ["0.6", "0.8", "0.36", "0.3"]
@@ -50,8 +50,8 @@ quiz:
     answer: 2
     why: "That turn swaps the north pole with $\\ket{+}$ and the south pole with $\\ket{-}$, which is what the Hadamard gate H, the beam splitter of Lesson 1.1, does."
   - q: "You turn a qubit 360° about the $x$ axis. What has changed?"
-    options: ["Nothing at all", "Its arrow now points the opposite way", "Its amplitudes are multiplied by $-1$, which no measurement on this qubit alone can detect", "Its probabilities for 0 and 1 have swapped"]
-    answer: 2
+    options: ["Its amplitudes are multiplied by $-1$, which no measurement on this qubit alone can detect", "Its arrow now points the opposite way", "Nothing at all", "Its probabilities for 0 and 1 have swapped"]
+    answer: 0
     why: "Every full turn multiplies the state by $-1$, a global phase. It becomes visible only next to something that was not turned, as the untouched path was for the neutrons."
 ---
 

@@ -50,12 +50,12 @@ quiz:
     answer: 2
     why: "$Z\\ket{+} = \\ket{-}$ and $\\langle +|-\\rangle = 0$. Measuring Z on $\\ket{+}$ gives +1 and −1 equally often, so the average is 0, the height of $\\ket{+}$ on the Bloch sphere."
   - q: "Where do the eigenvalues of a unitary matrix lie?"
-    options: ["On the real line", "On the unit circle", "At 0 and 1 only", "Anywhere in the complex plane"]
-    answer: 1
+    options: ["On the unit circle", "On the real line", "At 0 and 1 only", "Anywhere in the complex plane"]
+    answer: 0
     why: "If $U\\ket{v} = \\lambda\\ket{v}$ then $\\|U\\ket{v}\\| = |\\lambda|\\,\\|v\\|$, and a unitary preserves length, so $|\\lambda| = 1$. Phase estimation, Lesson 2.4, reads out the angle of such an eigenvalue."
   - q: "How are $XZ$ and $ZX$ related?"
-    options: ["They are equal", "$XZ = -ZX$", "$XZ = (ZX)^{-1}$ only up to a factor $i$", "$XZ = ZX + I$"]
-    answer: 1
+    options: ["They are equal", "$XZ = (ZX)^{-1}$ only up to a factor $i$", "$XZ = -ZX$", "$XZ = ZX + I$"]
+    answer: 2
     why: "$XZ = \\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ and $ZX = \\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$: they anticommute. On one qubit the difference is a global sign, but in error correction the sign is how errors are detected."
 ---
 

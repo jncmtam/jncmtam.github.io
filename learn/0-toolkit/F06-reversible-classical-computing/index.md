@@ -38,16 +38,16 @@ reading:
     why: "A full resource estimate for factoring 2048-bit numbers, dominated by reversible modular arithmetic of the kind sketched in this lesson."
 quiz:
   - q: "Why is the AND gate irreversible?"
-    options: ["It uses more energy than other gates", "Three different inputs give the same output, so the input cannot be recovered", "It has two inputs", "It cannot be built from transistors"]
-    answer: 1
+    options: ["Three different inputs give the same output, so the input cannot be recovered", "It uses more energy than other gates", "It has two inputs", "It cannot be built from transistors"]
+    answer: 0
     why: "00, 01 and 10 all give 0. Seeing the output 0, you cannot tell which input produced it. A gate is reversible exactly when its truth table is one-to-one."
   - q: "What does the Toffoli gate do to $(a, b, c)$?"
-    options: ["$(a, b, a \\oplus b)$", "$(a, b, c \\oplus ab)$", "$(b, a, c)$", "$(a, a \\oplus b, c)$"]
-    answer: 1
+    options: ["$(a, b, a \\oplus b)$", "$(b, a, c)$", "$(a, b, c \\oplus ab)$", "$(a, a \\oplus b, c)$"]
+    answer: 2
     why: "It flips the target $c$ when both controls are 1. With $c = 0$ it computes $a \\wedge b$; with $c = 1$ it computes NAND. The controls pass through unchanged, which keeps it reversible."
   - q: "A quantum algorithm computes $f(x)$ into a register and leaves scratch bits $g(x)$ behind. What goes wrong?"
-    options: ["Nothing, the scratch bits can be ignored", "The scratch bits are entangled with $x$ and act as a record that destroys interference between different $x$", "The computation becomes irreversible", "The answer is wrong"]
-    answer: 1
+    options: ["The scratch bits are entangled with $x$ and act as a record that destroys interference between different $x$", "Nothing, the scratch bits can be ignored", "The computation becomes irreversible", "The answer is wrong"]
+    answer: 0
     why: "Leftover bits that depend on $x$ are a which-path record, as in Lesson 1.1: amplitudes for different $x$ can no longer cancel. Bennett's uncomputation resets them to 0."
   - q: "What is $U_f\\ket{x}\\ket{-}$, for the oracle $U_f\\ket{x}\\ket{y} = \\ket{x}\\ket{y \\oplus f(x)}$?"
     options: ["$\\ket{x}\\ket{-}$", "$\\ket{x}\\ket{f(x)}$", "$(-1)^{f(x)}\\ket{x}\\ket{-}$", "$\\ket{f(x)}\\ket{-}$"]

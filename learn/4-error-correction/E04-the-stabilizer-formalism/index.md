@@ -42,16 +42,16 @@ quiz:
     answer: 0
     why: "Each independent generator halves the dimension: $2^7 / 2^6 = 2$, a single logical qubit. In general $k = n - r$ for $r$ generators."
   - q: "When does a stabilizer code detect a Pauli error $E$?"
-    options: ["When $E$ has weight at least 2", "When $E$ commutes with every generator", "When $E$ anticommutes with at least one stabilizer generator", "Always"]
-    answer: 2
+    options: ["When $E$ anticommutes with at least one stabilizer generator", "When $E$ commutes with every generator", "When $E$ has weight at least 2", "Always"]
+    answer: 0
     why: "If $E$ anticommutes with a generator $g$, then $g E\\ket{\\psi} = -E\\ket{\\psi}$, so measuring $g$ gives $-1$. An error that commutes with every generator is invisible: either harmless, if it lies in the stabilizer group, or a logical operator."
   - q: "What is a logical operator of a stabilizer code?"
     options: ["A Pauli operator that commutes with every stabilizer but is not itself in the stabilizer group", "Any stabilizer generator", "Any operator of weight 1", "An operator that anticommutes with every generator"]
     answer: 0
     why: "It maps the code space to itself, since it commutes with the stabilizers, but acts nontrivially on it. The smallest weight of such an operator is the code's distance."
   - q: "Why must a nondegenerate code that corrects every single-qubit error on one logical qubit use at least five qubits?"
-    options: ["Because of the no-cloning theorem", "Because the Pauli group has five elements", "It needs a distinct syndrome for no error and each of the $3n$ single errors: $1 + 3n \\le 2^{n-1}$, which first holds at $n = 5$", "Because $2^5 = 32$ is the first power of two above 30"]
-    answer: 2
+    options: ["Because of the no-cloning theorem", "It needs a distinct syndrome for no error and each of the $3n$ single errors: $1 + 3n \\le 2^{n-1}$, which first holds at $n = 5$", "Because the Pauli group has five elements", "Because $2^5 = 32$ is the first power of two above 30"]
+    answer: 1
     why: "With $n - 1$ generators there are $2^{n-1}$ syndromes. At $n = 4$, $1 + 12 = 13 > 8$; at $n = 5$, $1 + 15 = 16 = 16$, with no syndrome to spare."
 ---
 

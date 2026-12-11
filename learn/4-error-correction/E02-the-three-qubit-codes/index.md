@@ -34,20 +34,20 @@ reading:
     why: "Data qubits and measure qubits in a line, checking neighbouring parities round after round."
 quiz:
   - q: "In the bit-flip code, the check $Z_1Z_2$ reads $-1$ and $Z_2Z_3$ reads $-1$. Which correction is applied?"
-    options: ["X on qubit 2", "X on qubit 1", "X on qubit 3", "None"]
-    answer: 0
+    options: ["X on qubit 3", "X on qubit 1", "X on qubit 2", "None"]
+    answer: 2
     why: "Qubit 2 is the one that disagrees with both neighbours, so both checks that contain it light up. A flip on qubit 1 lights only $Z_1Z_2$, and one on qubit 3 only $Z_2Z_3$."
   - q: "Why does measuring $Z_1 Z_2$ on $\\alpha\\ket{000} + \\beta\\ket{111}$, or on that state after a single flip, leave $\\alpha$ and $\\beta$ untouched?"
-    options: ["Because the measurement is done very gently", "Because $Z_1Z_2$ commutes with every operator", "Because both terms of the state give the same value of $Z_1Z_2$, so the outcome carries no information about $\\alpha$ and $\\beta$", "Because the helper qubit is discarded"]
-    answer: 2
+    options: ["Because both terms of the state give the same value of $Z_1Z_2$, so the outcome carries no information about $\\alpha$ and $\\beta$", "Because $Z_1Z_2$ commutes with every operator", "Because the measurement is done very gently", "Because the helper qubit is discarded"]
+    answer: 0
     why: "The state is an eigenstate of $Z_1Z_2$. Measuring it returns the eigenvalue with certainty and leaves the state as it was."
   - q: "Noise applies $\\cos\\theta\\, I - i\\sin\\theta\\, X_1$ to an encoded state. What does the syndrome measurement leave?"
-    options: ["With probability $\\cos^2\\theta$ the original state, with probability $\\sin^2\\theta$ the state with a full X on qubit 1, which the table corrects", "A state rotated by $\\theta$, which cannot be corrected", "Always the original state", "A mixed state that no correction can purify"]
-    answer: 0
+    options: ["A state rotated by $\\theta$, which cannot be corrected", "With probability $\\cos^2\\theta$ the original state, with probability $\\sin^2\\theta$ the state with a full X on qubit 1, which the table corrects", "Always the original state", "A mixed state that no correction can purify"]
+    answer: 1
     why: "The two parts of the state have different syndromes, so the measurement picks one of them. Both outcomes lead back to the encoded state."
   - q: "What are the two logical basis states of the phase-flip code?"
-    options: ["$\\ket{000}$ and $\\ket{111}$", "$\\ket{0+0}$ and $\\ket{1-1}$", "$\\ket{+++}$ and $\\ket{---}$", "$\\ket{+00}$ and $\\ket{-11}$"]
-    answer: 2
+    options: ["$\\ket{000}$ and $\\ket{111}$", "$\\ket{0+0}$ and $\\ket{1-1}$", "$\\ket{+00}$ and $\\ket{-11}$", "$\\ket{+++}$ and $\\ket{---}$"]
+    answer: 3
     why: "In the Hadamard basis a phase flip acts as a bit flip, so the phase-flip code is the bit-flip code with H applied to every qubit."
   - q: "Which single-qubit error goes unnoticed by the phase-flip code and damages the encoded qubit?"
     options: ["X on any qubit", "Z on any qubit", "No single error: the code corrects all of them", "Only Y on qubit 2"]

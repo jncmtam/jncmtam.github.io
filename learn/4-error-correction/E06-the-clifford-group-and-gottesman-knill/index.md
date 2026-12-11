@@ -34,24 +34,24 @@ reading:
     why: "How Clifford gates, easy to simulate on their own, become universal when given suitable extra states."
 quiz:
   - q: "What makes a unitary $U$ a Clifford gate?"
-    options: ["Conjugating any Pauli operator by $U$ gives another Pauli operator: $UPU^\\dagger$ is a Pauli for every Pauli $P$", "It is a product of Hadamard gates", "It commutes with every Pauli", "It has only real entries"]
-    answer: 0
+    options: ["It has only real entries", "It is a product of Hadamard gates", "It commutes with every Pauli", "Conjugating any Pauli operator by $U$ gives another Pauli operator: $UPU^\\dagger$ is a Pauli for every Pauli $P$"]
+    answer: 3
     why: "Clifford gates map Pauli strings to Pauli strings, so a list of stabilizer generators stays a list of Pauli strings as the circuit runs."
   - q: "How many single-qubit Clifford gates are there, ignoring global phase?"
-    options: ["6", "8", "24", "Infinitely many"]
-    answer: 2
+    options: ["6", "8", "Infinitely many", "24"]
+    answer: 3
     why: "They are the rotations of the Bloch sphere that permute the six points $\\pm x, \\pm y, \\pm z$, the 24 rotations of a cube."
   - q: "The state $\\frac{1}{\\sqrt2}(\\ket{000} + \\ket{111})$, with generators $XXX$, $ZZI$, $IZZ$, has qubit 1 measured, giving 0. What happens when qubit 2 is measured next?"
-    options: ["It gives 0 with certainty", "It gives 0 or 1 at random", "It gives 1 with certainty", "The measurement is not allowed"]
-    answer: 0
+    options: ["It gives 1 with certainty", "It gives 0 or 1 at random", "It gives 0 with certainty", "The measurement is not allowed"]
+    answer: 2
     why: "After the first measurement the generators are $ZII$, $ZZI$, $IZZ$. $Z_2$ is the product of $ZII$ and $ZZI$, both with sign $+$, so the outcome is fixed at 0."
   - q: "Why is the T gate not a Clifford gate?"
-    options: ["It is not unitary", "It does not commute with Z", "It maps X to $(X + Y)/\\sqrt2$, which is not a Pauli operator", "It acts on two qubits"]
-    answer: 2
+    options: ["It is not unitary", "It maps X to $(X + Y)/\\sqrt2$, which is not a Pauli operator", "It does not commute with Z", "It acts on two qubits"]
+    answer: 1
     why: "A Clifford gate must send each Pauli to a Pauli. T sends X to an equal mixture of X and Y, so stabilizer generators stop being Pauli strings."
   - q: "Why can error-correction circuits with thousands of qubits be simulated on a laptop?"
-    options: ["Because encoding, syndrome measurement and corrections use Clifford gates and Pauli measurements, and errors are modelled as random Paulis", "Because the qubits are not entangled", "Because error correction uses few gates", "Because the simulation is only approximate"]
-    answer: 0
+    options: ["Because the qubits are not entangled", "Because encoding, syndrome measurement and corrections use Clifford gates and Pauli measurements, and errors are modelled as random Paulis", "Because error correction uses few gates", "Because the simulation is only approximate"]
+    answer: 1
     why: "Everything in a memory experiment stays within the stabilizer formalism, which the Gottesman–Knill theorem says a classical computer can track efficiently."
 ---
 

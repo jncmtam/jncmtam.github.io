@@ -36,12 +36,12 @@ quiz:
     answer: 1
     why: "$\\sqrt{\\hat p(1 - \\hat p)/N} = \\sqrt{0.25 \\times 0.75 / 400} = \\sqrt{0.000469} \\approx 0.0217$. A 95% interval is about $0.25 \\pm 0.04$."
   - q: "You want to halve the error bar on an estimated probability. How many more shots do you need?"
-    options: ["Twice as many", "Four times as many", "Ten times as many", "One more shot per qubit"]
-    answer: 1
+    options: ["Twice as many", "Ten times as many", "Four times as many", "One more shot per qubit"]
+    answer: 2
     why: "The standard error falls as $1/\\sqrt N$. Halving it needs $N$ to grow by a factor $2^2 = 4$; a tenfold improvement needs a hundredfold more shots."
   - q: "Two qubits give 00 and 11, each in half the shots, and never 01 or 10. Which statement is true?"
-    options: ["The qubits' results are independent", "$\\langle Z \\otimes Z\\rangle = 1$", "$\\langle Z\\rangle = 1$ for each qubit", "$P(00) = P(0)P(0)$"]
-    answer: 1
+    options: ["The qubits' results are independent", "$P(00) = P(0)P(0)$", "$\\langle Z\\rangle = 1$ for each qubit", "$\\langle Z \\otimes Z\\rangle = 1$"]
+    answer: 3
     why: "The two results always agree, so the product of the $\\pm 1$ values is always $+1$ and $\\langle Z\\otimes Z\\rangle = 1$. Each qubit alone averages to 0, and $P(00) = \\frac12 \\ne \\frac14$, so they are not independent."
   - q: "A run of 1,000 shots shows no errors at all. With 95% confidence, the true error rate is below about"
     options: ["0", "0.1%", "0.3%", "5%"]

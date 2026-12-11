@@ -45,16 +45,16 @@ quiz:
     answer: 3
     why: "Below threshold, each step up in distance divides the logical error by a factor that grows as the physical error falls."
   - q: "Why is the surface code's threshold about 10% in one study and about 1% in another?"
-    options: ["One of them is wrong", "They assume different noise: perfect checks in the first, faulty gates and measurements in every part of the circuit in the second", "They use different definitions of distance", "One uses qubits and the other qubits on a torus"]
-    answer: 1
+    options: ["They assume different noise: perfect checks in the first, faulty gates and measurements in every part of the circuit in the second", "One of them is wrong", "They use different definitions of distance", "One uses qubits and the other qubits on a torus"]
+    answer: 0
     why: "A threshold belongs to a code, a noise model and a decoder together. Each extra source of faults lowers it."
   - q: "Google reported $\\Lambda = 2.14$ for its surface codes. What does that number mean?"
-    options: ["The physical error rate is 2.14%", "The threshold is 2.14 times the physical error", "Distance 7 needs 2.14 times as many qubits as distance 5", "The logical error per cycle is divided by about 2.14 for each increase of two in the distance"]
-    answer: 3
+    options: ["The physical error rate is 2.14%", "The logical error per cycle is divided by about 2.14 for each increase of two in the distance", "Distance 7 needs 2.14 times as many qubits as distance 5", "The threshold is 2.14 times the physical error"]
+    answer: 1
     why: "$\\Lambda$ is the suppression factor between distances $d$ and $d + 2$. It is roughly the ratio of the threshold to the physical error rate."
   - q: "Which kind of error can defeat the scaling of a surface code even below threshold?"
-    options: ["Independent errors on single qubits", "Correlated errors that hit many qubits at once, such as bursts from high-energy radiation", "Measurement errors", "Errors on measure qubits"]
-    answer: 1
+    options: ["Independent errors on single qubits", "Errors on measure qubits", "Measurement errors", "Correlated errors that hit many qubits at once, such as bursts from high-energy radiation"]
+    answer: 3
     why: "The threshold argument assumes faults are mostly independent and local. An event that flips a large region at once is not suppressed by distance, and it sets a floor on the logical error rate."
 ---
 

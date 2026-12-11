@@ -34,20 +34,20 @@ reading:
     why: "A descendant of Shor's code, the Bacon–Shor code, run fault-tolerantly on 13 trapped-ion qubits."
 quiz:
   - q: "How is Shor's code built from the three-qubit codes?"
-    options: ["The bit-flip code is applied twice", "Three phase-flip codes are run side by side with no link between them", "The phase-flip code is applied to nine copies of the qubit", "Each qubit of the phase-flip code is itself encoded in the bit-flip code"]
-    answer: 3
+    options: ["The bit-flip code is applied twice", "Each qubit of the phase-flip code is itself encoded in the bit-flip code", "The phase-flip code is applied to nine copies of the qubit", "Three phase-flip codes are run side by side with no link between them"]
+    answer: 1
     why: "The outer phase-flip code turns the qubit into three qubits in the $\\pm$ basis, and each of those becomes a block of three in the bit-flip code, nine in all."
   - q: "A Z error hits qubit 5, in the middle block. Which checks light up?"
-    options: ["$Z_4Z_5$ and $Z_5Z_6$", "Both X checks, $X_1\\cdots X_6$ and $X_4\\cdots X_9$", "Only $X_1\\cdots X_6$", "None"]
-    answer: 1
+    options: ["$Z_4Z_5$ and $Z_5Z_6$", "Only $X_1\\cdots X_6$", "Both X checks, $X_1\\cdots X_6$ and $X_4\\cdots X_9$", "None"]
+    answer: 2
     why: "A Z on any qubit of block 2 flips that block's sign. Both X checks contain block 2, so both read $-1$. Z on any qubit of the block is a valid correction."
   - q: "Why does correcting X, Y and Z on each qubit correct every possible error on one qubit?"
-    options: ["Because every error is one of these three", "Because noise is always small", "Because the code has nine qubits", "Because any operator on one qubit is a combination of I, X, Y and Z, and measuring the syndrome collapses the combination to one of them"]
-    answer: 3
+    options: ["Because any operator on one qubit is a combination of I, X, Y and Z, and measuring the syndrome collapses the combination to one of them", "Because noise is always small", "Because the code has nine qubits", "Because every error is one of these three"]
+    answer: 0
     why: "Write the error as $e_0 I + e_1 X + e_2 Y + e_3 Z$. The four terms produce different syndromes, so the measurement selects one, with probability set by its coefficient, and the table fixes it."
   - q: "In Shor's code, Z on qubit 1 and Z on qubit 2 have the same syndrome. Is that a problem?"
-    options: ["Yes: the decoder cannot tell which happened", "No: they differ by $Z_1Z_2$, a check that acts as nothing on encoded states, so either correction works", "Yes, unless both are corrected", "No, because Z errors never happen"]
-    answer: 1
+    options: ["Yes: the decoder cannot tell which happened", "Yes, unless both are corrected", "No: they differ by $Z_1Z_2$, a check that acts as nothing on encoded states, so either correction works", "No, because Z errors never happen"]
+    answer: 2
     why: "Applying $Z_1$ after an error $Z_2$ leaves $Z_1Z_2$, which every encoded state is a $+1$ eigenstate of. The code is degenerate: different errors with the same effect on the code need not be told apart."
   - q: "What is the distance of Shor's code?"
     options: ["1", "2", "9", "3"]

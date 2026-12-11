@@ -37,20 +37,20 @@ reading:
     why: "BP+OSD on GPUs deciding mid-circuit corrections during a logical Toffoli gate."
 quiz:
   - q: "In an experiment with repeated rounds of check measurements, what is a detection event?"
-    options: ["A check that reads $-1$", "A data qubit with an error", "A check whose outcome differs from its outcome in the previous round", "A measure qubit that failed"]
-    answer: 2
+    options: ["A check whose outcome differs from its outcome in the previous round", "A data qubit with an error", "A check that reads $-1$", "A measure qubit that failed"]
+    answer: 0
     why: "Decoders work with changes. A data error flips its checks from one round onward, giving detection events in one round; a measurement error flips one outcome once, giving detection events in two consecutive rounds."
   - q: "Why are edge weights set to $\\log\\frac{1-p}{p}$ for an error of probability $p$?"
-    options: ["So that the set of edges with the smallest total weight is the most likely set of independent errors", "To make all weights equal", "To keep weights positive for every $p$", "Because matching needs integer weights"]
-    answer: 0
+    options: ["To make all weights equal", "So that the set of edges with the smallest total weight is the most likely set of independent errors", "To keep weights positive for every $p$", "Because matching needs integer weights"]
+    answer: 1
     why: "The probability of a set of independent errors is a product. Taking logarithms turns the product into a sum, and maximizing the probability becomes minimizing the total weight."
   - q: "What does the union-find decoder give up compared with minimum-weight matching?"
-    options: ["It cannot handle boundaries", "It needs quantum hardware", "A little accuracy: its threshold on the toric code with perfect checks is about 9.9%, against about 10.3% for matching", "It works only for distance 3"]
-    answer: 2
+    options: ["A little accuracy: its threshold on the toric code with perfect checks is about 9.9%, against about 10.3% for matching", "It needs quantum hardware", "It cannot handle boundaries", "It works only for distance 3"]
+    answer: 0
     why: "Union-find grows clusters instead of searching for the best pairing. It runs in almost-linear time and loses a small amount of threshold."
   - q: "Why do qLDPC codes such as the gross code need decoders other than matching?"
-    options: ["A single error can light more than two checks, so the errors do not form a graph of pairs", "Their checks are not stabilizers", "They have no logical operators", "Their syndromes are not binary"]
-    answer: 0
+    options: ["They have no logical operators", "Their checks are not stabilizers", "A single error can light more than two checks, so the errors do not form a graph of pairs", "Their syndromes are not binary"]
+    answer: 2
     why: "Matching needs each error to light at most two checks. In qLDPC codes an error can light three or more, which calls for methods such as belief propagation with ordered statistics."
   - q: "A decoder processes syndrome rounds more slowly than the machine produces them. What happens to a computation with many T gates?"
     options: ["Nothing, since decoding can always be done at the end", "The logical error rate rises but the speed is unchanged", "The waiting time before each T gate grows by a constant factor each time, so the run time grows exponentially with the number of sequential T gates", "The machine stops producing syndromes"]

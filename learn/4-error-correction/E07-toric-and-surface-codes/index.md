@@ -34,12 +34,12 @@ reading:
     why: "A distance-5 surface code on 49 superconducting qubits: the layout of data and measure qubits shown in this lesson."
 quiz:
   - q: "In the toric code, how many qubits does each star or plaquette check act on?"
-    options: ["2", "3", "It grows with the size of the lattice", "4"]
-    answer: 3
+    options: ["4", "3", "It grows with the size of the lattice", "2"]
+    answer: 0
     why: "Each vertex of a square lattice touches four edges and each face is bounded by four edges. The checks stay at weight 4 however large the lattice is."
   - q: "A string of Z errors runs along five edges of the toric code's lattice. Which checks light up?"
-    options: ["All the stars it touches", "Only the two stars at its ends", "Every plaquette it crosses", "None"]
-    answer: 1
+    options: ["All the stars it touches", "Every plaquette it crosses", "Only the two stars at its ends", "None"]
+    answer: 2
     why: "A star in the middle of the string touches two of its edges, and two Z's on one star cancel. Only the stars at the ends touch an odd number of the string's edges."
   - q: "Which Z strings in the toric code act as logical operators?"
     options: ["Any string of length at least 2", "Closed loops around a single plaquette", "Strings with two ends", "Closed loops that wrap around the torus, which cannot be shrunk to a point"]

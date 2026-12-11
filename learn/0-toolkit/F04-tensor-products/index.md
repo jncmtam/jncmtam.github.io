@@ -35,8 +35,8 @@ reading:
     why: "A 53-qubit processor and a state space of dimension $2^{53}$: the counting of this lesson at the scale of a real experiment."
 quiz:
   - q: "What is $\\ket{1} \\otimes \\ket{+}$ as a column of four amplitudes, in the order 00, 01, 10, 11?"
-    options: ["$\\frac{1}{\\sqrt2}(1, 1, 0, 0)$", "$\\frac{1}{\\sqrt2}(0, 0, 1, 1)$", "$\\frac{1}{\\sqrt2}(0, 1, 0, 1)$", "$\\frac{1}{\\sqrt2}(1, 0, 1, 0)$"]
-    answer: 1
+    options: ["$\\frac{1}{\\sqrt2}(0, 0, 1, 1)$", "$\\frac{1}{\\sqrt2}(1, 1, 0, 0)$", "$\\frac{1}{\\sqrt2}(0, 1, 0, 1)$", "$\\frac{1}{\\sqrt2}(1, 0, 1, 0)$"]
+    answer: 0
     why: "Each entry of the first column multiplies the whole second column: $0 \\cdot \\ket{+}$ fills the first two slots and $1 \\cdot \\ket{+}$ the last two. In words, the state is $\\frac{1}{\\sqrt2}(\\ket{10} + \\ket{11})$."
   - q: "Which of these two-qubit states is entangled?"
     options: ["$\\frac12(\\ket{00} + \\ket{01} + \\ket{10} + \\ket{11})$", "$\\frac{1}{\\sqrt2}(\\ket{00} + \\ket{01})$", "$\\frac{1}{\\sqrt2}(\\ket{01} + \\ket{10})$", "$\\ket{11}$"]
@@ -47,8 +47,8 @@ quiz:
     answer: 3
     why: "$2^{20} = 1{,}048{,}576$. At 16 bytes each that is 16 MiB, easy for a laptop. Every further qubit doubles it, and around 30 qubits a full list needs 16 GiB."
   - q: "A gate $U$ acts on the second of three qubits only. Which matrix describes it?"
-    options: ["$U \\otimes I \\otimes I$", "$I \\otimes U \\otimes I$", "$I \\otimes I \\otimes U$", "$U \\otimes U \\otimes U$"]
-    answer: 1
+    options: ["$I \\otimes U \\otimes I$", "$U \\otimes I \\otimes I$", "$I \\otimes I \\otimes U$", "$U \\otimes U \\otimes U$"]
+    answer: 0
     why: "Each slot of the tensor product belongs to one qubit, in order. The identity sits on the qubits the gate does not touch."
   - q: "What is $H^{\\otimes 2}\\ket{00}$?"
     options: ["$\\ket{00}$", "$\\frac{1}{\\sqrt2}(\\ket{00} + \\ket{11})$", "$\\frac12(\\ket{00} + \\ket{01} + \\ket{10} + \\ket{11})$", "$\\frac12(\\ket{00} - \\ket{01} - \\ket{10} + \\ket{11})$"]

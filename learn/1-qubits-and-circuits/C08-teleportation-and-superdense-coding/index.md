@@ -34,24 +34,24 @@ reading:
     why: "Teleportation and superdense coding worked through with clean notation, followed by the CHSH game of Lesson 1.9."
 quiz:
   - q: "What does teleporting one qubit use up?"
-    options: ["Nothing; it is free once set up", "One Bell pair and two classical bits", "Two Bell pairs and one classical bit", "One classical bit and no entanglement"]
-    answer: 1
+    options: ["Nothing; it is free once set up", "Two Bell pairs and one classical bit", "One Bell pair and two classical bits", "One classical bit and no entanglement"]
+    answer: 2
     why: "Alice and Bob must share one Bell pair in advance, and Alice must send Bob the two bits from her measurement."
   - q: "Alice reads 01: her qubit 1 gave 0 and qubit 2 gave 1. What must Bob do?"
-    options: ["Nothing", "Apply X", "Apply Z", "Apply X, then Z"]
-    answer: 1
+    options: ["Nothing", "Apply Z", "Apply X", "Apply X, then Z"]
+    answer: 2
     why: "Bob applies X if the second bit is 1 and Z if the first bit is 1. Here only the second is 1."
   - q: "Before Alice's bits arrive, what can Bob learn from his qubit about the state being teleported?"
-    options: ["Its height, but not its phase", "Everything, if he measures carefully", "Nothing: his qubit alone is a fair coin along every axis", "Its phase, but not its height"]
-    answer: 2
+    options: ["Its height, but not its phase", "Nothing: his qubit alone is a fair coin along every axis", "Everything, if he measures carefully", "Its phase, but not its height"]
+    answer: 1
     why: "Without the bits, Bob's qubit is an even mixture of four turned versions of the state, whose arrows average to zero. No measurement on it reveals anything."
   - q: "In superdense coding, how many classical bits does Alice send to Bob per qubit she physically sends?"
     options: ["One", "Two", "Four", "Half a bit"]
     answer: 1
     why: "Alice turns the shared Bell pair into one of four Bell states by acting on her half, sends her half, and Bob's Bell measurement reads two bits. The shared pair, set up in advance, supplies the second bit."
   - q: "Why does teleportation not contradict the no-cloning theorem?"
-    options: ["Because Bob's copy is only approximate", "Because Alice's original is measured, so the state is never in two places", "Because the theorem does not apply to photons", "Because the classical bits carry the copy"]
-    answer: 1
+    options: ["Because Bob's copy is only approximate", "Because the classical bits carry the copy", "Because the theorem does not apply to photons", "Because Alice's original is measured, so the state is never in two places"]
+    answer: 3
     why: "Alice's measurement leaves her qubits in $\\ket{0}$ or $\\ket{1}$. When Bob's qubit takes on the state, Alice's no longer has it."
 ---
 

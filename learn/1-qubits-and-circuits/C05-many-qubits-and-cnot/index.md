@@ -38,20 +38,20 @@ quiz:
     answer: 1
     why: "The control is 1, so the target is flipped from 0 to 1."
   - q: "A diagram shows H and then X on the same wire. Which matrix does the pair apply?"
-    options: ["$HX$", "$XH$", "$H + X$", "$H \\otimes X$"]
-    answer: 1
+    options: ["$HX$", "$H \\otimes X$", "$H + X$", "$XH$"]
+    answer: 3
     why: "Diagrams run left to right in time, and the gate applied first stands on the right of a matrix product: first H, then X, is $XH$."
   - q: "What is $\\text{CNOT}\\,\\ket{+}\\ket{-}$, with the first qubit as control?"
-    options: ["$\\ket{+}\\ket{-}$", "$\\ket{-}\\ket{-}$", "$\\ket{+}\\ket{+}$", "An entangled state"]
-    answer: 1
+    options: ["$\\ket{-}\\ket{-}$", "$\\ket{+}\\ket{-}$", "$\\ket{+}\\ket{+}$", "An entangled state"]
+    answer: 0
     why: "X leaves $\\ket{-}$ unchanged up to the sign $-1$. That sign attaches to the $\\ket{1}$ part of the control, turning $\\ket{+}$ into $\\ket{-}$. The target is untouched and the control has changed."
   - q: "Which gate is symmetric, so that it makes no difference which qubit is called the control?"
     options: ["CNOT", "CZ", "Controlled-H", "None of them"]
     answer: 1
     why: "CZ multiplies the amplitude of $\\ket{11}$ by $-1$ and leaves the others alone. That rule does not mention which qubit controls."
   - q: "A one-qubit gate is $e^{i\\gamma}V$. How does the controlled version of it differ from controlled-$V$?"
-    options: ["Not at all, since global phases are invisible", "By a phase gate on the control qubit", "By a phase gate on the target qubit", "It is no longer unitary"]
-    answer: 1
+    options: ["Not at all, since global phases are invisible", "By a phase gate on the target qubit", "By a phase gate on the control qubit", "It is no longer unitary"]
+    answer: 2
     why: "Controlled-$(e^{i\\gamma}V)$ multiplies the part of the state where the control is 1 by $e^{i\\gamma}$. That is the phase gate $\\text{diag}(1, e^{i\\gamma})$ on the control, a relative phase that measurements can see."
 ---
 

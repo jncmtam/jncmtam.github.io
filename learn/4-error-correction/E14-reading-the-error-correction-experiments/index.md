@@ -37,24 +37,24 @@ reading:
     why: "A logical Toffoli with real-time GPU decoding, and two numbers that are easy to confuse."
 quiz:
   - q: "An experiment keeps a logical qubit idle under repeated error correction and reports its error per cycle. What kind of experiment is it?"
-    options: ["A memory experiment", "A logic experiment", "A magic-state experiment", "A benchmark of physical gates"]
-    answer: 0
+    options: ["A benchmark of physical gates", "A logic experiment", "A magic-state experiment", "A memory experiment"]
+    answer: 3
     why: "Memory experiments show that a code protects stored information. They say little on their own about logical gates, which add their own faults."
   - q: "What does post-selection mean in an error-correction result?"
-    options: ["Choosing the best device", "Selecting the decoder after the experiment", "Discarding runs in which a check or flag signalled a problem, and reporting results only for the runs kept", "Running the experiment again"]
-    answer: 2
+    options: ["Discarding runs in which a check or flag signalled a problem, and reporting results only for the runs kept", "Selecting the decoder after the experiment", "Choosing the best device", "Running the experiment again"]
+    answer: 0
     why: "Post-selected numbers are valid for the kept runs. The fraction discarded is part of the result, and it usually falls as circuits grow."
   - q: "Google's 2025 experiment reported $\\Lambda = 2.14$. What does that establish?"
-    options: ["That the memory is below threshold: each step of two in distance divided the logical error per cycle by about 2.14", "That its physical qubits have 2.14% error", "That logical gates work", "That the code has distance 2.14"]
-    answer: 0
+    options: ["That logical gates work", "That its physical qubits have 2.14% error", "That the memory is below threshold: each step of two in distance divided the logical error per cycle by about 2.14", "That the code has distance 2.14"]
+    answer: 2
     why: "$\\Lambda > 1$ across distances 3, 5 and 7 means that growing the code helps. It does not by itself say anything about logical gates."
   - q: "What does break-even mean for a logical qubit?"
     options: ["Its error equals the threshold", "It costs as many qubits as it saves", "It keeps information longer, or computes more accurately, than the best physical qubit or operation it is built from", "Half the runs are kept"]
     answer: 2
     why: "A code that loses to its own best physical qubit has not yet helped. The comparison should name which physical qubit and which measure of lifetime or error."
   - q: "IBM's 2024 paper reported a threshold of about 0.8% for the gross code. What kind of result is that?"
-    options: ["A numerical simulation under a stated noise model", "A hardware experiment", "A peer-reviewed hardware demonstration", "A press release"]
-    answer: 0
+    options: ["A hardware experiment", "A numerical simulation under a stated noise model", "A peer-reviewed hardware demonstration", "A press release"]
+    answer: 1
     why: "Simulations tell us what a design could do under assumed noise. They are valuable, but they are a different kind of evidence from an experiment."
 ---
 

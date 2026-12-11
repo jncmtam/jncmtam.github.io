@@ -32,8 +32,8 @@ reading:
     why: "Norman Ramsey's method of separated fields, which reads a relative phase through interference. Atomic clocks and qubit calibration still use it."
 quiz:
   - q: "You multiply an amplitude by $i$. What happens to its arrow?"
-    options: ["It turns a quarter turn anticlockwise and keeps its length", "It flips to point the opposite way", "Its length is multiplied by $i$, so it vanishes from the real axis", "Nothing, because $|i| = 1$"]
-    answer: 0
+    options: ["It flips to point the opposite way", "It turns a quarter turn anticlockwise and keeps its length", "Its length is multiplied by $i$, so it vanishes from the real axis", "Nothing, because $|i| = 1$"]
+    answer: 1
     why: "$i = e^{i\\pi/2}$ has size 1 and angle 90°. Multiplying multiplies sizes and adds angles, so the arrow keeps its length and turns by 90°. The size is unchanged, which is why the probability is too; the direction has changed, which matters as soon as the amplitude meets another one."
   - q: "What is $|3 - 4i|$?"
     options: ["$-1$", "$5$", "$7$", "$25$"]
@@ -44,8 +44,8 @@ quiz:
     answer: 3
     why: "$|a + b|^2 = s^2 + s^2 + 2s^2\\cos 180° = 0$. The arrows point in opposite directions and cancel. At 0° they would give $4s^2$, and at 90° the probabilities would simply add to $2s^2$."
   - q: "Which expression gives the probability carried by a complex amplitude $\\alpha$?"
-    options: ["$\\alpha^2$", "$\\alpha^*\\alpha$", "$2\\,\\mathrm{Re}\\,\\alpha$", "$\\alpha + \\alpha^*$"]
-    answer: 1
+    options: ["$\\alpha^2$", "$2\\,\\mathrm{Re}\\,\\alpha$", "$\\alpha^*\\alpha$", "$\\alpha + \\alpha^*$"]
+    answer: 2
     why: "$\\alpha^*\\alpha = |\\alpha|^2$, which is real and never negative. $\\alpha^2$ is a different number: for $\\alpha = i/\\sqrt2$ it is $-\\frac12$, while $|\\alpha|^2 = \\frac12$."
   - q: "What is the sum of the five fifth roots of unity, $1 + \\omega + \\omega^2 + \\omega^3 + \\omega^4$ with $\\omega = e^{2\\pi i/5}$?"
     options: ["5", "1", "0", "$\\omega$"]

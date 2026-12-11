@@ -31,24 +31,24 @@ reading:
     why: "Lattice surgery on two small surface codes in a ten-ion trap."
 quiz:
   - q: "Two patches are merged across the edges where their $\\bar X$ operators end, with the seam qubits prepared in $\\ket{+}$. What does the merge measure?"
-    options: ["$\\bar Z_A$ and $\\bar Z_B$ separately", "$\\bar X_A \\bar X_B$", "The product $\\bar Z_A \\bar Z_B$, and nothing else about the two logical qubits", "Every data qubit in the seam"]
-    answer: 2
+    options: ["$\\bar Z_A$ and $\\bar Z_B$ separately", "The product $\\bar Z_A \\bar Z_B$, and nothing else about the two logical qubits", "$\\bar X_A \\bar X_B$", "Every data qubit in the seam"]
+    answer: 1
     why: "The product of the new Z checks across the seam equals $\\bar Z_A \\bar Z_B$. Each new check on its own is random, and only the product carries information."
   - q: "Why does a merge last about $d$ rounds of check measurements rather than one?"
-    options: ["Because one wrong outcome among the new checks would flip the measured product, so repeated rounds are needed to catch measurement errors", "To let the seam qubits cool down", "Because each check can be measured only once per round", "It does not: one round is enough"]
-    answer: 0
+    options: ["It does not: one round is enough", "To let the seam qubits cool down", "Because each check can be measured only once per round", "Because one wrong outcome among the new checks would flip the measured product, so repeated rounds are needed to catch measurement errors"]
+    answer: 3
     why: "The new checks start with random values, so there is no earlier round to compare against. Repeating them about $d$ times lets the decoder tell a measurement error from a real change."
   - q: "Patch A is in $\\ket{\\bar +}$ and patch B in $\\ket{\\bar 0}$. After a $\\bar Z \\bar Z$ merge with outcome $-1$, what is the state of patch A?"
-    options: ["$\\ket{\\bar +}$", "$\\ket{\\bar 0}$", "$\\ket{\\bar 1}$", "Entangled with B"]
-    answer: 2
+    options: ["$\\ket{\\bar 1}$", "$\\ket{\\bar 0}$", "$\\ket{\\bar +}$", "Entangled with B"]
+    answer: 0
     why: "With $\\bar Z_B = +1$, the product $\\bar Z_A \\bar Z_B = -1$ forces $\\bar Z_A = -1$. A merge with a known patch measures the other patch."
   - q: "How is a logical CNOT done with lattice surgery?"
-    options: ["With an ancilla patch in $\\ket{\\bar +}$: measure $\\bar Z_C \\bar Z_A$, then $\\bar X_A \\bar X_T$, then $\\bar Z_A$, and apply Pauli corrections", "By a single merge of control and target", "By moving the target patch over the control", "It cannot be done"]
-    answer: 0
+    options: ["It cannot be done", "By a single merge of control and target", "By moving the target patch over the control", "With an ancilla patch in $\\ket{\\bar +}$: measure $\\bar Z_C \\bar Z_A$, then $\\bar X_A \\bar X_T$, then $\\bar Z_A$, and apply Pauli corrections"]
+    answer: 3
     why: "Two product measurements and one single-patch measurement implement the CNOT, up to Pauli corrections that go into the Pauli frame."
   - q: "Why is lattice surgery suited to superconducting chips?"
-    options: ["It needs no measurements", "It is faster than any transversal gate", "It uses only the same neighbour-to-neighbour checks as a memory, applied to a changed set of patches", "It needs no classical decoding"]
-    answer: 2
+    options: ["It uses only the same neighbour-to-neighbour checks as a memory, applied to a changed set of patches", "It is faster than any transversal gate", "It needs no measurements", "It needs no classical decoding"]
+    answer: 0
     why: "Merging and splitting change which checks are measured; they never require long-range gates. That matches chips where each qubit is wired to its neighbours."
 ---
 
@@ -158,7 +158,7 @@ After the first measurement $\bar Z_C \bar Z_A = (-1)^{m_1}$. The second, $\bar 
 A machine runs at $1\ \mu$s per round with patches of distance 25. Estimate the time of a lattice-surgery CNOT, and of a sequence of $10^6$ such CNOTs that must run one after another. What could shorten it?
 
 ::: solution
-Two merges of about 25 rounds each, plus a few rounds to prepare the ancilla: roughly $50\ \mu$s. A million in sequence take about 50 seconds. Ways to shorten it include running independent CNOTs in parallel on different routes, measuring products of many patches in one merge, rewriting the circuit so that Clifford gates are absorbed into the Pauli product measurements around the T gates, as Litinski's scheme does, and on hardware that can move qubits, using transversal gates.
+Two merges of about 25 rounds each, plus a few rounds to prepare the ancilla: roughly 50 µs. A million in sequence take about 50 seconds. Ways to shorten it include running independent CNOTs in parallel on different routes, measuring products of many patches in one merge, rewriting the circuit so that Clifford gates are absorbed into the Pauli product measurements around the T gates, as Litinski's scheme does, and on hardware that can move qubits, using transversal gates.
 :::
 :::
 

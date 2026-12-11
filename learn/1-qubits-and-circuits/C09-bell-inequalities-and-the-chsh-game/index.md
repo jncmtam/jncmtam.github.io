@@ -38,20 +38,20 @@ quiz:
     answer: 1
     why: "Every fixed table of answers fails at least one of the four question pairs, so it wins at most 3 in 4. Shared randomness only picks a table at random."
   - q: "What is the highest winning chance with a shared Bell pair?"
-    options: ["75%", "About 80%", "About 85.4%, that is $\\cos^2 22.5°$", "100%"]
-    answer: 2
+    options: ["75%", "About 80%", "100%", "About 85.4%, that is $\\cos^2 22.5°$"]
+    answer: 3
     why: "With the best angles each question pair is won with probability $\\cos^2 22.5° \\approx 0.854$. Tsirelson proved that no quantum strategy does better."
   - q: "Why can't shared random numbers, agreed before the game, beat 75%?"
-    options: ["They can, if there are enough of them", "Each random value just selects a fixed table, and an average of tables is no better than the best table", "Random numbers are forbidden by the rules", "Because the referee can see them"]
-    answer: 1
+    options: ["They can, if there are enough of them", "Random numbers are forbidden by the rules", "Each random value just selects a fixed table, and an average of tables is no better than the best table", "Because the referee can see them"]
+    answer: 2
     why: "Once the shared randomness is fixed, both players follow a fixed table. The winning chance is an average over tables, each at most 3 in 4."
   - q: "What does a Bell test like the Delft experiment rule out?"
-    options: ["Quantum mechanics", "Any signal travelling slower than light", "Any account in which each particle carries its answers, fixed before the questions, and is unaffected by the distant question", "The existence of entanglement"]
-    answer: 2
+    options: ["Any account in which each particle carries its answers, fixed before the questions, and is unaffected by the distant question", "Any signal travelling slower than light", "Quantum mechanics", "The existence of entanglement"]
+    answer: 0
     why: "Such local plans are exactly answer tables, and the measured winning rate is above what any table can reach."
   - q: "Can Alice use her measured qubit in the quantum strategy to send Bob a message?"
-    options: ["Yes, by choosing her measurement axis", "Yes, but only one bit per round", "No: Bob's answers are a fair coin whatever Alice does", "Only if they win the round"]
-    answer: 2
+    options: ["Yes, by choosing her measurement axis", "Yes, but only one bit per round", "Only if they win the round", "No: Bob's answers are a fair coin whatever Alice does"]
+    answer: 3
     why: "This is the no-signalling result of Lesson 1.6. The correlations are visible only when the two records are compared."
 ---
 

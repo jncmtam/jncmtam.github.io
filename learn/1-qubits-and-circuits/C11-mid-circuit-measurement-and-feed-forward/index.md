@@ -37,24 +37,24 @@ reading:
     why: "The seven decided T steps of a logical Toffoli gate, decoded on GPUs, described in the GPU-in-the-loop post."
 quiz:
   - q: "The state $\\frac{1}{\\sqrt3}(\\ket{00} + \\ket{01} + \\ket{10})$ has its first qubit measured, with result 0. What is the state afterwards?"
-    options: ["$\\ket{00}$", "$\\ket{0}\\ket{+}$", "$\\frac{1}{\\sqrt3}(\\ket{00} + \\ket{01})$", "$\\ket{0}\\ket{1}$"]
-    answer: 1
+    options: ["$\\ket{0}\\ket{+}$", "$\\ket{00}$", "$\\frac{1}{\\sqrt3}(\\ket{00} + \\ket{01})$", "$\\ket{0}\\ket{1}$"]
+    answer: 0
     why: "Keep the terms with first qubit 0, $\\ket{00} + \\ket{01}$, and normalize: $\\ket{0}\\otimes\\frac{1}{\\sqrt2}(\\ket{0} + \\ket{1}) = \\ket{0}\\ket{+}$. The probability of this result was $\\frac23$."
   - q: "By the deferred measurement principle, a measurement followed by a gate controlled by its result can be replaced by what?"
-    options: ["Nothing: the two never agree", "A quantum controlled gate, with the measurement moved to the end", "Two measurements", "A SWAP gate"]
-    answer: 1
+    options: ["A quantum controlled gate, with the measurement moved to the end", "Nothing: the two never agree", "Two measurements", "A SWAP gate"]
+    answer: 0
     why: "Both versions give the same outcome probabilities and the same final states, because the controlled gate acts branch by branch exactly as the classical decision does."
   - q: "In the T gate built from a magic state, the measurement gives 1. What must happen next?"
-    options: ["Nothing: the output is already $T\\ket{\\psi}$", "Apply S to the data qubit, because it holds $T^\\dagger\\ket{\\psi}$ up to phase", "Start again with a new magic state", "Apply X to the data qubit"]
-    answer: 1
+    options: ["Nothing: the output is already $T\\ket{\\psi}$", "Apply X to the data qubit", "Start again with a new magic state", "Apply S to the data qubit, because it holds $T^\\dagger\\ket{\\psi}$ up to phase"]
+    answer: 3
     why: "Outcome 1 leaves $T^\\dagger\\ket{\\psi}$, and $S\\,T^\\dagger = T$. Both outcomes occur with probability $\\frac12$, whatever $\\ket{\\psi}$ is."
   - q: "Why must the S correction of one T step be applied before the next T step?"
-    options: ["S gates are only allowed at the start of a circuit", "Pushed through a later T gate, a Clifford correction turns into a gate outside the Clifford set, which would itself need T gates", "The magic state expires after one step", "Because S and T do not commute"]
-    answer: 1
+    options: ["S gates are only allowed at the start of a circuit", "The magic state expires after one step", "Pushed through a later T gate, a Clifford correction turns into a gate outside the Clifford set, which would itself need T gates", "Because S and T do not commute"]
+    answer: 2
     why: "Clifford corrections can be rewritten as they pass Clifford gates, but $T C T^\\dagger$ is generally not a Clifford gate. S and T do commute; it is the gates between the T steps that cause the trouble."
   - q: "A decoder takes on average longer to process each round of measurements than the machine takes to produce it. What happens?"
-    options: ["Nothing, if the computation is short enough to ignore", "The answers get less accurate", "The backlog grows without limit, and the computation slows to the decoder's pace or stalls", "The machine speeds up to compensate"]
-    answer: 2
+    options: ["Nothing, if the computation is short enough to ignore", "The answers get less accurate", "The machine speeds up to compensate", "The backlog grows without limit, and the computation slows to the decoder's pace or stalls"]
+    answer: 3
     why: "Each round adds more work than the decoder removes, so its delay grows with the length of the computation. Throughput has to keep up as well as latency."
 ---
 

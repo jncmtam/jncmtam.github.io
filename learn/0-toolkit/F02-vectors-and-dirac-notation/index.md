@@ -38,24 +38,24 @@ reading:
     why: "States as vectors and measurements in the standard basis, with careful notation and many small worked examples."
 quiz:
   - q: "What is the bra $\\bra{\\psi}$ for $\\ket{\\psi} = \\frac{1}{\\sqrt2}\\begin{pmatrix}1\\\\ i\\end{pmatrix}$?"
-    options: ["$\\frac{1}{\\sqrt2}\\begin{pmatrix}1 & i\\end{pmatrix}$", "$\\frac{1}{\\sqrt2}\\begin{pmatrix}1 & -i\\end{pmatrix}$", "$\\frac{1}{\\sqrt2}\\begin{pmatrix}1\\\\ -i\\end{pmatrix}$", "$\\frac{1}{\\sqrt2}\\begin{pmatrix}-i & 1\\end{pmatrix}$"]
-    answer: 1
+    options: ["$\\frac{1}{\\sqrt2}\\begin{pmatrix}1 & i\\end{pmatrix}$", "$\\frac{1}{\\sqrt2}\\begin{pmatrix}1\\\\ -i\\end{pmatrix}$", "$\\frac{1}{\\sqrt2}\\begin{pmatrix}1 & -i\\end{pmatrix}$", "$\\frac{1}{\\sqrt2}\\begin{pmatrix}-i & 1\\end{pmatrix}$"]
+    answer: 2
     why: "A bra is the conjugate transpose of its ket: the column becomes a row and every entry is conjugated. Without the conjugate, $\\langle\\psi|\\psi\\rangle$ would come out as $\\frac{1 + i^2}{2} = 0$ instead of 1."
   - q: "A qubit is in $\\ket{+}$. You measure it in the standard basis $\\{\\ket{0}, \\ket{1}\\}$. What is the probability of 0?"
-    options: ["0", "$\\frac{1}{\\sqrt2}$", "$\\frac12$", "1"]
-    answer: 2
+    options: ["$\\frac12$", "$\\frac{1}{\\sqrt2}$", "0", "1"]
+    answer: 0
     why: "$P(0) = |\\langle 0|+\\rangle|^2 = \\left(\\frac{1}{\\sqrt2}\\right)^2 = \\frac12$. The overlap itself is $\\frac{1}{\\sqrt2}$; the probability is its squared size."
   - q: "Two states have $\\langle\\phi|\\psi\\rangle = 0$. What does that mean physically?"
-    options: ["They are the same state with a different phase", "A suitable measurement tells them apart every time", "They give the same probabilities in every measurement", "One of them is the zero vector"]
-    answer: 1
+    options: ["They are the same state with a different phase", "One of them is the zero vector", "They give the same probabilities in every measurement", "A suitable measurement tells them apart every time"]
+    answer: 3
     why: "Perpendicular states can sit together in one orthonormal basis. Measuring in that basis, a system in $\\ket{\\psi}$ gives the $\\ket{\\phi}$ outcome with probability $|\\langle\\phi|\\psi\\rangle|^2 = 0$, so the two are never confused."
   - q: "For an orthonormal basis $\\{\\ket{e_i}\\}$, what is $\\sum_i \\ket{e_i}\\bra{e_i}$?"
-    options: ["The number 1", "The identity matrix", "The zero matrix", "It depends on the basis"]
-    answer: 1
+    options: ["The number 1", "It depends on the basis", "The zero matrix", "The identity matrix"]
+    answer: 3
     why: "Each term projects onto one basis direction, and together they rebuild any vector: $\\sum_i \\ket{e_i}\\langle e_i|\\psi\\rangle = \\ket{\\psi}$. So the sum is the identity for every orthonormal basis, which is what lets you insert it anywhere to change basis."
   - q: "Is $\\ket{0}$ the zero vector?"
-    options: ["Yes, that is what the 0 means", "No, it is a unit vector; the zero vector is written 0", "Only for a single qubit", "Only after measurement"]
-    answer: 1
+    options: ["Yes, that is what the 0 means", "Only for a single qubit", "No, it is a unit vector; the zero vector is written 0", "Only after measurement"]
+    answer: 2
     why: "The label inside a ket is a name. $\\ket{0}$ is the column $\\begin{pmatrix}1\\\\0\\end{pmatrix}$, of length 1. The zero vector, all components 0, is written without a ket and is never a state."
 ---
 

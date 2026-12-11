@@ -41,20 +41,20 @@ quiz:
     answer: 1
     why: "Low density refers to the check matrix: few nonzero entries in each row and each column, however large the code."
   - q: "Is the surface code a qLDPC code?"
-    options: ["No, because its checks are local", "Only the toric code is", "Only at distance 3", "Yes: its checks have weight at most 4 and each qubit is in at most 4 checks"]
-    answer: 3
+    options: ["Yes: its checks have weight at most 4 and each qubit is in at most 4 checks", "Only the toric code is", "Only at distance 3", "No, because its checks are local"]
+    answer: 0
     why: "The surface code is a qLDPC code with a very low rate. The term is often used for codes that go beyond it, with longer-range checks and higher rates."
   - q: "What does the Bravyi–Poulin–Terhal bound say about codes with local checks on a 2D grid?"
-    options: ["Their distance is at most 3", "$k d^2$ is at most a constant times $n$, so many logical qubits and a large distance cannot both come cheaply", "They have no threshold", "They cannot be decoded"]
-    answer: 1
+    options: ["Their distance is at most 3", "They have no threshold", "$k d^2$ is at most a constant times $n$, so many logical qubits and a large distance cannot both come cheaply", "They cannot be decoded"]
+    answer: 2
     why: "For the surface code $k = 1$ and $d^2 \\approx n/2$, which nearly saturates the bound. A higher rate at the same distance needs checks that reach farther."
   - q: "How many physical qubits does IBM's gross code use, and how many logical qubits does it store?"
     options: ["144 and 1", "72 and 12", "288 and 1", "288 and 12"]
     answer: 3
     why: "The [[144,12,12]] code has 144 data qubits and 144 check qubits. Twelve surface-code patches of distance 12 would need nearly 3,500 qubits."
   - q: "Which of these is a cost of the bivariate bicycle codes compared with the surface code?"
-    options: ["A lower threshold by a factor of 100", "Each qubit needs connections beyond its nearest neighbours, decoding needs methods like BP+OSD, and gates on one logical qubit of a block need extra machinery", "They cannot store more than one logical qubit", "They need no measurements"]
-    answer: 1
+    options: ["Each qubit needs connections beyond its nearest neighbours, decoding needs methods like BP+OSD, and gates on one logical qubit of a block need extra machinery", "A lower threshold by a factor of 100", "They cannot store more than one logical qubit", "They need no measurements"]
+    answer: 0
     why: "The threshold is similar, about 0.8% in IBM's simulations. The costs are in the wiring, the decoder and the logical operations."
 ---
 

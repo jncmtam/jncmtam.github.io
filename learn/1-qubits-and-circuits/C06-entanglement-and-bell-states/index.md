@@ -34,24 +34,24 @@ reading:
     why: "Entangled photon pairs sent from the Micius satellite to two ground stations 1,203 km apart, still agreeing when they arrived."
 quiz:
   - q: "H is applied to qubit 1 of $\\ket{00}$, then a CNOT from qubit 1 to qubit 2. What is the result?"
-    options: ["$\\ket{+}\\ket{0}$", "$\\frac{1}{\\sqrt2}\\left(\\ket{00} + \\ket{11}\\right)$", "$\\frac{1}{\\sqrt2}\\left(\\ket{01} + \\ket{10}\\right)$", "$\\ket{11}$"]
-    answer: 1
+    options: ["$\\frac{1}{\\sqrt2}\\left(\\ket{00} + \\ket{11}\\right)$", "$\\ket{+}\\ket{0}$", "$\\frac{1}{\\sqrt2}\\left(\\ket{01} + \\ket{10}\\right)$", "$\\ket{11}$"]
+    answer: 0
     why: "H gives $\\frac{1}{\\sqrt2}(\\ket{00} + \\ket{10})$, and the CNOT flips qubit 2 in the second term."
   - q: "Which of these two-qubit states is entangled?"
-    options: ["$\\frac12\\left(\\ket{00} + \\ket{01} + \\ket{10} + \\ket{11}\\right)$", "$\\frac{1}{\\sqrt2}\\left(\\ket{00} + \\ket{01}\\right)$", "$\\frac{1}{\\sqrt2}\\left(\\ket{01} - \\ket{10}\\right)$", "$\\ket{10}$"]
-    answer: 2
+    options: ["$\\frac{1}{\\sqrt2}\\left(\\ket{01} - \\ket{10}\\right)$", "$\\frac{1}{\\sqrt2}\\left(\\ket{00} + \\ket{01}\\right)$", "$\\frac12\\left(\\ket{00} + \\ket{01} + \\ket{10} + \\ket{11}\\right)$", "$\\ket{10}$"]
+    answer: 0
     why: "A state is a product exactly when $c_{00}c_{11} = c_{01}c_{10}$. For the third state the left side is 0 and the right side is $-\\frac12$. The others are $\\ket{+}\\ket{+}$, $\\ket{0}\\ket{+}$ and $\\ket{1}\\ket{0}$."
   - q: "Alice measures her qubit of $\\frac{1}{\\sqrt2}\\left(\\ket{00} + \\ket{11}\\right)$ along $x$ and gets $\\ket{-}$. Bob then measures along $x$. What is his chance of $\\ket{-}$?"
     options: ["$\\frac12$", "1", "0", "It depends on the distance"]
     answer: 1
     why: "The state is also $\\frac{1}{\\sqrt2}\\left(\\ket{++} + \\ket{--}\\right)$. Alice's $\\ket{-}$ leaves Bob's qubit in $\\ket{-}$."
   - q: "Alice and Bob share a Bell pair. Can Alice signal to Bob by choosing whether to measure along $z$ or along $x$?"
-    options: ["Yes, if Bob measures along $z$", "Yes, but only at the speed of light", "No: Bob's results are a fair coin toss whatever Alice does", "Only if they share more than one pair"]
-    answer: 2
+    options: ["Yes, if Bob measures along $z$", "Yes, but only at the speed of light", "Only if they share more than one pair", "No: Bob's results are a fair coin toss whatever Alice does"]
+    answer: 3
     why: "After either choice Bob's qubit is in one of two opposite states with equal chance, and that mixture gives him a 50:50 result along every axis. The correlation appears only when the two lists of results are compared."
   - q: "Where on the Bloch sphere is one qubit of a Bell pair, taken on its own?"
-    options: ["At the north pole", "On the equator", "At the centre of the ball", "It has no position because it is not a qubit"]
-    answer: 2
+    options: ["At the north pole", "At the centre of the ball", "On the equator", "It has no position because it is not a qubit"]
+    answer: 1
     why: "Its averages $\\langle X\\rangle$, $\\langle Y\\rangle$ and $\\langle Z\\rangle$ are all 0, so its arrow has length 0. Lesson 1.2 mentioned that points inside the ball describe mixtures; the centre is the most uncertain one."
 ---
 

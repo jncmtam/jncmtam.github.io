@@ -49,12 +49,12 @@ quiz:
     answer: 1
     why: "No unitary can turn $\\ket{\\psi}\\ket{0}\\ket{0}$ into $\\ket{\\psi}\\ket{\\psi}\\ket{\\psi}$ for every $\\ket{\\psi}$ (Lesson 1.7). Quantum codes spread the state over several qubits without copying it."
   - q: "Is the encoding $\\alpha\\ket{0} + \\beta\\ket{1} \\mapsto \\alpha\\ket{000} + \\beta\\ket{111}$ a copy of the state?"
-    options: ["Yes, it is three copies", "Yes, but only when $\\alpha = \\beta$", "No, because it changes $\\alpha$ and $\\beta$", "No: three copies would be $(\\alpha\\ket{0} + \\beta\\ket{1})^{\\otimes 3}$, which has eight terms"]
-    answer: 3
+    options: ["No: three copies would be $(\\alpha\\ket{0} + \\beta\\ket{1})^{\\otimes 3}$, which has eight terms", "Yes, but only when $\\alpha = \\beta$", "No, because it changes $\\alpha$ and $\\beta$", "Yes, it is three copies"]
+    answer: 0
     why: "Expanding the three copies gives terms such as $\\alpha^2\\beta\\ket{001}$. The encoded state has only two terms: the three qubits are entangled, and none of them holds $\\ket{\\psi}$ on its own."
   - q: "The state $\\alpha\\ket{000} + \\beta\\ket{111}$ suffers a Z error on one qubit. What happens?"
-    options: ["Majority vote fixes it", "It becomes $\\alpha\\ket{000} - \\beta\\ket{111}$, which no vote on bit values can detect", "Nothing: Z errors cannot affect this state", "It becomes $\\alpha\\ket{100} + \\beta\\ket{011}$"]
-    answer: 1
+    options: ["Majority vote fixes it", "It becomes $\\alpha\\ket{100} + \\beta\\ket{011}$", "Nothing: Z errors cannot affect this state", "It becomes $\\alpha\\ket{000} - \\beta\\ket{111}$, which no vote on bit values can detect"]
+    answer: 3
     why: "Z leaves $\\ket{0}$ alone and flips the sign of $\\ket{1}$, so the relative sign of the two terms changes. The bit values are untouched, so the bit-flip code cannot see it, and three qubits give three places for such an error."
 ---
 

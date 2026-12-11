@@ -34,24 +34,24 @@ reading:
     why: "Fault-tolerant operations on the Steane code, worked through gate by gate."
 quiz:
   - q: "An X error sits on the control qubit before a CNOT. What is there after the gate?"
-    options: ["X on both control and target", "X on the control only", "X on the target only", "Z on the target"]
-    answer: 0
+    options: ["X on the target only", "X on the control only", "X on both control and target", "Z on the target"]
+    answer: 2
     why: "A CNOT copies X from control to target and Z from target to control. One error before the gate becomes two after it."
   - q: "What property makes a transversal gate fault-tolerant?"
-    options: ["It uses no two-qubit gates", "It is always a Clifford gate", "Each physical gate touches at most one qubit of each block, so one fault leaves at most one error per block", "It has no measurements"]
-    answer: 2
+    options: ["It uses no two-qubit gates", "It is always a Clifford gate", "It has no measurements", "Each physical gate touches at most one qubit of each block, so one fault leaves at most one error per block"]
+    answer: 3
     why: "Errors can still spread from one block to another, but never to a second qubit of the same block, and a distance-3 code corrects one error per block."
   - q: "What does the Eastin–Knill theorem say?"
-    options: ["No code that detects every single-qubit error has a universal set of transversal logical gates", "No code has any transversal gates", "Transversal gates are never fault-tolerant", "Only CSS codes have transversal gates"]
-    answer: 0
+    options: ["No code has any transversal gates", "No code that detects every single-qubit error has a universal set of transversal logical gates", "Transversal gates are never fault-tolerant", "Only CSS codes have transversal gates"]
+    answer: 1
     why: "Some essential gate, for many codes the T gate, has to be done another way, such as with magic states."
   - q: "A weight-4 X check is measured with one helper qubit and four CNOTs. An X fault hits the helper after the second CNOT. What does it leave on the data?"
-    options: ["Nothing", "One X error", "X errors on two data qubits, which even after multiplying by the check have weight 2", "X errors on all four data qubits, which is harmless"]
-    answer: 2
+    options: ["Nothing", "X errors on two data qubits, which even after multiplying by the check have weight 2", "One X error", "X errors on all four data qubits, which is harmless"]
+    answer: 1
     why: "The fault spreads to the two data qubits still to be touched. Multiplying by the check gives X on the other two instead, still weight 2: a hook error."
   - q: "What does a flag qubit do?"
-    options: ["It detects the faults on the helper that could spread into a dangerous error, so the decoder can treat that round specially", "It replaces the helper qubit", "It corrects errors on the data directly", "It measures the logical qubit"]
-    answer: 0
+    options: ["It corrects errors on the data directly", "It replaces the helper qubit", "It detects the faults on the helper that could spread into a dangerous error, so the decoder can treat that round specially", "It measures the logical qubit"]
+    answer: 2
     why: "Two extra CNOTs connect the helper to the flag around the middle of the circuit. A fault there flips the flag, announcing a possible hook error."
 ---
 

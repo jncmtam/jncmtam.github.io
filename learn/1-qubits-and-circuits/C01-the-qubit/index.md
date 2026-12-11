@@ -41,20 +41,20 @@ quiz:
     answer: 1
     why: "The probability is the squared size of the amplitude: $\\left|-\\frac{1}{\\sqrt2}\\right|^2 = \\frac12$. The minus sign is a relative phase. A direct measurement cannot see it; a beam splitter placed before the detector can."
   - q: "Which change to a qubit's state can no measurement ever detect?"
-    options: ["Flipping the sign of $\\beta$ only", "Multiplying both $\\alpha$ and $\\beta$ by $e^{i\\gamma}$", "Swapping $\\alpha$ and $\\beta$", "Changing $|\\alpha|$ from 0.6 to 0.8"]
-    answer: 1
+    options: ["Flipping the sign of $\\beta$ only", "Swapping $\\alpha$ and $\\beta$", "Multiplying both $\\alpha$ and $\\beta$ by $e^{i\\gamma}$", "Changing $|\\alpha|$ from 0.6 to 0.8"]
+    answer: 2
     why: "A global phase multiplies every amplitude of every outcome by the same unit-size number, and $|e^{i\\gamma}A|^2 = |A|^2$. Flipping the sign of $\\beta$ alone is a relative phase, which interference reveals."
   - q: "Both paths are open, the phase is 0, and every photon reaches D0. You block the upper path. What fraction of the photons you send now reach D0?"
-    options: ["All of them", "None", "A quarter", "Half"]
-    answer: 2
+    options: ["All of them", "A quarter", "None", "Half"]
+    answer: 1
     why: "Only one way to D0 is left, with amplitude $\\frac12$, so the probability is $\\frac14$. Another quarter reach D1 and half are stopped by the block. With nothing to cancel, D1 is no longer silent."
   - q: "You measure a qubit and get 0. You immediately measure it again in the same way. What do you get?"
-    options: ["0 for certain", "0 with probability $|\\alpha|^2$", "0 or 1, with equal chance", "1 for certain"]
-    answer: 0
+    options: ["0 or 1, with equal chance", "0 with probability $|\\alpha|^2$", "0 for certain", "1 for certain"]
+    answer: 2
     why: "After a measurement the qubit is in the state it was found in, here $\\ket{0}$, so a repeat gives 0 every time. The original amplitudes are gone."
   - q: "A which-path detector on the upper arm records each photon's path without stopping it. With the phase at 0, how often does D1 click?"
-    options: ["Never", "For a quarter of the photons", "For half of the photons", "For every photon"]
-    answer: 2
+    options: ["For half of the photons", "For a quarter of the photons", "Never", "For every photon"]
+    answer: 0
     why: "The record makes the two ways distinguishable, so their probabilities add instead of their amplitudes: $\\frac14 + \\frac14 = \\frac12$. The interference is gone even if nobody reads the record."
 ---
 

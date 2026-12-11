@@ -38,20 +38,20 @@ quiz:
     answer: 3
     why: "Clifford gates and measurements can be made fault-tolerant on the code. Consuming a magic state with them gives the T gate without any non-Clifford operation on the data."
   - q: "In 15-to-1 distillation, each input carries an error with probability $\\varepsilon$. What is the output error to leading order?"
-    options: ["$15\\varepsilon$", "$35\\varepsilon^3$", "$\\varepsilon^2$", "$\\varepsilon/15$"]
-    answer: 1
+    options: ["$35\\varepsilon^3$", "$15\\varepsilon$", "$\\varepsilon^2$", "$\\varepsilon/15$"]
+    answer: 0
     why: "Patterns of one or two errors are always detected. The smallest undetected harmful patterns have three errors, and there are 35 of them."
   - q: "What happens when one of the checks in a distillation batch fires?"
     options: ["The error is corrected", "The output is used with a warning", "The checks are measured again", "The whole batch is discarded and its states are not used"]
     answer: 3
     why: "Distillation detects and discards. The price is the discarded batches, about $15\\varepsilon$ of them for small $\\varepsilon$."
   - q: "Input states have an error of 20%. What does 15-to-1 distillation do to them?"
-    options: ["Improves them a little", "Makes them worse, because 20% is above the protocol's threshold of about 14%", "Makes them perfect", "Leaves them unchanged"]
-    answer: 1
+    options: ["Makes them worse, because 20% is above the protocol's threshold of about 14%", "Improves them a little", "Makes them perfect", "Leaves them unchanged"]
+    answer: 0
     why: "Above the threshold, undetected harmful patterns are common enough that the output is worse than the input."
   - q: "What is magic-state cultivation?"
-    options: ["Distillation run on GPUs", "A way to make T gates transversal", "A neutral-atom technique for moving magic states", "A method that grows a T state inside a surface-code patch through repeated checks and post-selection, at roughly the cost of a lattice-surgery CNOT"]
-    answer: 3
+    options: ["Distillation run on GPUs", "A method that grows a T state inside a surface-code patch through repeated checks and post-selection, at roughly the cost of a lattice-surgery CNOT", "A neutral-atom technique for moving magic states", "A way to make T gates transversal"]
+    answer: 1
     why: "Proposed in a 2024 preprint by Gidney, Shutty and Jones, it avoids large factories for many purposes."
 ---
 

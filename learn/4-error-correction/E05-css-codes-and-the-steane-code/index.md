@@ -41,20 +41,20 @@ quiz:
     answer: 1
     why: "Column $j$ of the parity-check matrix is $j$ written in binary, so a flip of bit $j$ produces the syndrome $j$. Binary 110 is 6."
   - q: "The CSS construction takes two classical codes with $C_2 \\subset C_1$. Why is that containment needed?"
-    options: ["To make the code space larger", "So that the decoder runs faster", "It is not needed", "So that every X check commutes with every Z check: each X check is a word of $C_2$, which lies in $C_1$ and so passes every parity check of $C_1$ an even number of times"]
-    answer: 3
+    options: ["To make the code space larger", "So that the decoder runs faster", "So that every X check commutes with every Z check: each X check is a word of $C_2$, which lies in $C_1$ and so passes every parity check of $C_1$ an even number of times", "It is not needed"]
+    answer: 2
     why: "An X check and a Z check commute when they overlap on an even number of qubits, which is what it means for the X check's pattern to satisfy the Z check's parity condition."
   - q: "What are the parameters of the Steane code?"
-    options: ["$[[7, 4, 3]]$", "$[[7, 1, 3]]$", "$[[7, 1, 7]]$", "$[[9, 1, 3]]$"]
-    answer: 1
+    options: ["$[[7, 1, 3]]$", "$[[7, 4, 3]]$", "$[[7, 1, 7]]$", "$[[9, 1, 3]]$"]
+    answer: 0
     why: "Seven qubits, six generators, so $7 - 6 = 1$ logical qubit. The lightest logical operators, such as a Z on three qubits forming a Hamming codeword of weight 3, have weight 3."
   - q: "What does applying S to each of the seven qubits do to the Steane code?"
-    options: ["It leaves the code space", "It acts as the logical T", "Nothing", "It acts as the logical $S^\\dagger$"]
-    answer: 3
+    options: ["It leaves the code space", "It acts as the logical $S^\\dagger$", "Nothing", "It acts as the logical T"]
+    answer: 1
     why: "S multiplies each term $\\ket{x}$ by $i^{\\text{wt}(x)}$. The terms of $\\ket{\\bar 0}$ have weight 0 or 4, giving $+1$; those of $\\ket{\\bar 1}$ have weight 3 or 7, giving $-i$. That is $\\mathrm{diag}(1, -i) = S^\\dagger$ on the logical qubit."
   - q: "What does the Steane code offer that the smaller five-qubit code does not?"
-    options: ["A larger distance", "Separate X and Z checks, and Clifford gates that can be applied one qubit at a time", "More logical qubits", "Protection against two errors"]
-    answer: 1
+    options: ["Separate X and Z checks, and Clifford gates that can be applied one qubit at a time", "A larger distance", "More logical qubits", "Protection against two errors"]
+    answer: 0
     why: "Both are distance 3 with one logical qubit. The Steane code's CSS structure and symmetry make H, S and CNOT transversal, which is why it is a common choice for fault-tolerant gates."
 ---
 

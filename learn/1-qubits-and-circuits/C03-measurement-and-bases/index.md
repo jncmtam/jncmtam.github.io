@@ -34,20 +34,20 @@ reading:
     why: "Measurements in the standard basis and in other bases, set out with clean notation and small examples."
 quiz:
   - q: "A qubit in $\\ket{+}$ is measured in the standard basis and gives 1. It is measured in the standard basis again straight away. What is the chance of 1 this time?"
-    options: ["$\\frac12$", "1", "0", "$\\frac14$"]
-    answer: 1
+    options: ["1", "$\\frac12$", "0", "$\\frac14$"]
+    answer: 0
     why: "The first measurement left the qubit in $\\ket{1}$. Measuring the same basis again repeats the answer with certainty."
   - q: "A quantum computer can only read 0 or 1. Which gate placed before the readout turns it into a measurement along $x$, with 0 meaning $\\ket{+}$?"
-    options: ["X", "Z", "H", "S"]
-    answer: 2
+    options: ["X", "Z", "S", "H"]
+    answer: 3
     why: "H swaps $\\ket{+}$ with $\\ket{0}$ and $\\ket{-}$ with $\\ket{1}$, so a 0 after H means the qubit was found at $\\ket{+}$."
   - q: "A state's arrow makes an angle of 60° with a measurement axis. What is the probability of the answer at the near end of that axis?"
-    options: ["0.5", "0.25", "0.75", "0.6"]
-    answer: 2
+    options: ["0.5", "0.75", "0.25", "0.6"]
+    answer: 1
     why: "The rule is $\\cos^2\\frac{\\Theta}{2} = \\cos^2 30° = \\frac34$."
   - q: "Many copies of a state are measured along $x$, scoring $+1$ for $\\ket{+}$ and $-1$ for $\\ket{-}$. What does the average score approach?"
-    options: ["The probability of $\\ket{+}$", "The $x$ component of the state's Bloch vector", "Zero, for every state", "The angle $\\varphi$"]
-    answer: 1
+    options: ["The probability of $\\ket{+}$", "Zero, for every state", "The $x$ component of the state's Bloch vector", "The angle $\\varphi$"]
+    answer: 2
     why: "The average is $P(+) - P(-) = \\frac{1+x}{2} - \\frac{1-x}{2} = x$. Averages along $x$, $y$ and $z$ together give the whole arrow."
   - q: "Silver atoms sorted as up by an upright magnet pass a sideways magnet, and those sorted right pass a second upright magnet. What share of them come out down?"
     options: ["None", "A quarter", "Half", "All"]

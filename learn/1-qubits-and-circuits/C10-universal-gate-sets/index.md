@@ -31,24 +31,24 @@ reading:
     why: "The near-optimal method for z-rotations used by today's compilers, with the counting argument for its T-count."
 quiz:
   - q: "Which gate set can build every operation on any number of qubits exactly?"
-    options: ["H and T", "All one-qubit gates", "All one-qubit gates together with CNOT", "CNOT and SWAP"]
-    answer: 2
+    options: ["All one-qubit gates together with CNOT", "All one-qubit gates", "H and T", "CNOT and SWAP"]
+    answer: 0
     why: "One-qubit gates alone never entangle, and CNOT with SWAP only permutes basis states. Barenco and colleagues showed that one-qubit gates plus CNOT are enough for everything."
   - q: "Why can no circuit of H, T and CNOT equal $R_z(10°)$ exactly?"
     options: ["Because $R_z(10°)$ is not unitary", "There are only countably many circuits, and their entries come from a narrow set of numbers that misses most angles", "Because H and T do not commute", "It can, with enough T gates"]
     answer: 1
     why: "A finite set gives finitely many circuits of each length, so a list of circuits that misses almost every angle. It can still come arbitrarily close."
   - q: "Each of 1,000 gates is replaced by an approximation with a leftover turn of at most 0.001°. What can you guarantee about the whole circuit?"
-    options: ["Nothing", "It is within 0.001°", "It is within 1°", "It is within 0.03°, because errors add like random steps"]
-    answer: 2
+    options: ["Nothing", "It is within 1°", "It is within 0.001°", "It is within 0.03°, because errors add like random steps"]
+    answer: 1
     why: "Leftover turns add at worst: the circuit is within the sum of the gate errors. Random errors often grow more slowly, but the guarantee is the sum."
   - q: "According to the Solovay-Kitaev theorem, how does the length of the sequence grow as the target error $\\varepsilon$ shrinks?"
-    options: ["Like $1/\\varepsilon$", "Like $1/\\varepsilon^3$", "Like a power of $\\log(1/\\varepsilon)$", "It does not grow"]
-    answer: 2
+    options: ["Like $1/\\varepsilon$", "Like $1/\\varepsilon^3$", "It does not grow", "Like a power of $\\log(1/\\varepsilon)$"]
+    answer: 3
     why: "Each level of the recursion multiplies the length by 5 and raises the error to about the power 3/2, which gives a length of order $\\log^{3.97}(1/\\varepsilon)$ in the version of Dawson and Nielsen."
   - q: "Why do resource estimates for error-corrected machines count T gates?"
-    options: ["T gates are the slowest to compile", "Clifford gates such as H, S and CNOT are cheap to protect, while each T gate needs a specially prepared magic state", "T gates cannot be simulated", "T gates cause the most decoherence on today's hardware"]
-    answer: 1
+    options: ["Clifford gates such as H, S and CNOT are cheap to protect, while each T gate needs a specially prepared magic state", "T gates are the slowest to compile", "T gates cannot be simulated", "T gates cause the most decoherence on today's hardware"]
+    answer: 0
     why: "In the leading error-correcting codes the Clifford gates are comparatively easy, and the T gate is the expensive ingredient, covered in Part 4."
 ---
 

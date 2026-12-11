@@ -41,20 +41,20 @@ quiz:
     answer: 2
     why: "$2^{34} \\times 16 = 2^{38}$ bytes, which is 256 GiB."
   - q: "In a state-vector simulation, how does the time for one gate grow with the number of qubits $n$?"
-    options: ["It does not grow", "Linearly in $n$", "Like $2^n$, because every amplitude is updated", "Like $n^2$"]
-    answer: 2
+    options: ["Like $2^n$, because every amplitude is updated", "Linearly in $n$", "It does not grow", "Like $n^2$"]
+    answer: 0
     why: "A one-qubit gate updates $2^{n-1}$ pairs of amplitudes, so the work doubles with each qubit."
   - q: "What does the sum-over-paths method trade?"
-    options: ["Accuracy for speed", "Memory for time: it stores almost nothing, but the number of paths doubles with each branching gate", "Time for memory: it is faster but needs more memory", "Nothing; it is the same as the state-vector method"]
-    answer: 1
+    options: ["Accuracy for speed", "Time for memory: it is faster but needs more memory", "Memory for time: it stores almost nothing, but the number of paths doubles with each branching gate", "Nothing; it is the same as the state-vector method"]
+    answer: 2
     why: "Each path needs only a little memory, but a circuit with $h$ Hadamard gates has $2^h$ paths to add up."
   - q: "Which of these circuits can an ordinary laptop simulate exactly on 1,000 qubits?"
-    options: ["Any circuit of 1,000 gates", "A circuit of H and CNOT gates that prepares a 1,000-qubit GHZ state", "A random circuit with T gates on every qubit", "None: 1,000 qubits is always too many"]
-    answer: 1
+    options: ["A circuit of H and CNOT gates that prepares a 1,000-qubit GHZ state", "Any circuit of 1,000 gates", "A random circuit with T gates on every qubit", "None: 1,000 qubits is always too many"]
+    answer: 0
     why: "H and CNOT are Clifford gates. Their effect on a table of 1,000 Pauli operators can be tracked in polynomial time, however entangled the state becomes."
   - q: "Why did the estimates for simulating Google's 53-qubit circuits range from 10,000 years to 15 hours?"
-    options: ["The circuits were different each time", "Each estimate assumed a different method and machine, and better methods kept appearing", "Supercomputers got a million times faster between 2019 and 2022", "Two of the groups made arithmetic mistakes"]
-    answer: 1
+    options: ["The circuits were different each time", "Two of the groups made arithmetic mistakes", "Supercomputers got a million times faster between 2019 and 2022", "Each estimate assumed a different method and machine, and better methods kept appearing"]
+    answer: 3
     why: "Memory only, memory plus disk, and tensor networks on GPUs have very different costs. A claim of quantum advantage is a claim about the best classical method, including ones not yet found."
 ---
 

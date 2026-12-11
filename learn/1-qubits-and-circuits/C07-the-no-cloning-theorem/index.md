@@ -34,24 +34,24 @@ reading:
     why: "The best universal copier, whose copies each have fidelity 5/6."
 quiz:
   - q: "What does the no-cloning theorem forbid?"
-    options: ["Copying any quantum state at all", "A single machine that copies every state it might be given", "Preparing two qubits in the same known state", "Copying the result of a measurement"]
-    answer: 1
+    options: ["A single machine that copies every state it might be given", "Copying any quantum state at all", "Preparing two qubits in the same known state", "Copying the result of a measurement"]
+    answer: 0
     why: "A machine can copy the states of one basis, and anyone who knows a state can prepare it twice. What is impossible is a machine that copies whatever unknown state arrives."
   - q: "A CNOT from an input $\\alpha\\ket{0} + \\beta\\ket{1}$ onto a blank $\\ket{0}$ produces what?"
     options: ["Two copies of the input", "$\\alpha\\ket{00} + \\beta\\ket{11}$", "$\\ket{0}\\ket{0}$", "Two qubits in $\\ket{+}$"]
     answer: 1
     why: "The CNOT copies each basis term, which by linearity gives $\\alpha\\ket{00} + \\beta\\ket{11}$. Two copies would be $(\\alpha\\ket{0} + \\beta\\ket{1})\\otimes(\\alpha\\ket{0} + \\beta\\ket{1})$, which has four terms."
   - q: "Which pair of states can be copied perfectly by one machine?"
-    options: ["$\\ket{0}$ and $\\ket{+}$", "$\\ket{+}$ and $\\ket{-}$", "$\\ket{0}$ and $\\ket{+i}$", "Any two states"]
-    answer: 1
+    options: ["$\\ket{0}$ and $\\ket{+}$", "$\\ket{0}$ and $\\ket{+i}$", "$\\ket{+}$ and $\\ket{-}$", "Any two states"]
+    answer: 2
     why: "A unitary keeps inner products, and cloning squares them, so only states with overlap 0 or 1 can be copied together. $\\ket{+}$ and $\\ket{-}$ are perpendicular."
   - q: "How would a perfect copier let Alice signal to Bob through a Bell pair?"
-    options: ["It would make the pair's correlations stronger", "Bob could copy his qubit many times and measure the copies to learn which axis Alice measured along", "It would let Alice copy her qubit and send the copy", "It would not; signalling is impossible anyway"]
-    answer: 1
+    options: ["Bob could copy his qubit many times and measure the copies to learn which axis Alice measured along", "It would make the pair's correlations stronger", "It would let Alice copy her qubit and send the copy", "It would not; signalling is impossible anyway"]
+    answer: 0
     why: "After Alice measures along $z$, Bob's qubit is $\\ket{0}$ or $\\ket{1}$; after $x$, it is $\\ket{+}$ or $\\ket{-}$. With many copies Bob could tell these cases apart, and so read Alice's choice."
   - q: "The best machine for copying unknown qubits gives copies of fidelity 5/6. What does fidelity mean here?"
-    options: ["The fraction of the qubit that was copied", "The chance that a copy passes a test for the original state", "The probability that the machine works at all", "The length of the original arrow"]
-    answer: 1
+    options: ["The fraction of the qubit that was copied", "The length of the original arrow", "The probability that the machine works at all", "The chance that a copy passes a test for the original state"]
+    answer: 3
     why: "Fidelity is the chance that the copy gives the answer the original would give with certainty, when measured along the original's own arrow."
 ---
 

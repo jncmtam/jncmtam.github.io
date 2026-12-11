@@ -38,6 +38,7 @@
       {% if L.prereq_items %}
       <ul class="pre">{% for x in L.prereq_items %}<li>{% if x.url %}<a href="{{ u(x.url) }}">{{ x.num }} {{ x.title }}</a>{% else %}{{ x.num }} {{ x.title }} <span class="soon-tag">coming</span>{% endif %}</li>{% endfor %}</ul>
       {% endif %}
+      {% if learn.glossary %}<p class="gl-link">A term you have not met? The <a href="{{ u('/learn/glossary/') }}">glossary</a> defines it and points to its lesson.</p>{% endif %}
     </div>
   </section>
 
@@ -114,6 +115,7 @@
       <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ abs(L.url)|urlencode }}" rel="noopener" target="_blank">LinkedIn</a>
       <a href="https://x.com/intent/post?url={{ abs(L.url)|urlencode }}&amp;text={{ ('Lesson ' ~ L.num ~ ': ' ~ L.title)|urlencode }}" rel="noopener" target="_blank">X</a>
       <button type="button" class="copy" data-copy="{{ abs(L.url) }}">Copy link</button>
+      <button type="button" data-print>Print or save as PDF</button>
     </div>
   </footer>
 </article>

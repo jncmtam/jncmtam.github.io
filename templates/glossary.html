@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% set active = 'learn' %}
+{% set G = learn.glossary %}
+{% set meta_title = 'Glossary and notation | ' ~ learn.title ~ ' | ' ~ site.title %}
+{% set meta_desc = 'The ' ~ G.terms|length ~ ' terms of the course ' ~ learn.title ~ ', each with a short definition, its Vietnamese name and the lesson that introduces it, plus a table of the notation.' %}
+{% block head %}
+<link rel="stylesheet" href="{{ asset('/assets/vendor/katex/katex.min.css') }}">
+<link rel="stylesheet" href="{{ asset('/assets/learn/learn.css') }}">
+<script type="importmap">{{ modmap|tojson }}</script>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Glossary of " ~ learn.title, "url": abs('/learn/glossary/'), "inLanguage": "en", "hasDefinedTerm": G.terms|map(attribute='term')|list}|tojson }}</script>
+{% endblock %}
+{% block main %}
+<section class="wrap gl-hd">
+  <p class="crumb"><a href="{{ u('/learn/') }}">{{ learn.kicker }}</a><span aria-hidden="true">/</span><span>Glossary</span></p>
+  <h1>Glossary and notation</h1>
+  <p class="dek">The {{ G.terms|length }} terms of the course, each with a short definition, its usual Vietnamese name and a link to the lesson that introduces it. A table of the symbols follows the terms.</p>
+  <div class="gl-tools">
+    <label class="sr" for="gl-q">Filter the glossary</label>
+    <input id="gl-q" type="search" placeholder="Filter terms, in English or Vietnamese" autocomplete="off" data-gloss-find>
+    <p class="gl-count" aria-live="polite"></p>
+  </div>
+  <nav class="gl-letters" aria-label="Jump to a letter">
+    {% for letter, items in G.groups %}<a href="#g-{{ letter|lower }}">{{ letter }}</a>{% endfor %}
+    <a class="gl-nt" href="#notation">Notation</a>
+  </nav>
+</section>
+
+<div class="prose gl-body">
+  {% for letter, items in G.groups %}
+  <section class="gl-group" id="g-{{ letter|lower }}" aria-labelledby="g-{{ letter|lower }}-h">
+    <h2 id="g-{{ letter|lower }}-h">{{ letter }}</h2>
+    <dl class="gl-list">
+      {% for t in items %}
+      <div class="gl-item" id="{{ t.id }}" data-find="{{ t.term }} {{ t.vi }} {{ t.also|join(' ') }}">
+        <dt><span class="gl-term">{{ t.term }}</span>{% if t.vi and t.vi|lower != t.term|lower %} <span class="gl-vi" lang="vi">{{ t.vi }}</span>{% endif %}</dt>
+        <dd>
+          <p>{{ t.def|safe }}</p>
+          <p class="gl-see">Lesson {{ t.lesson.num }}: <a href="{{ u(t.lesson.url) }}">{{ t.lesson.title }}</a></p>
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endfor %}
+  <p class="gl-none" hidden>No term matches that filter. The <a href="{{ u('/search/') }}">site search</a> also looks inside the lessons.</p>
+
+  <section class="gl-notation" id="notation" aria-labelledby="notation-h">
+    <h2 id="notation-h">Notation</h2>
+    <p>The symbols used across the course, each with the lesson that explains it.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Lesson</th></tr></thead>
+        <tbody>
+          {% for n in G.notation %}<tr><td><span class="math">{{ n.sym }}</span></td><td>{{ n.say|safe }}</td><td><a href="{{ u(n.lesson.url) }}" title="{{ n.lesson.title }}">{{ n.lesson.num }}</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ asset('/assets/vendor/katex/katex.min.js') }}" defer></script>
+<script type="module" src="{{ asset('/assets/learn/learn.js') }}"></script>
+{% endblock %}

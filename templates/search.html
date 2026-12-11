@@ -1,16 +1,17 @@
 {% extends "base.html" %}
 {% set active = 'search' %}
-{% set meta_desc = 'Search posts on ' ~ site.title ~ ' by word, topic or tag.' %}
+{% set meta_desc = 'Search the posts, lessons and glossary of ' ~ site.title ~ ' by word, topic or tag.' %}
 {% block main %}
 <section class="wrap page-hd">
   <h1>Search</h1>
   <form class="search" id="search" role="search" data-index="{{ u('/search.json') }}">
-    <label class="sr" for="q">Search posts</label>
-    <input id="q" name="q" type="search" placeholder="Search titles, summaries and text" autocomplete="off">
+    <label class="sr" for="q">Search posts, lessons and terms</label>
+    <input id="q" name="q" type="search" placeholder="Search posts, lessons and terms" autocomplete="off">
     <label class="sr" for="topic">Topic</label>
     <select id="topic" name="topic">
       <option value="">All topics</option>
       {% for t in topics if t.posts %}<option value="{{ t.name }}">{{ t.name }}</option>{% endfor %}
+      {% if learn %}<option value="Learn">Lessons</option>{% if learn.glossary %}<option value="Glossary">Glossary</option>{% endif %}{% endif %}
     </select>
   </form>
   {% if tags %}
@@ -19,7 +20,8 @@
   </div>
   {% endif %}
 </section>
-<section class="wrap narrow">
+<section class="wrap narrow" aria-labelledby="results-h">
+  <h2 class="sr" id="results-h">Results</h2>
   <p class="count" id="status" aria-live="polite"></p>
   <ol class="plist" id="results"></ol>
 </section>

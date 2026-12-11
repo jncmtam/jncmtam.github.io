@@ -6,6 +6,7 @@
   {% for t in topics if t.posts %}<url><loc>{{ abs('/topics/' ~ t.slug ~ '/') }}</loc></url>
   {% endfor %}
   {% if learn %}<url><loc>{{ abs('/learn/') }}</loc></url>
+  {% if learn.glossary %}<url><loc>{{ abs('/learn/glossary/') }}</loc></url>{% endif %}
   {% for x in learn.live if not x.draft %}<url><loc>{{ abs(x.url) }}</loc>{% if x.updated or x.date %}<lastmod>{{ (x.updated or x.date)|iso }}</lastmod>{% endif %}</url>
   {% endfor %}{% endif %}
   {% if phd %}<url><loc>{{ abs('/phd/') }}</loc></url>

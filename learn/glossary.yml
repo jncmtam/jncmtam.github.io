@@ -1,0 +1,2280 @@
+# The course glossary, built into /learn/glossary/.
+# Each term links to the lesson that introduces it.
+#   term:   the English term, as the lessons use it
+#   vi:     the Vietnamese term (leave out when Vietnamese texts keep the English word)
+#   def:    one or two sentences; Markdown with $maths$
+#   lesson: the lesson id in course.yml
+#   at:     optional anchor inside that lesson (a box id such as b-density-matrix)
+#   also:   optional other names, used by search
+# The build stops if a lesson id or an anchor does not exist.
+
+terms:
+  # ---------- Part 0: the toolkit ----------
+  - term: Complex number
+    vi: số phức
+    def: >-
+      A number $z = a + ib$ with real part $a$, imaginary part $b$ and $i^2 = -1$.
+      Amplitudes in quantum mechanics are complex numbers.
+    lesson: F01
+    at: b-complex-number
+  - term: Modulus and argument
+    vi: mô-đun và acgumen
+    def: >-
+      The size $|z|$ and the angle $\varphi$ of a complex number, so that $z = |z|e^{i\varphi}$.
+      Multiplying complex numbers multiplies their sizes and adds their angles.
+    lesson: F01
+    at: b-size-and-angle
+    also: [polar form, magnitude, phase angle]
+  - term: Euler's formula
+    vi: công thức Euler
+    def: >-
+      $e^{i\theta} = \cos\theta + i\sin\theta$. It writes every complex number of size 1 as a pure phase.
+    lesson: F01
+    at: b-eulers-formula
+  - term: Complex conjugate
+    vi: số phức liên hợp
+    def: >-
+      $z^* = a - ib$ for $z = a + ib$, the mirror image of $z$ in the real axis. It satisfies $zz^* = |z|^2$.
+    lesson: F01
+    at: b-complex-conjugate
+  - term: Interference
+    vi: giao thoa
+    def: >-
+      Amplitudes for different ways of reaching the same outcome add before they are squared,
+      so they can reinforce or cancel each other.
+    lesson: F01
+    at: b-the-interference-formula
+  - term: Roots of unity
+    vi: căn của đơn vị
+    def: >-
+      The $N$ complex numbers $e^{2\pi ik/N}$; raising any of them to the power $N$ gives 1. For $N > 1$ they sum to zero,
+      the fact behind the quantum Fourier transform.
+    lesson: F01
+    at: b-roots-of-unity
+  - term: Global phase
+    vi: pha toàn cục
+    def: >-
+      A factor $e^{i\varphi}$ multiplying a whole state. It changes no measurement probability,
+      so two states that differ only by a global phase are the same physical state.
+    lesson: F01
+  - term: Relative phase
+    vi: pha tương đối
+    def: >-
+      A phase between the terms of a superposition, such as the sign that separates $\ket{+}$ from $\ket{-}$.
+      It changes the results of measurements in other bases.
+    lesson: F01
+
+  - term: Ket and bra
+    vi: ket và bra
+    def: >-
+      A ket $\ket{\psi}$ is a column vector that describes a state. The bra $\bra{\psi}$ is its conjugate transpose, a row vector.
+    lesson: F02
+    at: b-bra
+    also: [Dirac notation]
+  - term: Inner product
+    vi: tích trong
+    def: >-
+      $\langle\phi|\psi\rangle = \sum_k \phi_k^*\psi_k$. Its squared size is the probability of finding $\ket{\phi}$
+      when $\ket{\psi}$ is measured in a basis that contains $\ket{\phi}$.
+    lesson: F02
+    at: b-inner-product
+    also: [overlap]
+  - term: Normalised state
+    vi: trạng thái chuẩn hoá
+    def: >-
+      A state with $\langle\psi|\psi\rangle = 1$, so that its outcome probabilities add up to 1.
+    lesson: F02
+    also: [normalisation, normalization, norm]
+  - term: Orthonormal basis
+    vi: cơ sở trực chuẩn
+    def: >-
+      A set of unit vectors, each orthogonal to the others, in which every vector of the space can be written.
+      Every measurement in this course's sense picks one.
+    lesson: F02
+    at: b-orthonormal-basis
+  - term: Outer product
+    vi: tích ngoài
+    def: >-
+      The matrix $\ket{\psi}\bra{\phi}$. For a unit vector, $\ket{\psi}\bra{\psi}$ is the projector onto it.
+    lesson: F02
+    at: b-outer-product
+  - term: Projector
+    vi: toán tử chiếu
+    def: >-
+      A Hermitian matrix with $P^2 = P$. It keeps the part of a vector inside one subspace and removes the rest.
+    lesson: F02
+    at: b-outer-product
+    also: [projection]
+  - term: Completeness relation
+    vi: hệ thức đầy đủ
+    def: >-
+      $\sum_k \ket{k}\bra{k} = I$ for any orthonormal basis $\{\ket{k}\}$.
+    lesson: F02
+    at: b-completeness-relation
+  - term: Cauchy–Schwarz inequality
+    vi: bất đẳng thức Cauchy–Schwarz
+    def: >-
+      $|\langle\phi|\psi\rangle| \le \|\phi\|\,\|\psi\|$, with equality exactly when one vector is a multiple of the other.
+    lesson: F02
+    at: b-cauchyschwarz-inequality
+  - term: Born rule
+    vi: quy tắc Born
+    def: >-
+      Measuring $\ket{\psi}$ in an orthonormal basis $\{\ket{k}\}$ gives outcome $k$ with probability $|\langle k|\psi\rangle|^2$.
+    lesson: C01
+    at: b-the-born-rule
+
+  - term: Adjoint
+    vi: liên hợp Hermite
+    def: >-
+      $A^\dagger$, the conjugate transpose of a matrix $A$. Also called the Hermitian conjugate, or "dagger".
+    lesson: F03
+    at: b-adjoint
+    also: [conjugate transpose, dagger]
+  - term: Unitary matrix
+    vi: ma trận unita
+    def: >-
+      A matrix with $U^\dagger U = I$. Unitaries preserve inner products, and every gate on a closed system is one.
+    lesson: F03
+    at: b-unitary-matrix
+  - term: Hermitian matrix
+    vi: ma trận Hermite
+    def: >-
+      A matrix equal to its own adjoint, $A = A^\dagger$. Its eigenvalues are real.
+    lesson: F03
+    at: b-hermitian-matrix
+  - term: Eigenvector and eigenvalue
+    vi: vectơ riêng và trị riêng
+    def: >-
+      A nonzero vector $v$ with $Av = \lambda v$; the number $\lambda$ is its eigenvalue.
+    lesson: F03
+    at: b-eigenvector-and-eigenvalue
+  - term: Observable
+    vi: đại lượng quan sát được
+    def: >-
+      A Hermitian matrix that stands for a measurable quantity. Its eigenvalues are the possible results,
+      and its eigenvectors are the states that give each result with certainty.
+    lesson: F03
+    at: b-observable
+  - term: Spectral theorem
+    vi: định lý phổ
+    def: >-
+      Every Hermitian or unitary matrix can be written $\sum_k \lambda_k \ket{v_k}\bra{v_k}$ with orthonormal eigenvectors $\ket{v_k}$.
+    lesson: F03
+    at: b-spectral-theorem
+  - term: Commutator
+    vi: giao hoán tử
+    def: >-
+      $[A, B] = AB - BA$. Two operators commute when it is zero, and the order in which they act then does not matter.
+    lesson: F03
+    also: [anticommutator, anticommute]
+  - term: Trace
+    vi: vết
+    def: >-
+      $\mathrm{Tr}\,A$, the sum of the diagonal entries of a matrix. It equals the sum of the eigenvalues, and $\mathrm{Tr}(AB) = \mathrm{Tr}(BA)$.
+    lesson: F03
+
+  - term: Tensor product
+    vi: tích tensor
+    def: >-
+      $\ket{a}\otimes\ket{b}$, the joint state of two systems prepared independently. For matrices, $A \otimes B$
+      acts as $A$ on the first system and $B$ on the second.
+    lesson: F04
+    at: b-tensor-product-of-states
+    also: [Kronecker product]
+  - term: Product state
+    vi: trạng thái tích
+    def: >-
+      A state of several systems that can be written as a tensor product of one state for each system.
+    lesson: F04
+    at: b-tensor-product-of-states
+  - term: Pauli string
+    vi: chuỗi Pauli
+    def: >-
+      A tensor product of Pauli matrices, one per qubit, such as $X \otimes Z \otimes I$, written $XZI$.
+    lesson: F04
+  - term: Hadamard transform
+    vi: biến đổi Hadamard
+    def: >-
+      $H^{\otimes n}$, a Hadamard on each of $n$ qubits. It sends $\ket{x}$ to $2^{-n/2}\sum_y (-1)^{x\cdot y}\ket{y}$,
+      and $\ket{0\cdots0}$ to the even superposition of all $2^n$ strings.
+    lesson: F04
+    at: b-the-hadamard-transform
+
+  - term: Expectation value
+    vi: giá trị kỳ vọng
+    def: >-
+      The average of a quantity over many runs. For an observable $A$ in the state $\ket{\psi}$ it is $\langle\psi|A|\psi\rangle$.
+    lesson: C03
+    at: b-measurements-as-averages
+  - term: Standard error
+    vi: sai số chuẩn
+    def: >-
+      The spread of an estimate across repeated experiments. A probability $p$ estimated from $N$ shots has standard error $\sqrt{p(1-p)/N}$.
+    lesson: F05
+    at: b-standard-error
+  - term: Confidence interval
+    vi: khoảng tin cậy
+    def: >-
+      A range computed from data that would contain the true value in a stated share of repetitions, such as 95%.
+      For shot counts a common 95% interval is the estimate plus or minus 1.96 standard errors.
+    lesson: F05
+    at: b-95-confidence-interval
+  - term: Rule of three
+    vi: quy tắc ba
+    def: >-
+      If an event never happens in $N$ independent trials, about $3/N$ is a 95% upper bound on its probability.
+    lesson: F05
+    at: b-rule-of-three
+  - term: Bayes' rule
+    vi: định lý Bayes
+    def: >-
+      $P(A \mid B) = P(B \mid A)\,P(A)/P(B)$. It turns the probability of the evidence given a cause into the probability of the cause given the evidence.
+    lesson: F05
+    at: b-bayes-rule
+  - term: Total variation distance
+    vi: khoảng cách biến phân toàn phần
+    def: >-
+      Half the sum of $|p_k - q_k|$ over all outcomes: the largest difference between the probabilities two distributions give to any event.
+    lesson: F05
+
+  - term: Reversible gate
+    vi: cổng khả nghịch
+    def: >-
+      A gate whose output determines its input, so it permutes the bit strings. NOT, CNOT, Toffoli and Fredkin are reversible.
+    lesson: F06
+    at: b-reversible-gate
+  - term: Landauer's bound
+    vi: giới hạn Landauer
+    def: >-
+      Erasing one bit of information releases at least $k_B T \ln 2$ of heat into the surroundings.
+    lesson: F06
+    at: b-landauers-bound
+  - term: Toffoli gate
+    vi: cổng Toffoli
+    def: >-
+      The controlled-controlled-NOT, which flips its third bit when the first two are both 1. With spare bits it can build any reversible computation.
+    lesson: F06
+    also: [CCNOT]
+  - term: Ancilla
+    vi: qubit phụ
+    def: >-
+      An extra qubit or bit used as working space, usually prepared in 0 and returned to 0 at the end.
+    lesson: F06
+    also: [ancilla qubit, helper qubit]
+  - term: Uncomputation
+    vi: khử tính toán
+    def: >-
+      Running a computation backwards after copying out its answer, so the working bits return to 0 and stop being correlated with the result.
+    lesson: F06
+    at: b-bennetts-compute-copy-uncompute
+    also: [uncompute, garbage]
+  - term: Bit oracle
+    vi: oracle bit
+    def: >-
+      The reversible form $\ket{x}\ket{y} \mapsto \ket{x}\ket{y \oplus f(x)}$ of a function $f$.
+    lesson: F06
+    at: b-bit-oracle
+  - term: Phase kickback
+    vi: phản hồi pha
+    def: >-
+      When a controlled gate acts on a target in one of its eigenstates, the eigenvalue appears as a phase on the control.
+      Phase oracles and phase estimation both rely on it.
+    lesson: F06
+    at: b-phase-kickback
+
+  # ---------- Part 1: qubits and circuits ----------
+  - term: Qubit
+    vi: qubit (bit lượng tử)
+    def: >-
+      A two-level quantum system, with state $\alpha\ket{0} + \beta\ket{1}$ for complex numbers $\alpha, \beta$ with $|\alpha|^2 + |\beta|^2 = 1$.
+    lesson: C01
+    at: b-qubit
+  - term: Amplitude
+    vi: biên độ
+    def: >-
+      The complex number attached to each outcome in a state. The probability of the outcome is its squared size.
+    lesson: C01
+    at: b-the-rules-for-amplitudes
+    also: [probability amplitude]
+  - term: Superposition
+    vi: chồng chập
+    def: >-
+      A state written as a weighted sum of basis states, such as $\ket{+} = (\ket{0} + \ket{1})/\sqrt2$.
+      Whether a state is a superposition depends on the basis: $\ket{+}$ is itself a state of the $X$ basis.
+    lesson: C01
+  - term: Mach–Zehnder interferometer
+    vi: giao thoa kế Mach–Zehnder
+    def: >-
+      Two beam splitters with two paths between them. With equal path lengths every photon leaves by the same port,
+      which a photon that takes one path at random would not do.
+    lesson: C01
+    also: [beam splitter]
+  - term: Bloch sphere
+    vi: mặt cầu Bloch
+    def: >-
+      The picture of a qubit state $\cos\frac\theta2\ket{0} + e^{i\varphi}\sin\frac\theta2\ket{1}$ as the point at polar angle $\theta$
+      and azimuth $\varphi$ on a unit sphere, with $\ket{0}$ at the north pole and $\ket{1}$ at the south pole.
+    lesson: C02
+    at: b-bloch-sphere
+    also: [Bloch vector]
+  - term: Measurement in a basis
+    vi: phép đo theo một cơ sở
+    def: >-
+      Choosing an orthonormal basis $\{\ket{k}\}$: the outcome $k$ comes with probability $|\langle k|\psi\rangle|^2$, and afterwards the qubit is in $\ket{k}$.
+    lesson: C03
+    at: b-measurement-in-a-basis
+    also: [projective measurement, collapse]
+  - term: Computational basis
+    vi: cơ sở tính toán
+    def: >-
+      The basis $\ket{0}, \ket{1}$ and its tensor products, in which hardware measures by default.
+    lesson: C03
+    also: [Z basis, standard basis]
+  - term: X basis
+    vi: cơ sở X
+    def: >-
+      The states $\ket{\pm} = (\ket{0} \pm \ket{1})/\sqrt2$, eigenstates of $X$. Measuring in it is the same as applying $H$ and then measuring in the computational basis.
+    lesson: C03
+    also: [Hadamard basis, plus and minus states]
+  - term: State tomography
+    vi: chụp cắt lớp trạng thái
+    def: >-
+      Reconstructing a state from measurement statistics in several bases. For one qubit the averages of $X$, $Y$ and $Z$ give the whole Bloch vector.
+    lesson: C03
+    at: b-measurements-as-averages
+    also: [tomography]
+  - term: Stern–Gerlach experiment
+    vi: thí nghiệm Stern–Gerlach
+    def: >-
+      The 1922 experiment in which a beam of silver atoms passing a non-uniform magnetic field split into two separate beams.
+      It was later understood as a measurement of the electron's spin.
+    lesson: C03
+
+  - term: Pauli matrices
+    vi: ma trận Pauli
+    def: >-
+      The bit flip $X$, the phase flip $Z$ and $Y = iXZ$. Each is Hermitian and unitary and squares to $I$, and any two different ones anticommute.
+    lesson: C04
+    at: b-products-of-pauli-matrices
+    also: [Pauli gates, X gate, Y gate, Z gate]
+  - term: Hadamard gate
+    vi: cổng Hadamard
+    def: >-
+      $H = \frac{1}{\sqrt2}\begin{pmatrix}1 & 1\\ 1 & -1\end{pmatrix}$. It swaps the $Z$ and $X$ bases, sending $\ket{0}$ to $\ket{+}$ and $\ket{1}$ to $\ket{-}$.
+    lesson: C04
+  - term: S and T gates
+    vi: cổng S và cổng T
+    def: >-
+      $S = \mathrm{diag}(1, i)$ and $T = \mathrm{diag}(1, e^{i\pi/4})$, turns of 90° and 45° about the $z$ axis. $T^2 = S$ and $S^2 = Z$.
+    lesson: C04
+    also: [phase gate, T gate, S gate]
+  - term: Rotation gates
+    vi: cổng quay
+    def: >-
+      $R_x(\theta)$, $R_y(\theta)$ and $R_z(\theta)$, which turn the Bloch vector by $\theta$ about one axis. In general $R_P(\theta) = e^{-i\theta P/2}$ for a Pauli $P$.
+    lesson: C04
+    at: b-rotation-gates
+    also: [Rx, Ry, Rz]
+  - term: ZYZ decomposition
+    vi: phân tích ZYZ
+    def: >-
+      Every one-qubit gate equals $e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)$ for some angles: one turn of the Bloch sphere, up to a global phase.
+    lesson: C04
+    at: b-every-one-qubit-gate-is-one-turn
+    also: [Euler angles]
+  - term: Virtual Z gate
+    vi: cổng Z ảo
+    def: >-
+      A $Z$ rotation done in software, by shifting the phase of all later pulses on that qubit. It takes no time and adds no error.
+    lesson: C04
+  - term: CNOT gate
+    vi: cổng CNOT
+    def: >-
+      The controlled-NOT, $\ket{a}\ket{b} \mapsto \ket{a}\ket{b \oplus a}$: it flips the target when the control is 1.
+    lesson: C05
+    also: [controlled-NOT, CX]
+  - term: CZ gate
+    vi: cổng CZ
+    def: >-
+      The controlled-Z, which multiplies $\ket{11}$ by $-1$ and leaves the other basis states alone. It treats its two qubits alike, and
+      CNOT is CZ with a Hadamard on each side of the target.
+    lesson: C05
+    also: [controlled-Z, controlled phase]
+  - term: SWAP gate
+    vi: cổng SWAP
+    def: >-
+      The gate that exchanges the states of two qubits. Three CNOTs make one.
+    lesson: C05
+  - term: Controlled gate
+    vi: cổng có điều khiển
+    def: >-
+      A gate that applies $U$ to its target when the control is $\ket{1}$ and does nothing when it is $\ket{0}$, acting on superpositions term by term.
+    lesson: C10
+    at: b-controlled-gates-from-cnot
+    also: [controlled-U]
+
+  - term: Entanglement
+    vi: rối lượng tử
+    def: >-
+      A pure state of several systems is entangled when it is not a product state. For mixed states, see separable state.
+    lesson: C06
+    at: b-entangled-state
+    also: [entangled state]
+  - term: Bell states
+    vi: trạng thái Bell
+    def: >-
+      The four two-qubit states $(\ket{00} \pm \ket{11})/\sqrt2$ and $(\ket{01} \pm \ket{10})/\sqrt2$, written $\ket{\Phi^\pm}$ and $\ket{\Psi^\pm}$.
+      They are maximally entangled and form an orthonormal basis, the Bell basis.
+    lesson: C06
+    also: [Bell basis, Bell pair, EPR pair]
+  - term: Singlet
+    vi: trạng thái singlet
+    def: >-
+      $\ket{\Psi^-} = (\ket{01} - \ket{10})/\sqrt2$, the Bell state whose two halves give opposite results when measured along the same axis, whatever the axis.
+    lesson: C06
+  - term: GHZ state
+    vi: trạng thái GHZ
+    def: >-
+      $(\ket{0\cdots0} + \ket{1\cdots1})/\sqrt2$ on $n$ qubits, named after Greenberger, Horne and Zeilinger.
+    lesson: C06
+  - term: No-signalling
+    vi: nguyên lý không truyền tín hiệu
+    def: >-
+      Nothing done to one half of an entangled pair changes the statistics of the other half on its own, so entanglement alone cannot carry a message.
+    lesson: C06
+    also: [no-communication theorem]
+  - term: No-cloning theorem
+    vi: định lý không sao chép
+    def: >-
+      No physical process copies an unknown quantum state: no unitary sends $\ket{\psi}\ket{0}$ to $\ket{\psi}\ket{\psi}$ for every $\ket{\psi}$.
+    lesson: C07
+    at: b-the-no-cloning-theorem
+  - term: Teleportation
+    vi: viễn tải lượng tử
+    def: >-
+      Moving an unknown qubit state with one shared Bell pair and two classical bits. The Bell measurement destroys the original, so no copy is made.
+    lesson: C08
+    at: b-teleportation
+    also: [quantum teleportation]
+  - term: Superdense coding
+    vi: mã hoá siêu đặc
+    def: >-
+      Sending two classical bits by transmitting one qubit, using a Bell pair shared in advance.
+    lesson: C08
+    also: [dense coding]
+  - term: Bell measurement
+    vi: phép đo Bell
+    def: >-
+      A measurement in the Bell basis. In a circuit it is a CNOT and a Hadamard followed by measurement in the computational basis.
+    lesson: C08
+  - term: Bell's theorem
+    vi: định lý Bell
+    def: >-
+      No local hidden-variable model reproduces all the predictions of quantum mechanics for entangled systems.
+    lesson: C09
+    also: [Bell inequality]
+  - term: Local hidden variables
+    vi: biến ẩn định xứ
+    def: >-
+      Models in which every measurement result is fixed in advance by shared data and depends only on the local setting.
+    lesson: C09
+    also: [local realism]
+  - term: CHSH game
+    vi: trò chơi CHSH
+    def: >-
+      A two-player test of Bell's theorem. Any local hidden-variable strategy wins with probability at most 75%; measurements on a Bell pair win with $\cos^2(\pi/8) \approx 85.4\%$.
+    lesson: C09
+    at: b-the-classical-limit
+    also: [CHSH inequality]
+  - term: Tsirelson bound
+    vi: giới hạn Tsirelson
+    def: >-
+      $2\sqrt2$, the largest value quantum mechanics allows for the CHSH combination of correlations, against 2 for local hidden variables.
+    lesson: C09
+  - term: Loophole-free Bell test
+    vi: thí nghiệm Bell không kẽ hở
+    def: >-
+      A Bell experiment that closes the locality and detection loopholes in the same run. The first was reported from Delft in 2015.
+    lesson: C09
+
+  - term: Universal gate set
+    vi: bộ cổng phổ dụng
+    def: >-
+      A set of gates whose circuits approximate every unitary to any accuracy. One-qubit gates with CNOT are universal, and so are $H$, $T$ and CNOT.
+    lesson: C10
+    at: b-universal-gate-sets
+    also: [universality]
+  - term: Clifford+T
+    vi: bộ cổng Clifford+T
+    def: >-
+      The gate set $H$, $S$, CNOT and $T$: universal, and the usual target for fault-tolerant machines.
+    lesson: C10
+    at: b-h-t-and-cnot-are-approximately-universal
+  - term: Solovay–Kitaev theorem
+    vi: định lý Solovay–Kitaev
+    def: >-
+      For a universal one-qubit gate set that contains each gate's inverse, any one-qubit gate can be approximated within $\varepsilon$ by $O(\log^c(1/\varepsilon))$ gates;
+      $c \approx 3.97$ in the Dawson–Nielsen algorithm.
+    lesson: C10
+    at: b-the-solovaykitaev-theorem
+  - term: T-count
+    vi: số cổng T
+    def: >-
+      The number of $T$ gates in a circuit. On fault-tolerant machines it is the main cost, since each $T$ consumes a magic state.
+    lesson: C10
+    also: [T count]
+
+  - term: Mid-circuit measurement
+    vi: phép đo giữa mạch
+    def: >-
+      Measuring some qubits while a circuit is still running on the others.
+    lesson: C11
+    at: b-measuring-part-of-a-register
+    also: [dynamic circuits, partial measurement]
+  - term: Feed-forward
+    vi: điều khiển tiến
+    def: >-
+      Using the result of a mid-circuit measurement to choose later gates in the same run, while the other qubits wait.
+    lesson: C11
+    also: [classically controlled gate]
+  - term: Deferred measurement principle
+    vi: nguyên lý trì hoãn phép đo
+    def: >-
+      A measurement whose result only controls later gates can be moved to the end, with the classical controls replaced by quantum-controlled gates.
+    lesson: C11
+    at: b-the-deferred-measurement-principle
+  - term: State injection
+    vi: tiêm trạng thái
+    def: >-
+      Applying a gate by consuming a prepared state. A $T$ gate uses the state $T\ket{+}$, a CNOT, one measurement and a Clifford correction chosen by its result.
+    lesson: C11
+    at: b-t-gate-by-injection
+    also: [magic state injection, gate teleportation]
+  - term: Pauli frame
+    vi: khung Pauli
+    def: >-
+      A record, kept in software, of Pauli corrections still owed. They are applied by reinterpreting later measurement results, with no gates.
+    lesson: E06
+    also: [Pauli frame tracking]
+
+  - term: State-vector simulation
+    vi: mô phỏng vectơ trạng thái
+    def: >-
+      Storing all $2^n$ amplitudes of an $n$-qubit state and updating them gate by gate. At 16 bytes per amplitude, 30 qubits need 16 GiB.
+    lesson: C12
+    at: b-cost-of-state-vector-simulation
+    also: [Schrödinger simulation, statevector]
+  - term: Gottesman–Knill theorem
+    vi: định lý Gottesman–Knill
+    def: >-
+      Circuits of Clifford gates acting on stabilizer states, with Pauli measurements, can be simulated efficiently on a classical computer.
+    lesson: C12
+    at: b-the-gottesmanknill-theorem
+  - term: Tensor network
+    vi: mạng tensor
+    def: >-
+      A state or circuit stored as many small tensors joined along shared indices. Its cost grows with the entanglement across cuts.
+    lesson: C12
+    also: [tensor network contraction]
+
+  # ---------- Part 2: algorithms ----------
+  - term: Oracle
+    vi: oracle (hộp đen)
+    def: >-
+      A black box that computes a function for an algorithm. Query complexity counts how many times it is called.
+    lesson: A01
+    at: b-oracle
+    also: [black box]
+  - term: Phase oracle
+    vi: oracle pha
+    def: >-
+      $\ket{x} \mapsto (-1)^{f(x)}\ket{x}$. A bit oracle becomes one when its target qubit is in $\ket{-}$.
+    lesson: A01
+    at: b-phase-oracle
+  - term: Query complexity
+    vi: độ phức tạp truy vấn
+    def: >-
+      The number of oracle calls an algorithm needs. Many quantum speed-ups are proved in this measure.
+    lesson: A01
+  - term: Deutsch–Jozsa algorithm
+    vi: thuật toán Deutsch–Jozsa
+    def: >-
+      Decides with one query whether a function on $n$ bits, promised to be constant or balanced, is constant. A deterministic classical algorithm can need $2^{n-1} + 1$ queries.
+    lesson: A01
+    at: b-deutschjozsa
+  - term: Bernstein–Vazirani algorithm
+    vi: thuật toán Bernstein–Vazirani
+    def: >-
+      Finds a hidden string $s$ from an oracle for $f(x) = s \cdot x \bmod 2$ with one query, where a classical algorithm needs $n$.
+    lesson: A02
+    at: b-bernsteinvazirani
+  - term: Simon's algorithm
+    vi: thuật toán Simon
+    def: >-
+      Finds a hidden string $s$ with $f(x) = f(x \oplus s)$ using about $n$ queries, while classical algorithms need about $2^{n/2}$.
+    lesson: A02
+    at: b-one-run-of-simons-circuit
+  - term: Hidden subgroup problem
+    vi: bài toán nhóm con ẩn
+    def: >-
+      Finding a subgroup $H$ of a group $G$ from a function that is constant on each coset of $H$ and different on different cosets. Simon's and Shor's algorithms solve abelian cases.
+    lesson: A02
+    at: b-hidden-subgroup-problem
+  - term: Quantum Fourier transform
+    vi: biến đổi Fourier lượng tử
+    def: >-
+      $\ket{j} \mapsto N^{-1/2}\sum_k e^{2\pi ijk/N}\ket{k}$ on $N = 2^n$ basis states, built from $O(n^2)$ gates.
+    lesson: A03
+    at: b-quantum-fourier-transform
+    also: [QFT]
+  - term: Phase estimation
+    vi: ước lượng pha
+    def: >-
+      Given controlled powers of $U$ and an eigenstate with eigenvalue $e^{2\pi i\varphi}$, estimates $\varphi$ to $t$ bits with $t$ counting qubits and an inverse QFT.
+    lesson: A04
+    at: b-phase-estimation
+    also: [QPE, quantum phase estimation]
+  - term: Heisenberg scaling
+    vi: giới hạn Heisenberg
+    def: >-
+      Error that falls as $1/T$ in the total number $T$ of uses of $U$, against $1/\sqrt{T}$ for repeated independent samples.
+    lesson: A04
+    at: b-heisenberg-scaling
+    also: [Heisenberg limit]
+  - term: Hadamard test
+    vi: phép thử Hadamard
+    def: >-
+      A circuit with one control qubit whose measurement statistics give $\mathrm{Re}\,\langle\psi|U|\psi\rangle$.
+    lesson: A04
+  - term: Order
+    vi: cấp của phần tử
+    def: >-
+      The smallest $r > 0$ with $a^r \equiv 1 \pmod N$.
+    lesson: A05
+    at: b-order
+    also: [order finding, period finding]
+  - term: Shor's algorithm
+    vi: thuật toán Shor
+    def: >-
+      Factors $N$ in polynomial time by finding the order of a random $a$ modulo $N$ with phase estimation and continued fractions.
+    lesson: A05
+    at: b-reduction-to-order-finding
+  - term: Continued fractions
+    vi: liên phân số
+    def: >-
+      The expansion that recovers the fraction $s/r$, and so the order $r$, from the phase measured in Shor's algorithm.
+    lesson: A05
+  - term: Modular exponentiation
+    vi: lũy thừa mô-đun
+    def: >-
+      Computing $a^x \bmod N$. It is the arithmetic core, and most of the gate count, of Shor's algorithm.
+    lesson: A05
+  - term: Grover's algorithm
+    vi: thuật toán Grover
+    def: >-
+      Finds one marked item among $N$ with about $\frac{\pi}{4}\sqrt{N}$ oracle calls.
+    lesson: A06
+    at: b-grovers-algorithm
+    also: [Grover search, unstructured search]
+  - term: Diffusion operator
+    vi: toán tử khuếch tán
+    def: >-
+      Grover's reflection about the even superposition $\ket{s}$, the operator $2\ket{s}\bra{s} - I$.
+    lesson: A06
+    also: [inversion about the mean]
+  - term: Amplitude amplification
+    vi: khuếch đại biên độ
+    def: >-
+      The generalisation of Grover's iteration that raises a success probability $p$ close to 1 with about $1/\sqrt{p}$ repetitions.
+    lesson: A06
+    at: b-amplitude-amplification
+  - term: Amplitude estimation
+    vi: ước lượng biên độ
+    def: >-
+      Estimating a success probability to accuracy $\varepsilon$ with $O(1/\varepsilon)$ uses of the circuit, against $O(1/\varepsilon^2)$ samples classically.
+    lesson: A06
+    also: [quantum counting]
+  - term: Optimality of Grover search
+    vi: tính tối ưu của tìm kiếm Grover
+    def: >-
+      Every quantum algorithm needs $\Omega(\sqrt{N})$ queries to find a marked item among $N$, so Grover's algorithm cannot be beaten.
+    lesson: A07
+    at: b-optimality-of-grover-search
+    also: [BBBV]
+
+  - term: Hamiltonian
+    vi: Hamiltonian
+    def: >-
+      The Hermitian operator $H$ for a system's energy. It generates the time evolution $e^{-iHt}$.
+    lesson: A08
+  - term: Hamiltonian simulation
+    vi: mô phỏng Hamiltonian
+    def: >-
+      Building a circuit that approximates $e^{-iHt}$ to a given accuracy.
+    lesson: A08
+    at: b-hamiltonian-simulation
+  - term: Trotter formula
+    vi: công thức Trotter
+    def: >-
+      $e^{-i(A+B)t} \approx \left(e^{-iAt/r}e^{-iBt/r}\right)^r$. The error of this first-order product formula shrinks like $t^2/r$ times the size of $[A, B]$.
+    lesson: A08
+    at: b-first-order-product-formula
+    also: [product formula, Lie–Trotter, Trotterization]
+  - term: No fast-forwarding
+    vi: định lý không tua nhanh
+    def: >-
+      In general, simulating a Hamiltonian for time $t$ needs a number of gates that grows at least linearly with $t$.
+    lesson: A08
+    at: b-no-fast-forwarding
+
+  - term: Variational principle
+    vi: nguyên lý biến phân
+    def: >-
+      $\langle\psi|H|\psi\rangle \ge E_0$ for every normalised $\ket{\psi}$, where $E_0$ is the ground-state energy of $H$.
+    lesson: A09
+    at: b-variational-principle
+  - term: Variational quantum eigensolver (VQE)
+    vi: thuật toán VQE
+    def: >-
+      A loop in which a classical optimiser tunes a parameterised circuit to lower the measured energy $\langle H\rangle$.
+    lesson: A09
+    at: b-variational-quantum-eigensolver-vqe
+    also: [VQE]
+  - term: Ansatz
+    vi: ansatz (dạng thử)
+    def: >-
+      The family of parameterised circuits a variational algorithm searches over.
+    lesson: A09
+    also: [hardware-efficient ansatz]
+  - term: Parameter-shift rule
+    vi: quy tắc dịch tham số
+    def: >-
+      For a gate $e^{-i\theta P/2}$ with $P$ a Pauli, the derivative of an expectation value is half the difference of its values at $\theta + \pi/2$ and $\theta - \pi/2$.
+    lesson: A09
+    at: b-parameter-shift-rule
+  - term: QAOA
+    vi: thuật toán QAOA
+    def: >-
+      The quantum approximate optimisation algorithm: $p$ alternating layers of a cost phase $e^{-i\gamma C}$ and a mixer $e^{-i\beta B}$, with the angles tuned classically.
+    lesson: A09
+    at: b-qaoa-with-p-layers
+  - term: MaxCut
+    vi: bài toán cắt cực đại
+    def: >-
+      Splitting the vertices of a graph into two groups so that as many edges as possible run between them. It is QAOA's standard test problem.
+    lesson: A09
+  - term: Barren plateau
+    vi: cao nguyên cằn
+    def: >-
+      A region of parameters where the gradients of a variational circuit are exponentially small in the number of qubits, so training stalls.
+    lesson: A09
+
+  - term: Quantum linear systems problem
+    vi: bài toán hệ tuyến tính lượng tử
+    def: >-
+      Preparing a state proportional to $A^{-1}\ket{b}$. The HHL algorithm does it in time polylogarithmic in the dimension, for sparse and well-conditioned $A$,
+      when $\ket{b}$ is cheap to prepare and only a few properties of the answer are read out.
+    lesson: A10
+    at: b-quantum-linear-systems-problem
+    also: [HHL]
+  - term: Condition number
+    vi: số điều kiện
+    def: >-
+      $\kappa$, the ratio of the largest to the smallest singular value of a matrix. The cost of quantum linear solvers grows with it.
+    lesson: A10
+  - term: QRAM
+    vi: bộ nhớ truy cập ngẫu nhiên lượng tử
+    def: >-
+      Quantum random access memory: a proposed device that answers a superposition of addresses with the matching superposition of stored values.
+      Many quantum machine-learning speed-ups assume one.
+    lesson: A10
+  - term: Block encoding
+    vi: mã hoá khối
+    def: >-
+      Placing a matrix $A/\alpha$ in the top-left block of a larger unitary, the input format for qubitization and the quantum singular value transformation.
+    lesson: A10
+    also: [quantum singular value transformation, QSVT]
+
+  - term: Quantum walk
+    vi: bước ngẫu nhiên lượng tử
+    def: >-
+      The quantum version of a random walk, driven by a coin qubit in discrete time or by the graph's Hamiltonian in continuous time.
+      On a line it spreads in proportion to the number of steps, against the square root for a random walk.
+    lesson: A11
+    at: b-discrete-time-quantum-walk-on-a-line
+    also: [continuous-time quantum walk, ballistic spreading]
+  - term: Glued trees
+    vi: cây dán
+    def: >-
+      A graph on which a continuous-time quantum walk crosses from one root to the other exponentially faster than any classical algorithm can.
+    lesson: A11
+    at: b-glued-trees
+
+  - term: Resource estimation
+    vi: ước tính tài nguyên
+    def: >-
+      Counting the logical qubits, gates, physical qubits and run time an algorithm needs on a given fault-tolerant architecture.
+    lesson: A12
+  - term: Logical qubit
+    vi: qubit logic
+    def: >-
+      A qubit encoded in many physical qubits by an error-correcting code. A physical qubit is one qubit of the hardware itself.
+    lesson: E02
+    at: b-logical-states-and-code-space
+    also: [physical qubit]
+
+  # ---------- Part 3: quantum information ----------
+  - term: Density matrix
+    vi: ma trận mật độ
+    def: >-
+      $\rho = \sum_k p_k\ket{\psi_k}\bra{\psi_k}$: a positive matrix of trace 1. It describes a state with classical uncertainty, or one part of a larger system.
+    lesson: I01
+    at: b-density-matrix
+    also: [density operator]
+  - term: Pure and mixed states
+    vi: trạng thái thuần và trạng thái hỗn hợp
+    def: >-
+      A state is pure when $\rho = \ket{\psi}\bra{\psi}$ and mixed otherwise. The purity $\mathrm{Tr}\,\rho^2$ equals 1 exactly for pure states.
+    lesson: I01
+    at: b-which-matrices-are-density-matrices
+    also: [purity, mixed state, pure state]
+  - term: Maximally mixed state
+    vi: trạng thái hỗn hợp cực đại
+    def: >-
+      $I/d$, the state of complete ignorance about a $d$-level system.
+    lesson: I01
+  - term: Bloch ball
+    vi: khối cầu Bloch
+    def: >-
+      The solid ball of qubit density matrices $\frac12(I + \vec r\cdot\vec\sigma)$ with $|\vec r| \le 1$. Pure states lie on the surface and mixed states inside.
+    lesson: I01
+    at: b-bloch-ball
+  - term: Partial trace
+    vi: vết riêng phần
+    def: >-
+      $\mathrm{Tr}_B$, the operation that gives the state of system $A$ alone from a state of $AB$. The result is the reduced density matrix.
+    lesson: I02
+    at: b-partial-trace
+    also: [reduced density matrix, reduced state]
+  - term: Schmidt decomposition
+    vi: phân tích Schmidt
+    def: >-
+      Every pure state of two systems can be written $\sum_k \sqrt{\lambda_k}\,\ket{a_k}\ket{b_k}$ with orthonormal sets $\{\ket{a_k}\}$ and $\{\ket{b_k}\}$.
+      The number of nonzero terms is the Schmidt rank.
+    lesson: I02
+    at: b-schmidt-decomposition
+    also: [Schmidt rank, Schmidt coefficients]
+  - term: Purification
+    vi: phép thuần hoá
+    def: >-
+      A pure state of a larger system whose partial trace is a given mixed state. Every mixed state has one.
+    lesson: I02
+    at: b-purification
+  - term: Quantum channel
+    vi: kênh lượng tử
+    def: >-
+      A completely positive, trace-preserving linear map: the most general physical change of a state, noise included.
+    lesson: I03
+    at: b-quantum-channel
+    also: [CPTP map]
+  - term: Kraus operators
+    vi: toán tử Kraus
+    def: >-
+      Matrices $K_i$ with $\sum_i K_i^\dagger K_i = I$ that write a channel as $\rho \mapsto \sum_i K_i\rho K_i^\dagger$.
+    lesson: I03
+    at: b-operator-sum-representation
+    also: [operator-sum representation]
+  - term: Stinespring dilation
+    vi: mở rộng Stinespring
+    def: >-
+      Every channel is a unitary on the system and an environment, followed by discarding the environment.
+    lesson: I03
+    at: b-stinespring-dilation
+  - term: Choi matrix
+    vi: ma trận Choi
+    def: >-
+      The result of applying a channel to one half of a maximally entangled state. A linear map is completely positive exactly when its Choi matrix is positive.
+    lesson: I03
+    at: b-chois-theorem
+    also: [Choi–Jamiołkowski isomorphism]
+  - term: Depolarizing channel
+    vi: kênh khử phân cực
+    def: >-
+      With probability $p$ the state is replaced by the maximally mixed state; otherwise it is left alone.
+    lesson: I03
+    also: [depolarising channel]
+  - term: Amplitude damping
+    vi: kênh suy giảm biên độ
+    def: >-
+      The channel for energy loss, which takes $\ket{1}$ to $\ket{0}$ with probability $\gamma$.
+    lesson: I03
+  - term: Dephasing
+    vi: khử pha
+    def: >-
+      Noise that shrinks the off-diagonal entries of $\rho$ in the computational basis and leaves the populations alone.
+    lesson: I04
+    also: [phase damping, phase flip channel]
+  - term: Decoherence
+    vi: mất kết hợp
+    def: >-
+      The loss of a state's phase relations as the system becomes entangled with its environment.
+    lesson: I04
+  - term: T1 and T2
+    vi: thời gian T1 và T2
+    def: >-
+      $T_1$ is the energy relaxation time, in which an excited qubit decays towards $\ket{0}$. $T_2$ is the coherence time, in which superpositions lose their phase. Always $T_2 \le 2T_1$.
+    lesson: I04
+    at: b-t1-and-t2
+    also: [coherence time, relaxation time, T2 star]
+  - term: Spin echo
+    vi: tiếng vọng spin
+    def: >-
+      A $\pi$ pulse halfway through an idle period. It reverses the phase picked up from slow noise, so that phase cancels by the end.
+    lesson: I04
+    at: b-echo
+    also: [Hahn echo]
+  - term: Dynamical decoupling
+    vi: tách cặp động
+    def: >-
+      Trains of pulses during idle periods that average away slow noise, extending the echo idea.
+    lesson: I04
+  - term: Ramsey experiment
+    vi: thí nghiệm Ramsey
+    def: >-
+      Two $\pi/2$ pulses separated by a wait. The fringes measure frequency offsets and the dephasing time $T_2^*$.
+    lesson: I04
+  - term: Pauli twirling
+    vi: xoắn Pauli
+    def: >-
+      Averaging a noise process over random Pauli gates placed before it and undone after it, which turns it into a Pauli channel with the same process fidelity.
+    lesson: I04
+    also: [twirling]
+
+  - term: Trace distance
+    vi: khoảng cách vết
+    def: >-
+      $D(\rho, \sigma) = \frac12\mathrm{Tr}\,|\rho - \sigma|$. Told to identify one of two equally likely states, the best measurement succeeds with probability $\frac12 + \frac12 D$.
+    lesson: I05
+    at: b-trace-distance
+    also: [Helstrom bound]
+  - term: Fidelity
+    vi: độ trung thực
+    def: >-
+      $F(\rho, \sigma) = \big(\mathrm{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho}\big)^2$, which is $|\langle\psi|\varphi\rangle|^2$ for two pure states and 1 for identical states.
+      This course uses this squared form.
+    lesson: I05
+    at: b-fidelity
+    also: [Uhlmann fidelity, infidelity]
+  - term: Uhlmann's theorem
+    vi: định lý Uhlmann
+    def: >-
+      The fidelity of two mixed states equals the largest squared overlap between their purifications.
+    lesson: I05
+    at: b-uhlmanns-theorem
+  - term: Fuchs–van de Graaf inequalities
+    vi: bất đẳng thức Fuchs–van de Graaf
+    def: >-
+      $1 - \sqrt{F} \le D \le \sqrt{1 - F}$, which link trace distance and fidelity.
+    lesson: I05
+    at: b-fuchsvan-de-graaf-inequalities
+  - term: Contractivity
+    vi: tính co
+    def: >-
+      No channel increases the trace distance between two states. Processing can only make states harder to tell apart.
+    lesson: I05
+    at: b-contractivity
+    also: [data processing]
+
+  - term: Von Neumann entropy
+    vi: entropy von Neumann
+    def: >-
+      $S(\rho) = -\mathrm{Tr}\,\rho\log_2\rho$, the Shannon entropy of the eigenvalues of $\rho$. It is 0 for pure states and $\log_2 d$ for the maximally mixed state.
+    lesson: I06
+    at: b-von-neumann-entropy
+  - term: Entanglement entropy
+    vi: entropy rối
+    def: >-
+      The von Neumann entropy of one half of a pure state of two systems, the standard measure of their entanglement.
+    lesson: I06
+  - term: Schumacher compression
+    vi: nén Schumacher
+    def: >-
+      A source that emits copies of $\rho$ can be compressed to $S(\rho)$ qubits per copy, and no further.
+    lesson: I06
+    at: b-schumachers-theorem
+    also: [quantum data compression]
+  - term: Quantum mutual information
+    vi: thông tin tương hỗ lượng tử
+    def: >-
+      $I(A{:}B) = S(A) + S(B) - S(AB)$, the total correlation between two systems.
+    lesson: I06
+    at: b-conditional-entropy-and-mutual-information
+    also: [mutual information]
+  - term: Conditional entropy
+    vi: entropy có điều kiện
+    def: >-
+      $S(A|B) = S(AB) - S(B)$. It can be negative, which happens only for entangled states.
+    lesson: I06
+    at: b-conditional-entropy-and-mutual-information
+  - term: Strong subadditivity
+    vi: tính dưới cộng mạnh
+    def: >-
+      $S(ABC) + S(B) \le S(AB) + S(BC)$ for any three systems.
+    lesson: I06
+    at: b-entropy-inequalities
+    also: [subadditivity]
+  - term: Holevo bound
+    vi: giới hạn Holevo
+    def: >-
+      The information a measurement can extract about $x$ from states $\rho_x$ sent with probabilities $p_x$ is at most
+      $\chi = S\big(\sum_x p_x\rho_x\big) - \sum_x p_xS(\rho_x)$. So $n$ qubits carry at most $n$ classical bits.
+    lesson: I07
+    at: b-holevo-bound
+    also: [Holevo quantity, Holevo information, accessible information]
+  - term: Holevo–Schumacher–Westmoreland theorem
+    vi: định lý Holevo–Schumacher–Westmoreland
+    def: >-
+      With product inputs, the classical capacity of a channel is the largest Holevo quantity of its outputs.
+    lesson: I07
+    at: b-holevoschumacherwestmoreland-theorem
+    also: [HSW theorem, classical capacity]
+  - term: POVM
+    vi: phép đo POVM
+    def: >-
+      A general measurement given by positive matrices $E_k$ with $\sum_k E_k = I$; outcome $k$ has probability $\mathrm{Tr}(E_k\rho)$.
+    lesson: I08
+    at: b-measurement-operators-and-povm
+    also: [positive operator-valued measure, generalized measurement]
+  - term: Naimark dilation
+    vi: mở rộng Naimark
+    def: >-
+      Every POVM can be carried out as a projective measurement on the system together with an ancilla.
+    lesson: I08
+    at: b-naimark-dilation
+  - term: Helstrom measurement
+    vi: phép đo Helstrom
+    def: >-
+      The measurement that tells two known states apart with the smallest average probability of error.
+    lesson: I08
+    at: b-minimum-error-discrimination-helstrom
+    also: [minimum-error discrimination]
+  - term: Unambiguous state discrimination
+    vi: phân biệt trạng thái không nhầm lẫn
+    def: >-
+      Identifying which of two states was sent without ever being wrong, at the price of an occasional "don't know". For two equally likely pure states
+      the best success probability is $1 - |\langle\psi|\varphi\rangle|$.
+    lesson: I08
+    at: b-unambiguous-discrimination-ivanovic-dieks-peres
+  - term: Separable state
+    vi: trạng thái tách được
+    def: >-
+      A state of two systems that is a mixture of product states, $\sum_k p_k\,\rho_k^A\otimes\rho_k^B$. A state that is not separable is entangled.
+    lesson: I09
+    at: b-separable-state
+  - term: PPT criterion
+    vi: tiêu chuẩn chuyển vị riêng phần
+    def: >-
+      If the partial transpose of a two-system state has a negative eigenvalue, the state is entangled. For two qubits, and for a qubit with a qutrit, the converse holds too.
+    lesson: I09
+    at: b-partial-transpose-criterion-peres-horodecki
+    also: [Peres–Horodecki criterion, partial transpose]
+  - term: Concurrence and negativity
+    vi: độ đồng quy và độ âm
+    def: >-
+      Two measures of entanglement. Concurrence runs from 0 for separable two-qubit states to 1 for Bell states; negativity is built from the negative eigenvalues of the partial transpose.
+    lesson: I09
+    at: b-concurrence-formation-and-negativity
+    also: [entanglement of formation, logarithmic negativity, entanglement measure]
+  - term: Werner state
+    vi: trạng thái Werner
+    def: >-
+      The mixture $p\ket{\Psi^-}\bra{\Psi^-} + (1-p)\,I/4$ of a singlet and white noise. It is entangled exactly when $p > 1/3$.
+    lesson: I09
+  - term: Entanglement witness
+    vi: nhân chứng rối
+    def: >-
+      An observable whose expectation value is nonnegative on every separable state, so a negative value proves entanglement.
+    lesson: I09
+  - term: LOCC
+    vi: thao tác cục bộ và liên lạc cổ điển
+    def: >-
+      Local operations and classical communication, everything two distant parties can do without sending quantum systems. LOCC cannot create entanglement.
+    lesson: I09
+  - term: Entanglement distillation
+    vi: chưng cất rối
+    def: >-
+      Turning many noisy entangled pairs into fewer, purer ones using LOCC.
+    lesson: I09
+    also: [entanglement purification]
+
+  # ---------- Part 4: error correction ----------
+  - term: Quantum error correction
+    vi: sửa lỗi lượng tử
+    def: >-
+      Protecting quantum information by spreading it across many qubits and measuring checks that reveal errors without revealing the data.
+    lesson: E01
+  - term: Repetition code
+    vi: mã lặp
+    def: >-
+      Encoding a bit as $n$ copies and decoding by majority vote. For odd $n$ it corrects up to $(n-1)/2$ flips.
+    lesson: E01
+    at: b-repetition-code-and-logical-error
+    also: [majority vote]
+  - term: Logical error
+    vi: lỗi logic
+    def: >-
+      An error left on the encoded information after correction. Its rate is what a code tries to push down.
+    lesson: E01
+    at: b-repetition-code-and-logical-error
+    also: [logical error rate]
+  - term: Code space
+    vi: không gian mã
+    def: >-
+      The subspace spanned by a code's logical states, such as $\ket{000}$ and $\ket{111}$ for the three-qubit bit-flip code.
+    lesson: E02
+    at: b-logical-states-and-code-space
+  - term: Bit-flip and phase-flip codes
+    vi: mã lật bit và mã lật pha
+    def: >-
+      The three-qubit codes with logical states $\ket{000}, \ket{111}$ and $\ket{{+}{+}{+}}, \ket{{-}{-}{-}}$. Each corrects one $X$ error or one $Z$ error.
+    lesson: E02
+    also: [three-qubit code]
+  - term: Syndrome
+    vi: hội chứng (syndrome)
+    def: >-
+      The results of a code's checks. They locate errors while revealing nothing about the encoded state.
+    lesson: E02
+    at: b-syndrome-of-the-bit-flip-code
+    also: [syndrome measurement]
+  - term: Parity check
+    vi: kiểm tra chẵn lẻ
+    def: >-
+      A measurement of the product of $Z$ (or of $X$) on several qubits. It shows whether an even or an odd number of them have flipped.
+    lesson: E02
+    at: b-parity-checks-do-not-disturb-the-code
+  - term: Discretization of errors
+    vi: rời rạc hoá lỗi
+    def: >-
+      Measuring the syndrome projects a continuous error onto one of a few Pauli errors, so a code that corrects those Paulis corrects every error made of them.
+    lesson: E02
+    at: b-measuring-the-syndrome-discretizes-errors
+  - term: Shor's code
+    vi: mã Shor
+    def: >-
+      The nine-qubit code that wraps three bit-flip codes inside a phase-flip code. It corrects any error on one qubit.
+    lesson: E03
+    at: b-shors-code
+    also: [nine-qubit code]
+  - term: Concatenated code
+    vi: mã nối tầng
+    def: >-
+      A code whose physical qubits are themselves encoded in another code. Repeating the step pushes the logical error rate down level by level.
+    lesson: E03
+  - term: Degenerate code
+    vi: mã suy biến
+    def: >-
+      A code in which different errors act the same way on the code space, so they need not be told apart.
+    lesson: E03
+    at: b-degenerate-code
+  - term: Code distance
+    vi: khoảng cách mã
+    def: >-
+      The smallest number of qubits an undetected error must touch to change the logical state. A code of distance $d$ corrects up to $\lfloor (d-1)/2\rfloor$ errors.
+    lesson: E03
+    at: b-distance
+    also: [distance]
+
+  - term: Pauli group
+    vi: nhóm Pauli
+    def: >-
+      All tensor products of $I, X, Y, Z$ on $n$ qubits, with overall phases $\pm1$ and $\pm i$.
+    lesson: E04
+  - term: Stabilizer code
+    vi: mã ổn định (stabilizer)
+    def: >-
+      The joint $+1$ eigenspace of a group of commuting Pauli operators that does not contain $-I$. With $n - k$ independent generators it encodes $k$ qubits in $n$.
+    lesson: E04
+    at: b-stabilizer-code
+    also: [stabilizer, stabilizer generators, stabilizer formalism]
+  - term: Logical operator
+    vi: toán tử logic
+    def: >-
+      A Pauli that commutes with every stabilizer without being one of them, so it changes the encoded state without being detected.
+    lesson: E04
+    at: b-logical-operators-and-distance
+  - term: Five-qubit code
+    vi: mã năm qubit
+    def: >-
+      The $[[5,1,3]]$ code, the smallest code that corrects an arbitrary error on any one qubit.
+    lesson: E04
+  - term: Quantum Hamming bound
+    vi: giới hạn Hamming lượng tử
+    def: >-
+      A nondegenerate code on $n$ qubits that corrects any one error needs $2^{n-k} \ge 1 + 3n$. With $k = 1$ this gives $n \ge 5$.
+    lesson: E04
+    at: b-quantum-hamming-bound-for-one-error
+  - term: Hamming code
+    vi: mã Hamming
+    def: >-
+      The classical $[7,4,3]$ code whose parity checks read off the position of a single flipped bit in binary.
+    lesson: E05
+  - term: Dual code
+    vi: mã đối ngẫu
+    def: >-
+      The set of bit strings whose inner product mod 2 with every word of a linear code is 0.
+    lesson: E05
+    at: b-dual-code
+  - term: CSS code
+    vi: mã CSS
+    def: >-
+      A stabilizer code built from two classical linear codes, one giving the $X$ checks and one the $Z$ checks. Named after Calderbank, Shor and Steane.
+    lesson: E05
+    at: b-css-code
+    also: [Calderbank–Shor–Steane]
+  - term: Steane code
+    vi: mã Steane
+    def: >-
+      The $[[7,1,3]]$ CSS code built from the Hamming code. Every Clifford gate can be done transversally on it.
+    lesson: E05
+    at: b-the-steane-code
+  - term: Transversal gate
+    vi: cổng ngang (transversal)
+    def: >-
+      A logical gate built from gates that each touch at most one qubit of each code block, so a single fault cannot spread inside a block.
+    lesson: E05
+    at: b-transversal-gate
+  - term: Clifford group
+    vi: nhóm Clifford
+    def: >-
+      The unitaries that map Pauli operators to Pauli operators under conjugation. It is generated by $H$, $S$ and CNOT.
+    lesson: E06
+    at: b-clifford-group
+    also: [Clifford gates]
+  - term: Stabilizer state
+    vi: trạng thái ổn định
+    def: >-
+      A state fixed by $n$ independent commuting Paulis on $n$ qubits. These are exactly the states Clifford circuits make from $\ket{0\cdots0}$.
+    lesson: E06
+  - term: Tableau
+    vi: bảng tableau
+    def: >-
+      The table of where a Clifford circuit sends each $X_j$ and $Z_j$. Stabilizer simulators update it gate by gate.
+    lesson: E06
+    also: [stabilizer simulation, Stim]
+  - term: Heisenberg picture
+    vi: bức tranh Heisenberg
+    def: >-
+      Following how operators change through a circuit while the state is held fixed.
+    lesson: E06
+  - term: Toric code
+    vi: mã toric
+    def: >-
+      Kitaev's stabilizer code with qubits on the edges of a square grid wrapped on a torus, $X$ checks on stars and $Z$ checks on plaquettes. It encodes two logical qubits.
+    lesson: E07
+    at: b-toric-code
+    also: [star operator, plaquette operator]
+  - term: Surface code
+    vi: mã bề mặt
+    def: >-
+      The planar cousin of the toric code. The rotated surface code of distance $d$ is a $[[d^2, 1, d]]$ code and uses $2d^2 - 1$ physical qubits with its measure qubits.
+    lesson: E07
+    at: b-rotated-surface-code
+    also: [rotated surface code]
+  - term: Anyon
+    vi: anyon
+    def: >-
+      A particle-like excitation in two dimensions whose exchange can change the state by more than a sign. The defects of the toric code behave as anyons.
+    lesson: E07
+  - term: Detection event
+    vi: sự kiện phát hiện
+    def: >-
+      A change in a check's result from one round to the next. Detection events are the input to a decoder.
+    lesson: E08
+    at: b-detection-event
+    also: [detector]
+  - term: Decoder
+    vi: bộ giải mã
+    def: >-
+      The classical algorithm that turns detection events into a correction.
+    lesson: E08
+    at: b-decoder
+  - term: Minimum-weight perfect matching
+    vi: ghép cặp hoàn hảo trọng số nhỏ nhất
+    def: >-
+      A decoder that pairs up detection events so that the implied errors have the smallest total weight. It is solved with Edmonds' blossom algorithm.
+    lesson: E08
+    at: b-matching-decoder
+    also: [MWPM, matching decoder, blossom algorithm, PyMatching]
+  - term: Union-find decoder
+    vi: bộ giải mã union-find
+    def: >-
+      A decoder that grows clusters around detection events until each can be neutralised, in almost linear time.
+    lesson: E08
+    at: b-union-find-decoder
+  - term: BP+OSD
+    vi: BP+OSD
+    def: >-
+      Belief propagation followed by ordered-statistics decoding, a common decoder for qLDPC codes.
+    lesson: E08
+    also: [belief propagation]
+  - term: Real-time decoding
+    vi: giải mã thời gian thực
+    def: >-
+      Decoding fast enough to keep up with the stream of syndrome data and to choose feed-forward gates in time.
+    lesson: E08
+    at: b-the-backlog-problem
+    also: [decoder latency]
+  - term: Backlog problem
+    vi: vấn đề tồn đọng
+    def: >-
+      If decoding is slower than syndrome data arrives, the unprocessed data grows without limit and the computation slows to a crawl.
+    lesson: E08
+    at: b-the-backlog-problem
+  - term: Threshold
+    vi: ngưỡng
+    def: >-
+      The physical error rate below which a larger code gives a lower logical error rate. The threshold theorem says that below it, arbitrarily long computations need only polylogarithmic overhead.
+    lesson: E09
+    at: b-threshold-theorem
+    also: [threshold theorem, below threshold]
+  - term: Suppression factor Λ
+    vi: hệ số triệt Λ
+    def: >-
+      The factor by which the logical error per cycle falls when the surface-code distance grows by 2.
+    lesson: E09
+    also: [Lambda, error suppression factor]
+  - term: Noise models
+    vi: mô hình nhiễu
+    def: >-
+      Code capacity puts errors on data qubits only; phenomenological noise adds faulty measurements; circuit-level noise puts faults at every gate, reset and measurement.
+    lesson: E09
+    also: [code capacity, phenomenological noise, circuit-level noise]
+  - term: Fault-tolerant gadget
+    vi: mạch chịu lỗi
+    def: >-
+      A circuit for a logical operation in which any one fault causes at most a correctable error in each output block.
+    lesson: E10
+    at: b-fault-tolerant-gadget
+    also: [fault tolerance]
+  - term: Eastin–Knill theorem
+    vi: định lý Eastin–Knill
+    def: >-
+      No code that can detect an arbitrary error on any one qubit has a universal set of transversal gates.
+    lesson: E10
+    at: b-eastinknill-theorem
+  - term: Hook error
+    vi: lỗi móc
+    def: >-
+      A single fault on a syndrome-measurement ancilla that spreads to two or more data qubits.
+    lesson: E10
+    at: b-hook-error
+  - term: Flag qubit
+    vi: qubit cờ
+    def: >-
+      An extra ancilla that signals when a fault during syndrome extraction may have spread into a larger error.
+    lesson: E10
+  - term: Magic state
+    vi: trạng thái ma thuật
+    def: >-
+      A non-stabilizer state such as $T\ket{+}$. With Clifford operations and measurement it supplies the $T$ gates that make a fault-tolerant machine universal.
+    lesson: E11
+  - term: Magic state distillation
+    vi: chưng cất trạng thái ma thuật
+    def: >-
+      Turning many noisy magic states into fewer, better ones with Clifford circuits. The 15-to-1 protocol takes the error from $\varepsilon$ to about $35\varepsilon^3$.
+    lesson: E11
+    at: b-15-to-1-distillation
+    also: [15-to-1 distillation, magic state factory]
+  - term: Magic state cultivation
+    vi: nuôi trạng thái ma thuật
+    def: >-
+      A 2024 proposal by Gidney, Shutty and Jones that grows a high-fidelity $T$ state inside one surface-code patch, with checks and post-selection in place of a large factory.
+    lesson: E11
+  - term: Lattice surgery
+    vi: phẫu thuật mạng
+    def: >-
+      Logical operations on surface-code patches by merging and splitting them. A merge measures a product of logical Paulis such as $Z_LZ_L$.
+    lesson: E12
+    at: b-a-merge-measures-a-product
+    also: [merge and split]
+  - term: qLDPC code
+    vi: mã qLDPC
+    def: >-
+      A quantum low-density parity-check code: each check touches a bounded number of qubits and each qubit sits in a bounded number of checks.
+    lesson: E13
+    at: b-qldpc-code
+    also: [quantum LDPC]
+  - term: Encoding rate
+    vi: tỉ lệ mã hoá
+    def: >-
+      $k/n$, the number of logical qubits per physical qubit.
+    lesson: E13
+  - term: Bravyi–Poulin–Terhal bound
+    vi: giới hạn Bravyi–Poulin–Terhal
+    def: >-
+      Codes with local checks in two dimensions satisfy $kd^2 = O(n)$, so higher rate and distance together need long-range connections.
+    lesson: E13
+    at: b-bravyipoulinterhal-bound
+  - term: Hypergraph product
+    vi: tích siêu đồ thị
+    def: >-
+      Tillich and Zémor's construction of a quantum CSS code from two classical codes.
+    lesson: E13
+    at: b-hypergraph-product
+  - term: Bivariate bicycle codes
+    vi: mã bivariate bicycle
+    def: >-
+      A family of qLDPC codes proposed in 2023 by an IBM team led by Sergey Bravyi. Its best-known member, the gross code, is $[[144, 12, 12]]$.
+    lesson: E13
+    also: [gross code]
+  - term: Break-even
+    vi: điểm hoà vốn
+    def: >-
+      The point at which an encoded qubit keeps its information longer than the best physical qubit in the same device.
+    lesson: E14
+  - term: Post-selection
+    vi: hậu chọn lọc
+    def: >-
+      Keeping only the runs that pass a check and discarding the rest. The kept runs are better, and the discarded share is the price.
+    lesson: E14
+
+  # ---------- Part 5: hardware ----------
+  - term: DiVincenzo criteria
+    vi: tiêu chí DiVincenzo
+    def: >-
+      Five requirements for a quantum computer that David DiVincenzo set out in 2000: well-characterised qubits in a scalable system, initialisation,
+      long coherence, a universal gate set and qubit-specific measurement. Two more cover sending qubits between places.
+    lesson: H01
+    at: b-the-divincenzo-criteria
+  - term: Error budget
+    vi: ngân sách lỗi
+    def: >-
+      A breakdown of a circuit's total error into the contributions from each kind of operation.
+    lesson: H01
+    at: b-error-budget
+  - term: Leakage
+    vi: rò rỉ
+    def: >-
+      Escape of a qubit's state into levels outside $\ket{0}$ and $\ket{1}$.
+    lesson: H01
+  - term: Crosstalk
+    vi: nhiễu xuyên kênh
+    def: >-
+      An unwanted effect of an operation on one qubit on other qubits nearby.
+    lesson: H01
+  - term: Josephson junction
+    vi: tiếp giáp Josephson
+    def: >-
+      Two superconductors separated by a thin insulator. Cooper pairs tunnel across it, giving the nonlinear inductance that turns a circuit into a qubit.
+    lesson: H02
+    at: b-josephson-junction
+  - term: Transmon
+    vi: transmon
+    def: >-
+      A superconducting qubit made of a Josephson junction shunted by a large capacitor, which makes it insensitive to charge noise.
+    lesson: H02
+    at: b-transmon-scaling
+  - term: Anharmonicity
+    vi: độ phi điều hoà
+    def: >-
+      The difference between the 0–1 and 1–2 transition frequencies. It lets pulses drive $\ket{0}$ and $\ket{1}$ without exciting $\ket{2}$.
+    lesson: H02
+  - term: Dispersive readout
+    vi: đọc tán sắc
+    def: >-
+      Reading a qubit from the shift it causes in the frequency of a coupled resonator.
+    lesson: H02
+    also: [circuit QED]
+  - term: Dilution refrigerator
+    vi: tủ lạnh pha loãng
+    def: >-
+      A refrigerator that reaches about 10 to 20 millikelvin using a mixture of helium-3 and helium-4. Superconducting and spin qubits run inside one.
+    lesson: H02
+  - term: Paul trap
+    vi: bẫy Paul
+    def: >-
+      An ion trap that holds charged particles with oscillating electric fields.
+    lesson: H03
+    also: [ion trap]
+  - term: Mølmer–Sørensen gate
+    vi: cổng Mølmer–Sørensen
+    def: >-
+      A two-ion entangling gate driven through the ions' shared motion. The motion traces closed loops in phase space, so it ends where it began.
+    lesson: H03
+    at: b-phase-space-loops
+    also: [MS gate, motional modes, phonon bus]
+  - term: QCCD architecture
+    vi: kiến trúc QCCD
+    def: >-
+      A trapped-ion chip with separate zones, between which ions are shuttled for gates, storage and readout.
+    lesson: H03
+    also: [ion shuttling]
+  - term: Optical tweezers
+    vi: nhíp quang học
+    def: >-
+      Tightly focused laser beams that each hold a single neutral atom, and can move it.
+    lesson: H04
+    also: [atom arrays]
+  - term: Rydberg blockade
+    vi: phong toả Rydberg
+    def: >-
+      An atom excited to a Rydberg state shifts the Rydberg levels of its neighbours, so within the blockade radius only one atom can be excited. This gives a CZ gate.
+    lesson: H04
+    at: b-rydberg-blockade
+  - term: Erasure error
+    vi: lỗi xoá
+    def: >-
+      An error whose location is known. A code of distance $d$ corrects $d - 1$ erasures but only $\lfloor (d-1)/2\rfloor$ unlocated errors.
+    lesson: H04
+  - term: Dual-rail encoding
+    vi: mã hoá hai đường ray
+    def: >-
+      A photonic qubit stored as one photon in one of two modes, such as two paths or two time bins.
+    lesson: H05
+  - term: Hong–Ou–Mandel effect
+    vi: hiệu ứng Hong–Ou–Mandel
+    def: >-
+      Two identical photons that enter a 50:50 beam splitter from different sides always leave by the same side.
+    lesson: H05
+    at: b-hongoumandel-effect
+  - term: KLM scheme
+    vi: sơ đồ KLM
+    def: >-
+      Knill, Laflamme and Milburn's 2001 proof that single photons, linear optics, detectors and feed-forward suffice for scalable quantum computing.
+    lesson: H05
+    at: b-klm-theorem
+    also: [linear optical quantum computing]
+  - term: Fusion-based quantum computing
+    vi: tính toán lượng tử dựa trên hợp nhất
+    def: >-
+      Building a large entangled resource from small ones by entangling measurements called fusions, then computing by measurement.
+    lesson: H05
+  - term: Boson sampling
+    vi: lấy mẫu boson
+    def: >-
+      Sampling the output pattern of identical photons sent through a linear-optical network, a task believed to be hard for classical computers.
+    lesson: H05
+    also: [Gaussian boson sampling]
+  - term: Quantum dot
+    vi: chấm lượng tử
+    def: >-
+      A small region of a semiconductor that holds a controlled number of electrons. The spin of an electron in it can serve as a qubit.
+    lesson: H06
+    also: [spin qubit, Loss–DiVincenzo]
+  - term: Silicon-28
+    vi: silic-28
+    def: >-
+      The isotope of silicon with no nuclear spin. Purified silicon-28 removes the nuclear-spin noise that limits spin-qubit coherence.
+    lesson: H06
+    at: b-coherence-in-purified-silicon
+  - term: NV centre
+    vi: tâm NV
+    def: >-
+      A nitrogen atom next to a missing carbon atom in diamond. Its electron spin can be set and read with light.
+    lesson: H06
+    also: [NV center, nitrogen-vacancy]
+  - term: Majorana zero mode
+    vi: mode Majorana năng lượng không
+    def: >-
+      A zero-energy mode at the end of a topological superconductor. A pair of them stores the parity of one fermion, spread between two places.
+    lesson: H07
+    at: b-end-modes-of-the-kitaev-chain
+    also: [Kitaev chain, Majorana]
+  - term: Braiding
+    vi: bện
+    def: >-
+      Moving non-abelian anyons around each other to apply gates. Braiding Majorana modes gives only Clifford gates.
+    lesson: H07
+    at: b-braiding-is-clifford
+    also: [non-abelian anyons]
+  - term: Randomized benchmarking
+    vi: đo chuẩn ngẫu nhiên hoá
+    def: >-
+      Running random Clifford sequences of growing length and fitting the decay of the survival probability. The fit gives the error per Clifford, separate from preparation and measurement errors.
+    lesson: H08
+    at: b-the-randomized-benchmarking-decay
+    also: [RB, error per Clifford]
+  - term: SPAM errors
+    vi: lỗi SPAM
+    def: >-
+      State preparation and measurement errors.
+    lesson: H08
+  - term: Quantum volume
+    vi: thể tích lượng tử
+    def: >-
+      $2^m$ for the largest $m$ such that random circuits $m$ qubits wide and $m$ layers deep produce heavy outputs more than two thirds of the time.
+    lesson: H08
+    also: [heavy outputs]
+  - term: Cross-entropy benchmarking
+    vi: đo chuẩn entropy chéo
+    def: >-
+      Scoring samples from random circuits by the ideal probabilities of the strings observed: $F_\text{XEB} = 2^n\langle p(x_i)\rangle - 1$.
+    lesson: T03
+    at: b-linear-cross-entropy-benchmarking
+    also: [XEB]
+  - term: Coherent error
+    vi: lỗi kết hợp
+    def: >-
+      A systematic unitary error such as a small over-rotation. Repeated, it can add up in amplitude and grow faster than random errors.
+    lesson: H08
+  - term: Randomized compiling
+    vi: biên dịch ngẫu nhiên hoá
+    def: >-
+      Inserting random Pauli gates that cancel in the ideal circuit, which turns coherent errors into random Pauli noise.
+    lesson: H08
+  - term: Control stack
+    vi: hệ điều khiển
+    def: >-
+      The classical hardware and software that turn a circuit into pulses, and readout signals back into bits.
+    lesson: H09
+    also: [AWG, FPGA, frequency multiplexing]
+  - term: Cryo-CMOS
+    vi: cryo-CMOS
+    def: >-
+      Control electronics built to work at a few kelvin inside the refrigerator, to cut the number of cables from room temperature.
+    lesson: H09
+    at: b-cryogenic-control-chips
+
+  # ---------- Part 6: complexity ----------
+  - term: BQP
+    vi: lớp BQP
+    def: >-
+      The problems that a uniform family of polynomial-size quantum circuits solves with error at most 1/3 on every input.
+    lesson: T01
+    at: b-bqp
+    also: [complexity class]
+  - term: BPP
+    vi: lớp BPP
+    def: >-
+      The problems that a randomised classical algorithm solves in polynomial time with error at most 1/3 on every input.
+    lesson: T01
+  - term: NP
+    vi: lớp NP
+    def: >-
+      The problems whose yes answers have certificates that can be checked in polynomial time.
+    lesson: T01
+    also: [NP-complete]
+  - term: PSPACE
+    vi: lớp PSPACE
+    def: >-
+      The problems solvable with polynomial memory. It contains PP, which contains BQP.
+    lesson: T01
+    at: b-known-containments
+    also: [PP]
+  - term: Oracle separation
+    vi: tách biệt qua oracle
+    def: >-
+      A proof that two classes differ relative to some oracle. It rules out certain proof techniques without settling the question in the real world.
+    lesson: T01
+    also: [relativization]
+  - term: Polynomial method
+    vi: phương pháp đa thức
+    def: >-
+      After $T$ queries, the acceptance probability is a polynomial of degree at most $2T$ in the input bits, so lower bounds on degree give lower bounds on queries.
+    lesson: T02
+    at: b-amplitudes-are-polynomials
+    also: [approximate degree]
+  - term: Adversary method
+    vi: phương pháp đối thủ
+    def: >-
+      Lower bounds on queries from how little one query can change the states for inputs that must be told apart.
+    lesson: T02
+    at: b-ambainiss-adversary-bound
+  - term: Element distinctness
+    vi: bài toán phân biệt phần tử
+    def: >-
+      Deciding whether $N$ numbers are all different. A quantum walk does it with $O(N^{2/3})$ queries, which is optimal.
+    lesson: T02
+  - term: Collision problem
+    vi: bài toán va chạm
+    def: >-
+      Finding two inputs with the same output of a two-to-one function. It needs $\Theta(N^{1/3})$ quantum queries.
+    lesson: T02
+  - term: Quantum advantage
+    vi: ưu thế lượng tử
+    def: >-
+      A task done on a quantum computer that no known classical method can do with comparable time or cost.
+    lesson: T03
+    also: [quantum supremacy]
+  - term: Random circuit sampling
+    vi: lấy mẫu mạch ngẫu nhiên
+    def: >-
+      Sampling bit strings from the output of random circuits, the task of Google's 2019 Sycamore experiment.
+    lesson: T03
+    at: b-hardness-of-exact-sampling
+  - term: Porter–Thomas distribution
+    vi: phân bố Porter–Thomas
+    def: >-
+      The exponential spread of the output probabilities of random circuits, with density close to $2^n e^{-2^n p}$.
+    lesson: T03
+  - term: Spoofing
+    vi: giả mạo điểm chuẩn
+    def: >-
+      A classical method that reaches a benchmark's score without solving the task the benchmark stands for.
+    lesson: T03
+  - term: QMA
+    vi: lớp QMA
+    def: >-
+      The problems whose yes answers have quantum proofs: states a polynomial-time quantum verifier accepts with probability at least 2/3, while no state makes it accept a no instance with probability above 1/3.
+    lesson: T04
+    at: b-qma
+    also: [quantum Merlin–Arthur]
+  - term: Local Hamiltonian problem
+    vi: bài toán Hamiltonian cục bộ
+    def: >-
+      Deciding whether the ground-state energy of a sum of terms on $k$ qubits each is below $a$ or above $b$, with $b - a$ at least an inverse polynomial. It is QMA-complete for $k \ge 2$.
+    lesson: T04
+    at: b-k-local-hamiltonian-problem
+    also: [ground-state energy, quantum Cook–Levin theorem]
+  - term: Feynman–Kitaev clock
+    vi: đồng hồ Feynman–Kitaev
+    def: >-
+      A construction that turns a circuit into a Hamiltonian whose ground state, the history state, is a superposition of the circuit's steps.
+    lesson: T04
+    at: b-quantum-cooklevin-theorem
+    also: [history state]
+  - term: Quantum PCP conjecture
+    vi: giả thuyết PCP lượng tử
+    def: >-
+      The open question of whether ground-state energies stay QMA-hard to estimate when the promise gap is a constant fraction of the number of terms.
+    lesson: T04
+    also: [NLTS]
+  - term: Dequantization
+    vi: phi lượng tử hoá
+    def: >-
+      Classical algorithms that match a claimed quantum speed-up once they are given the same kind of data access as the quantum algorithm.
+    lesson: T05
+    at: b-dequantized-recommendation-systems
+    also: [quantum-inspired algorithms]
+  - term: Sample-and-query access
+    vi: truy cập lấy mẫu và truy vấn
+    def: >-
+      Being able to read any entry of a vector and to sample index $i$ with probability $|v_i|^2/\|v\|^2$.
+    lesson: T05
+    at: b-sample-and-query-access
+    also: [length-squared sampling]
+  - term: Cluster state
+    vi: trạng thái cụm
+    def: >-
+      Qubits on a lattice, each in $\ket{+}$, with a CZ between every pair of neighbours. Single-qubit measurements on a large enough one can run any computation.
+    lesson: T06
+    at: b-cluster-state
+    also: [graph state, one-way quantum computer, measurement-based quantum computation]
+  - term: Adiabatic quantum computation
+    vi: tính toán lượng tử đoạn nhiệt
+    def: >-
+      Slowly changing a Hamiltonian from one with an easy ground state to one whose ground state encodes the answer. The time needed grows as the smallest spectral gap along the way shrinks.
+    lesson: T06
+    also: [adiabatic theorem]
+  - term: Spectral gap
+    vi: khe phổ
+    def: >-
+      The energy difference between the ground state and the first excited state.
+    lesson: T06
+  - term: Quantum annealing
+    vi: ủ lượng tử
+    def: >-
+      A heuristic version of adiabatic evolution run on hardware at finite temperature, mostly with transverse-field Ising Hamiltonians.
+    lesson: T06
+  - term: Stoquastic Hamiltonian
+    vi: Hamiltonian stoquastic
+    def: >-
+      A Hamiltonian whose off-diagonal entries in the computational basis are all real and nonpositive.
+    lesson: T06
+
+  # ---------- Part 7: cryptography and networks ----------
+  - term: Quantum key distribution
+    vi: phân phối khoá lượng tử
+    def: >-
+      Growing a shared secret key whose security rests on physics, given an authenticated classical channel.
+    lesson: K01
+    also: [QKD]
+  - term: BB84
+    vi: giao thức BB84
+    def: >-
+      The first QKD protocol, by Bennett and Brassard in 1984: bits sent in randomly chosen $Z$ or $X$ bases, with eavesdropping revealed by errors.
+    lesson: K01
+  - term: Sifting
+    vi: sàng lọc khoá
+    def: >-
+      Keeping only the rounds in which sender and receiver happened to use the same basis.
+    lesson: K01
+  - term: QBER
+    vi: tỉ lệ lỗi bit lượng tử
+    def: >-
+      The quantum bit error rate, the share of sifted key bits on which the two parties disagree.
+    lesson: K01
+    also: [quantum bit error rate]
+  - term: Intercept-resend attack
+    vi: tấn công chặn và gửi lại
+    def: >-
+      An eavesdropper measures each qubit in a random basis and sends on the result. Against BB84 it causes a 25% error rate in the sifted key.
+    lesson: K01
+  - term: Information reconciliation
+    vi: điều hoà thông tin
+    def: >-
+      Correcting the differences between two parties' raw keys by discussion over a public channel.
+    lesson: K01
+  - term: Privacy amplification
+    vi: khuếch đại bảo mật
+    def: >-
+      Hashing a partly secret key into a shorter one about which an eavesdropper knows essentially nothing.
+    lesson: K01
+  - term: Secret key rate
+    vi: tốc độ khoá bí mật
+    def: >-
+      Secret bits per sifted bit. For BB84 with error rate $Q$ it is about $1 - 2h(Q)$, positive only for $Q$ below about 11%.
+    lesson: K01
+    at: b-secret-key-rate-of-bb84
+    also: [Shor–Preskill bound]
+  - term: Decoy states
+    vi: trạng thái mồi
+    def: >-
+      Pulses of different intensities mixed into QKD with a weak laser, to detect attacks that split off extra photons.
+    lesson: K01
+    also: [photon-number splitting]
+  - term: E91
+    vi: giao thức E91
+    def: >-
+      Ekert's 1991 protocol, which draws a key from measurements on entangled pairs and checks for eavesdroppers with a Bell test.
+    lesson: K02
+    also: [Ekert protocol, BBM92]
+  - term: Device-independent QKD
+    vi: QKD độc lập thiết bị
+    def: >-
+      QKD whose security follows from an observed Bell violation alone, without trusting how the devices are built.
+    lesson: K02
+    at: b-device-independent-key-rate
+    also: [DIQKD]
+  - term: Monogamy of entanglement
+    vi: tính đơn phối của rối
+    def: >-
+      A qubit maximally entangled with one partner cannot be entangled with anything else.
+    lesson: K02
+  - term: RSA
+    vi: hệ mật RSA
+    def: >-
+      A public-key system whose security rests on the difficulty of factoring a product of two large primes. Shor's algorithm breaks it.
+    lesson: K03
+  - term: Elliptic-curve cryptography
+    vi: mật mã đường cong elliptic
+    def: >-
+      Public-key systems based on discrete logarithms on elliptic curves. Shor's algorithm breaks them too.
+    lesson: K03
+    also: [ECC]
+  - term: Harvest now, decrypt later
+    vi: thu thập trước, giải mã sau
+    def: >-
+      Recording encrypted traffic today in order to decrypt it once a large enough quantum computer exists.
+    lesson: K03
+  - term: Mosca's inequality
+    vi: bất đẳng thức Mosca
+    def: >-
+      With $x$ the years data must stay secret, $y$ the years a migration takes and $z$ the years until a quantum computer can break the scheme, there is a problem if $x + y > z$.
+    lesson: K03
+    at: b-moscas-inequality
+  - term: Cryptographically relevant quantum computer
+    vi: máy tính lượng tử đủ sức phá mã
+    def: >-
+      A quantum computer large and reliable enough to break RSA or elliptic-curve keys of the sizes in use.
+    lesson: K03
+    also: [CRQC]
+  - term: Post-quantum cryptography
+    vi: mật mã hậu lượng tử
+    def: >-
+      Classical public-key schemes designed to resist quantum attacks, such as those based on lattices and on hash functions.
+    lesson: K04
+    also: [PQC]
+  - term: Learning with errors
+    vi: bài toán học có lỗi (LWE)
+    def: >-
+      Recovering $s$ from noisy linear equations $b = As + e \bmod q$. Its module-lattice form underlies ML-KEM and ML-DSA.
+    lesson: K04
+    at: b-learning-with-errors
+    also: [LWE, lattice]
+  - term: ML-KEM
+    vi: ML-KEM
+    def: >-
+      The module-lattice key-encapsulation standard FIPS 203, published in 2024 and derived from CRYSTALS-Kyber.
+    lesson: K04
+    also: [Kyber, FIPS 203]
+  - term: ML-DSA
+    vi: ML-DSA
+    def: >-
+      The module-lattice signature standard FIPS 204, published in 2024 and derived from CRYSTALS-Dilithium.
+    lesson: K04
+    also: [Dilithium, FIPS 204]
+  - term: SLH-DSA
+    vi: SLH-DSA
+    def: >-
+      The stateless hash-based signature standard FIPS 205, published in 2024 and derived from SPHINCS+.
+    lesson: K04
+    also: [SPHINCS+, FIPS 205, hash-based signatures]
+  - term: Hybrid key exchange
+    vi: trao đổi khoá lai
+    def: >-
+      Combining a classical and a post-quantum key exchange, so the session stays secure as long as either one holds.
+    lesson: K04
+  - term: Crypto-agility
+    vi: tính linh hoạt mật mã
+    def: >-
+      Building systems so that their cryptographic algorithms can be replaced without rebuilding the systems.
+    lesson: K04
+  - term: Quantum repeater
+    vi: bộ lặp lượng tử
+    def: >-
+      A chain of nodes with quantum memories that extends entanglement over long distances by entanglement swapping and purification, without amplifying any signal.
+    lesson: K05
+    also: [quantum network, quantum internet]
+  - term: Entanglement swapping
+    vi: hoán đổi rối
+    def: >-
+      A Bell measurement on one half of each of two Bell pairs leaves the two far halves entangled, though they never met.
+    lesson: K05
+    at: b-swapping-identity
+  - term: PLOB bound
+    vi: giới hạn PLOB
+    def: >-
+      The repeaterless limit of $-\log_2(1 - \eta)$ secret bits per use of a lossy channel with transmittance $\eta$.
+    lesson: K05
+    at: b-repeaterless-bound
+    also: [repeaterless bound]
+  - term: Twin-field QKD
+    vi: QKD trường kép
+    def: >-
+      QKD with single-photon interference at a middle station. Its key rate scales as $\sqrt{\eta}$, so it can beat the PLOB bound without a repeater.
+    lesson: K05
+  - term: Quantum memory
+    vi: bộ nhớ lượng tử
+    def: >-
+      A device that stores a qubit state. Repeaters need them to hold entanglement while neighbouring links are still trying.
+    lesson: K05
+  - term: Heralded entanglement
+    vi: rối được báo hiệu
+    def: >-
+      Entanglement whose success is announced by a detector click, so failed attempts are known and discarded.
+    lesson: K05
+  - term: Blind quantum computing
+    vi: tính toán lượng tử mù
+    def: >-
+      Delegating a computation to a quantum server that learns nothing about it beyond an upper bound on its size.
+    lesson: K06
+    at: b-blindness
+    also: [UBQC, universal blind quantum computation, brickwork state]
+  - term: Trap qubits
+    vi: qubit bẫy
+    def: >-
+      Hidden test qubits with outcomes known to the client, mixed into a blind computation to catch a server that cheats.
+    lesson: K06
+    also: [verification]
+  - term: Self-testing
+    vi: tự kiểm định
+    def: >-
+      Certifying the state and measurements inside untrusted devices from their output statistics alone, such as a maximal CHSH violation.
+    lesson: K06
+  - term: Mahadev protocol
+    vi: giao thức Mahadev
+    def: >-
+      Urmila Mahadev's 2018 protocol that lets a purely classical client verify a quantum computation, assuming learning with errors is hard for quantum computers.
+    lesson: K06
+
+  # ---------- Part 8: practice ----------
+  - term: Shot
+    vi: lần chạy (shot)
+    def: >-
+      One run of a circuit, ending in one bit string. Probabilities are estimated from the counts over many shots.
+    lesson: P01
+    at: b-circuit-kernel-and-shot
+    also: [shots]
+  - term: Kernel
+    vi: kernel
+    def: >-
+      In CUDA-Q, a function marked as quantum code, which the compiler turns into a circuit.
+    lesson: P01
+    at: b-circuit-kernel-and-shot
+  - term: Sampler and Estimator
+    vi: Sampler và Estimator
+    def: >-
+      Qiskit's two primitives. The Sampler returns counts of bit strings and the Estimator returns expectation values of observables.
+    lesson: P01
+    also: [primitives]
+  - term: Bit order
+    vi: thứ tự bit
+    def: >-
+      Which qubit a framework writes first in a bit string. Qiskit puts qubit 0 on the right; Cirq, CUDA-Q and this course put it on the left.
+    lesson: P01
+    also: [endianness, little-endian, qubit ordering]
+  - term: Native gates
+    vi: cổng gốc
+    def: >-
+      The gates a device runs directly. IBM's Heron processors run CZ, $R_z$, $\sqrt{X}$ and $X$.
+    lesson: P02
+    at: b-native-gates-and-coupling-map
+    also: [basis gates, ISA circuit]
+  - term: Coupling map
+    vi: bản đồ ghép nối
+    def: >-
+      The graph of which qubit pairs can take a two-qubit gate.
+    lesson: P02
+    at: b-native-gates-and-coupling-map
+    also: [connectivity]
+  - term: Heavy-hex lattice
+    vi: mạng lục giác nặng
+    def: >-
+      IBM's qubit layout: a hexagonal lattice with an extra qubit on each edge, so no qubit has more than three neighbours.
+    lesson: P02
+  - term: Transpiler
+    vi: trình biên dịch mạch (transpiler)
+    def: >-
+      Qiskit's compiler. It rewrites a circuit into a device's native gates, places it on physical qubits, routes it and optimises it.
+    lesson: P02
+    also: [transpile, pass manager, optimisation level]
+  - term: Layout and routing
+    vi: bố trí và định tuyến
+    def: >-
+      Layout picks a physical qubit for each qubit of the circuit; routing inserts SWAP gates so that every two-qubit gate acts on neighbours.
+    lesson: P02
+    also: [qubit mapping, SWAP insertion, SABRE, VF2Layout]
+  - term: Estimated success probability
+    vi: xác suất thành công ước lượng
+    def: >-
+      The product of $1 - \text{error}$ over every operation of a compiled circuit, a quick figure of merit for comparing compilations.
+    lesson: P02
+    at: b-error-grows-with-the-compiled-gate-count
+    also: [ESP]
+  - term: Error mitigation
+    vi: giảm thiểu lỗi
+    def: >-
+      Methods that reduce the bias in expectation values measured on noisy circuits by post-processing many runs. They need no encoding and cost extra shots.
+    lesson: P03
+    at: b-error-mitigation
+  - term: Readout error mitigation
+    vi: giảm thiểu lỗi đọc
+    def: >-
+      Correcting measured counts with the device's confusion matrix, the table of probabilities of reading each outcome given each prepared state.
+    lesson: P03
+    also: [confusion matrix, measurement error mitigation, M3]
+  - term: Zero-noise extrapolation
+    vi: ngoại suy về nhiễu bằng không
+    def: >-
+      Running a circuit at several amplified noise levels and extrapolating the measured values back to zero noise.
+    lesson: P03
+    at: b-extrapolation-trades-bias-for-variance
+    also: [ZNE, Richardson extrapolation]
+  - term: Gate folding
+    vi: gấp cổng
+    def: >-
+      Amplifying noise by replacing a gate $G$ with $GG^\dagger G$, which leaves the ideal circuit unchanged.
+    lesson: P03
+    also: [unitary folding]
+  - term: Probabilistic error cancellation
+    vi: khử lỗi xác suất
+    def: >-
+      Writing the inverse of the noise as a quasi-probability mix of operations and sampling from it. The shots needed grow as $\gamma^2$, where $\gamma \ge 1$ measures the negative weight.
+    lesson: P03
+    also: [PEC, quasi-probability, sparse Pauli–Lindblad model]
+  - term: Resilience level
+    vi: mức chống nhiễu
+    def: >-
+      The Qiskit Runtime Estimator setting that chooses mitigation: 0 for none, 1 for readout mitigation (the default) and 2 to add zero-noise extrapolation.
+    lesson: P03
+  - term: Variational loop
+    vi: vòng lặp biến phân
+    def: >-
+      A classical optimiser proposes parameters, a quantum device estimates the cost, and the result guides the next proposal.
+    lesson: P04
+    at: b-variational-loop
+    also: [hybrid quantum-classical algorithm]
+  - term: COBYLA
+    vi: COBYLA
+    def: >-
+      A gradient-free optimiser that fits linear models of the cost inside a trust region.
+    lesson: P04
+  - term: SPSA
+    vi: SPSA
+    def: >-
+      Simultaneous perturbation stochastic approximation, which estimates a gradient from two evaluations along a random direction, whatever the number of parameters.
+    lesson: P04
+  - term: Measurement grouping
+    vi: nhóm phép đo
+    def: >-
+      Measuring Pauli terms that commute qubit by qubit in one circuit, which cuts the number of circuits needed for an energy.
+    lesson: P04
+    also: [qubit-wise commuting]
+  - term: Chemical accuracy
+    vi: độ chính xác hoá học
+    def: >-
+      An error of $1.6\times10^{-3}$ hartree (about 1 kcal/mol), the usual target for computed energies in chemistry.
+    lesson: P04
+  - term: Noise floor
+    vi: sàn nhiễu
+    def: >-
+      The standard error $\sigma/\sqrt{N}$ of an energy estimate from $N$ shots. An optimiser cannot locate the minimum more precisely, and halving the floor costs four times the shots.
+    lesson: P04
+    at: b-the-noise-floor
+  - term: Fake backend
+    vi: backend giả lập
+    def: >-
+      A Qiskit simulator that copies a real device's coupling map, gates and error rates from a calibration snapshot.
+    lesson: P05
+    also: [backend]
+  - term: Wilson interval
+    vi: khoảng Wilson
+    def: >-
+      A confidence interval for a binomial probability that stays sensible near 0 and 1, where the plain estimate plus or minus standard errors fails.
+    lesson: P05
+    at: b-standard-errors-from-shots
+  - term: Bootstrap
+    vi: bootstrap
+    def: >-
+      Estimating the uncertainty of a statistic by recomputing it on many resamples of the data.
+    lesson: P05
+  - term: Drift
+    vi: trôi hiệu chuẩn
+    def: >-
+      Slow change in a device's error rates between calibrations, and during a run.
+    lesson: P05
+    also: [calibration]
+  - term: Matrix product state
+    vi: trạng thái tích ma trận
+    def: >-
+      A state stored as a chain of tensors, one per qubit. Its cost grows with the bond dimension $\chi$, which must reach $2^S$ for entanglement entropy $S$ across a cut.
+    lesson: P06
+    at: b-bond-dimension-and-entanglement
+    also: [MPS]
+  - term: Bond dimension
+    vi: chiều liên kết
+    def: >-
+      The size of the index that joins two neighbouring tensors of a matrix product state. It bounds the Schmidt rank across that cut.
+    lesson: P06
+    at: b-bond-dimension-and-entanglement
+    also: [truncation]
+  - term: Density-matrix simulation
+    vi: mô phỏng ma trận mật độ
+    def: >-
+      Storing the full $\rho$ with $4^n$ entries, which treats noise exactly but needs the memory of a $2n$-qubit state vector.
+    lesson: P06
+  - term: Quantum trajectories
+    vi: quỹ đạo lượng tử
+    def: >-
+      Simulating noise by drawing random Kraus operators along many state-vector runs, in place of storing the density matrix.
+    lesson: P06
+    also: [Monte Carlo wavefunction]
+  - term: Project question
+    vi: câu hỏi dự án
+    def: >-
+      A question is ready when you can write down the number you will report, its ideal value or a classical reference, the circuits that produce it and the precision it needs.
+    lesson: P07
+    at: b-a-project-question
+
+# Symbols, in the order a reader meets them.
+notation:
+  - sym: '\ket{\psi}'
+    say: A ket, the column vector of a state
+    lesson: F02
+  - sym: '\bra{\psi}'
+    say: A bra, the conjugate transpose of $\ket{\psi}$
+    lesson: F02
+  - sym: '\langle\phi|\psi\rangle'
+    say: Inner product of $\ket{\phi}$ and $\ket{\psi}$
+    lesson: F02
+  - sym: '\ket{\psi}\bra{\phi}'
+    say: Outer product, a matrix
+    lesson: F02
+  - sym: 'z^*'
+    say: Complex conjugate of $z$
+    lesson: F01
+  - sym: 'A^\dagger'
+    say: Adjoint (conjugate transpose) of $A$
+    lesson: F03
+  - sym: '\mathrm{Tr}\,A'
+    say: Trace, the sum of the diagonal entries
+    lesson: F03
+  - sym: '[A, B]'
+    say: Commutator $AB - BA$
+    lesson: F03
+  - sym: '\otimes'
+    say: Tensor product
+    lesson: F04
+  - sym: '\oplus'
+    say: Addition mod 2 (XOR)
+    lesson: F06
+  - sym: 'x \cdot y'
+    say: Bitwise inner product $\sum_i x_iy_i \bmod 2$
+    lesson: A01
+  - sym: '\ket{0}, \ket{1}'
+    say: Computational basis states
+    lesson: C01
+  - sym: '\ket{+}, \ket{-}'
+    say: '$(\ket{0} \pm \ket{1})/\sqrt2$, the $X$ basis'
+    lesson: C03
+  - sym: '\ket{{+}i}, \ket{{-}i}'
+    say: '$(\ket{0} \pm i\ket{1})/\sqrt2$, the $Y$ basis'
+    lesson: C03
+  - sym: '\theta, \varphi'
+    say: Polar and azimuthal angles on the Bloch sphere
+    lesson: C02
+  - sym: 'I, X, Y, Z'
+    say: Identity and Pauli matrices
+    lesson: C04
+  - sym: 'H, S, T'
+    say: Hadamard, phase ($\sqrt{Z}$) and $\pi/8$ ($\sqrt{S}$) gates
+    lesson: C04
+  - sym: 'R_x,\ R_y,\ R_z'
+    say: 'Rotations $R_x(\theta)$, $R_y(\theta)$, $R_z(\theta)$ by $\theta$ about the $x$, $y$ and $z$ axes'
+    lesson: C04
+  - sym: '\ket{\Phi^\pm}, \ket{\Psi^\pm}'
+    say: The four Bell states
+    lesson: C06
+  - sym: 'H^{\otimes n}'
+    say: A Hadamard on each of $n$ qubits
+    lesson: F04
+  - sym: 'O,\ \Omega,\ \Theta'
+    say: Upper, lower and tight bounds on growth
+    lesson: A07
+  - sym: '\rho'
+    say: Density matrix
+    lesson: I01
+  - sym: '\mathrm{Tr}_B'
+    say: Partial trace over system $B$
+    lesson: I02
+  - sym: '\mathcal{E}'
+    say: A quantum channel
+    lesson: I03
+  - sym: 'T_1,\ T_2'
+    say: Relaxation and coherence times
+    lesson: I04
+  - sym: 'D(\rho, \sigma)'
+    say: Trace distance
+    lesson: I05
+  - sym: 'F(\rho, \sigma)'
+    say: Fidelity, in the squared form
+    lesson: I05
+  - sym: 'S(\rho)'
+    say: Von Neumann entropy, in bits
+    lesson: I06
+  - sym: 'h(p)'
+    say: 'Binary entropy $-p\log_2 p - (1-p)\log_2(1-p)$'
+    lesson: K01
+  - sym: '\chi'
+    say: Holevo quantity (Part 3); bond dimension (Lesson 8.6)
+    lesson: I07
+  - sym: '[[n, k, d]]'
+    say: A code on $n$ qubits encoding $k$ with distance $d$
+    lesson: E04
+  - sym: '\bar X,\ \bar Z'
+    say: Logical Pauli operators of a code
+    lesson: E04
+  - sym: 'p_\text{th}'
+    say: Threshold error rate
+    lesson: E09
+  - sym: '\Lambda'
+    say: Error suppression factor per distance step of 2
+    lesson: E09
+  - sym: 'Q'
+    say: Quantum bit error rate in QKD
+    lesson: K01
+  - sym: '\eta'
+    say: Channel transmittance
+    lesson: K05

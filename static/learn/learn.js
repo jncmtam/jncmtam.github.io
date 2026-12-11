@@ -26,7 +26,26 @@ function renderMath() {
   });
   return true;
 }
-if (!renderMath()) window.addEventListener('load', renderMath);
+// An inline formula wider than its line, even after KaTeX's own breaks, becomes a box that
+// scrolls sideways (.wide in learn.css), so the page itself never scrolls sideways.
+const fitMath = () => {
+  const all = [...document.querySelectorAll('.math[data-done]:not(.display)')].filter(el => !el.closest('.table-wrap, .wg'));
+  all.forEach(el => el.classList.remove('wide'));
+  const wide = all.filter(el => {
+    if (!el.offsetParent) return false;
+    const box = el.parentElement.closest('p, li, dd, dt, legend, label, figcaption, summary, td, div');
+    if (!box) return false;
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    return r.width > b.width + 1 || r.right > b.right + 1;
+  });
+  wide.forEach(el => el.classList.add('wide'));
+};
+let fitTimer;
+const fitSoon = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitMath, 120); };
+const mathReady = () => { fitMath(); document.fonts?.ready.then(fitMath); };
+if (renderMath()) mathReady(); else window.addEventListener('load', () => { renderMath(); mathReady(); });
+window.addEventListener('resize', fitSoon);
+document.addEventListener('toggle', fitSoon, true);
 
 // ---------- widgets, loaded when they come near the screen ----------
 const widgets = [...document.querySelectorAll('.wg[data-widget]')];
@@ -103,3 +122,36 @@ if (prog) {
   const n = live.filter(id => store.done[id]).length;
   if (n) prog.textContent = `You have completed ${n} of the ${live.length} published ${live.length === 1 ? 'lesson' : 'lessons'}.`;
 }
+
+// ---------- glossary: filter as the reader types ----------
+const glFind = document.querySelector('[data-gloss-find]');
+if (glFind) {
+  const fold = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+  const items = [...document.querySelectorAll('.gl-item')].map(el => ({ el, raw: el.dataset.find.toLowerCase().normalize('NFC'), hay: fold(el.dataset.find) }));
+  const groups = [...document.querySelectorAll('.gl-group')];
+  const letters = [...document.querySelectorAll('.gl-letters a[href^="#g-"]')];
+  const count = document.querySelector('.gl-count');
+  const none = document.querySelector('.gl-none');
+  const run = () => {
+    // typed with Vietnamese accents, the accents must match; typed without, they are ignored
+    const exact = /[^\x00-\x7f]/.test(glFind.value);
+    const words = (exact ? glFind.value.toLowerCase().normalize('NFC') : fold(glFind.value)).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    items.forEach(({ el, raw, hay }) => { const ok = words.every(w => (exact ? raw : hay).includes(w)); el.hidden = !ok; shown += ok; });
+    groups.forEach(g => { g.hidden = !g.querySelector('.gl-item:not([hidden])'); });
+    letters.forEach(a => a.classList.toggle('off', document.querySelector(a.getAttribute('href')).hidden));
+    count.textContent = words.length ? `${shown} of ${items.length} terms` : `${items.length} terms`;
+    none.hidden = shown > 0;
+  };
+  glFind.addEventListener('input', run);
+  run();
+}
+
+// ---------- printing: open every folded solution first, close them again after ----------
+let reopened = [];
+window.addEventListener('beforeprint', () => {
+  reopened = [...document.querySelectorAll('.prose details:not([open])')];
+  reopened.forEach(d => { d.open = true; });
+});
+window.addEventListener('afterprint', () => { reopened.forEach(d => { d.open = false; }); reopened = []; });
+document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));

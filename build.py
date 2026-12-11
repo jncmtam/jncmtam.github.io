@@ -451,12 +451,61 @@ def load_map(course, by_id):
 
 # ---------- output ----------
 
+def load_glossary(learn):
+    """Read learn/glossary.yml: terms sorted A to Z and grouped by letter, and the notation table.
+    Every term points at a published lesson, and at an anchor inside it when one is given."""
+    src = LEARN / "glossary.yml"
+    if not learn or not src.exists():
+        return None
+    data = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
+    by_id = {x["id"]: x for x in learn["lessons"]}
+
+    def where(entry, label):
+        les = by_id.get(entry.get("lesson"))
+        if not les:
+            sys.exit(f"learn/glossary.yml: '{label}' names unknown lesson {entry.get('lesson')}")
+        if not les["url"]:
+            return None
+        at = entry.get("at")
+        if at and f'id="{at}"' not in les["content"]:
+            sys.exit(f"learn/glossary.yml: '{label}' points at #{at}, which lesson {les['id']} does not have")
+        return {"num": les["num"], "title": les["title"], "url": les["url"] + (f"#{at}" if at else "")}
+
+    terms, seen = [], set()
+    for t in data.get("terms") or []:
+        ident = "t-" + slugify(t["term"])
+        if ident in seen:
+            sys.exit(f"learn/glossary.yml: '{t['term']}' is listed twice")
+        seen.add(ident)
+        lesson = where(t, t["term"])
+        if not lesson:
+            continue
+        html = inline_md(t["def"].strip())
+        terms.append({"term": t["term"], "id": ident, "vi": t.get("vi", ""), "def": html,
+                      "text": plain_text(html), "also": t.get("also") or [], "lesson": lesson})
+    key = lambda t: slugify(t["term"]).lstrip("-")
+    terms.sort(key=key)
+    groups = {}
+    for t in terms:
+        letter = key(t)[:1].upper()
+        groups.setdefault(letter if letter.isalpha() else "#", []).append(t)
+    notation = []
+    for n in data.get("notation") or []:
+        lesson = where(n, n["sym"])
+        if lesson:
+            notation.append({"sym": n["sym"], "say": inline_md(n["say"]), "lesson": lesson})
+    return {"terms": terms, "groups": sorted(groups.items()), "notation": notation}
+
+
 def build(url_override=None, drafts=False, serve=False):
     site = load_site(url_override, serve)
     posts = load_posts(site, drafts)
     topics = group_topics(site, posts)
     tags = group_tags(posts)
     learn = load_learn(posts, drafts)
+    glossary = load_glossary(learn)
+    if learn:
+        learn["glossary"] = glossary
     phd = load_phd()
     base = site["baseurl"]
 
@@ -509,6 +558,8 @@ def build(url_override=None, drafts=False, serve=False):
 
     if learn:
         write("/learn/", "learn.html", title=learn["title"])
+        if glossary:
+            write("/learn/glossary/", "glossary.html", title="Glossary")
         for les in learn["live"]:
             write(les["url"], "lesson.html", lesson=les)
             for f in les["folder"].iterdir():
@@ -547,6 +598,10 @@ def build(url_override=None, drafts=False, serve=False):
                    "text": x["text"], "sections": x.get("sections", []),
                    "keywords": x.get("keywords") or [], "kind": "lesson"}
                   for x in learn["live"] if not x["draft"]]
+    if learn and glossary:
+        index += [{"title": t["term"], "dek": t["text"], "url": base + "/learn/glossary/#" + t["id"],
+                   "date": "", "dateText": "Glossary", "topic": "Glossary", "tags": [],
+                   "text": t["vi"], "keywords": t["also"], "kind": "term"} for t in glossary["terms"]]
     (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     write("/feed.xml", "feed.xml")
     write("/sitemap.xml", "sitemap.xml")

@@ -16,12 +16,17 @@
   {% if learn.start %}
   <p class="course-cta">
     <a class="btn" href="{{ u(learn.start.url) }}">Start with Lesson {{ learn.start.num }}: {{ learn.start.title }}</a>
+    {% if learn.glossary %}<a class="gl-cta" href="{{ u('/learn/glossary/') }}">Glossary and notation</a>{% endif %}
     <span class="progress-note" data-progress-of="{{ learn.live|map(attribute='id')|join(',') }}"></span>
   </p>
   {% endif %}
   <dl class="course-facts">
     <div><dt>{{ learn.parts|length }} parts</dt><dd>from one experiment to research-level error correction</dd></div>
+    {% if learn.live|length == learn.lessons|length %}
+    <div><dt>{{ learn.lessons|length }} lessons</dt><dd>all published, each with exercises, worked solutions and a quiz</dd></div>
+    {% else %}
     <div><dt>{{ learn.live|length }} of {{ learn.lessons|length }}</dt><dd>lessons published; new ones arrive part by part</dd></div>
+    {% endif %}
     <div><dt>Free</dt><dd>no account needed; your progress stays in this browser</dd></div>
   </dl>
 </section>

@@ -98,6 +98,7 @@ export default function mount(root) {
   $('[data-svg]').appendChild(svg);
   const chart = document.createElementNS(NS, 'svg');
   chart.setAttribute('viewBox', '0 0 300 170'); chart.style.cssText = 'width:100%;height:auto;display:block';
+  chart.setAttribute('role', 'img'); chart.setAttribute('aria-label', 'Chart of the logical failure rate against the physical error probability, for the code and for one bare qubit');
   $('[data-chart]').appendChild(chart);
 
   function xsOf(code) {

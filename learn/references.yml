@@ -1909,3 +1909,291 @@ mauron-carleo-2025:
   org: arXiv
   url: https://arxiv.org/abs/2503.08247
   free: true
+
+bennett-brassard-1984:
+  source: "Charles Bennett and Gilles Brassard, Quantum cryptography: public key distribution and coin tossing, Proceedings of the IEEE International Conference on Computers, Systems and Signal Processing (1984); reprinted in Theoretical Computer Science 560, 7 (2014)"
+  org: arXiv copy
+  url: https://arxiv.org/abs/2003.06557
+  free: true
+
+wiesner-1983:
+  source: "Stephen Wiesner, Conjugate coding, ACM SIGACT News 15, 78 (1983)"
+  org: ACM
+  url: https://doi.org/10.1145/1008908.1008920
+  free: false
+
+bennett-1992-experimental:
+  source: "Charles Bennett, François Bessette, Gilles Brassard, Louis Salvail and John Smolin, Experimental quantum cryptography, Journal of Cryptology 5, 3 (1992)"
+  org: Springer
+  url: https://doi.org/10.1007/BF00191318
+  free: false
+
+shor-preskill-2000:
+  source: "Peter Shor and John Preskill, Simple proof of security of the BB84 quantum key distribution protocol, Physical Review Letters 85, 441 (2000)"
+  org: arXiv version
+  url: https://arxiv.org/abs/quant-ph/0003004
+  free: true
+
+hwang-2003:
+  source: "Won-Young Hwang, Quantum key distribution with high loss: toward global secure communication, Physical Review Letters 91, 057901 (2003)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevLett.91.057901
+  free: false
+
+lo-ma-chen-2005:
+  source: "Hoi-Kwong Lo, Xiongfeng Ma and Kai Chen, Decoy state quantum key distribution, Physical Review Letters 94, 230504 (2005)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevLett.94.230504
+  free: false
+
+lydersen-2010:
+  source: "Lars Lydersen and colleagues, Hacking commercial quantum cryptography systems by tailored bright illumination, Nature Photonics 4, 686 (2010)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1008.4593
+  free: true
+
+lo-curty-qi-2012:
+  source: "Hoi-Kwong Lo, Marcos Curty and Bing Qi, Measurement-device-independent quantum key distribution, Physical Review Letters 108, 130503 (2012)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1109.1473
+  free: true
+
+scarani-2009:
+  source: "Valerio Scarani and colleagues, The security of practical quantum key distribution, Reviews of Modern Physics 81, 1301 (2009)"
+  org: APS
+  url: https://doi.org/10.1103/RevModPhys.81.1301
+  free: false
+
+boaron-2018:
+  source: "Alberto Boaron and colleagues, Secure quantum key distribution over 421 km of optical fiber, Physical Review Letters 121, 190502 (2018)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1807.03222
+  free: true
+
+bbm-1992:
+  source: "Charles Bennett, Gilles Brassard and David Mermin, Quantum cryptography without Bell's theorem, Physical Review Letters 68, 557 (1992)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevLett.68.557
+  free: false
+
+acin-2007:
+  source: "Antonio Acín and colleagues, Device-independent security of quantum cryptography against collective attacks, Physical Review Letters 98, 230501 (2007)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevLett.98.230501
+  free: false
+
+vazirani-vidick-2014:
+  source: "Umesh Vazirani and Thomas Vidick, Fully device-independent quantum key distribution, Physical Review Letters 113, 140501 (2014)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1210.1810
+  free: true
+
+nadlinger-2022:
+  source: "David Nadlinger and colleagues, Experimental quantum key distribution certified by Bell's theorem, Nature 607, 682 (2022)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2109.14600
+  free: true
+
+zhang-diqkd-2022:
+  source: "Wei Zhang and colleagues, A device-independent quantum key distribution system for distant users, Nature 607, 687 (2022)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2110.00575
+  free: true
+
+yin-2020:
+  source: "Juan Yin and colleagues, Entanglement-based secure quantum cryptography over 1,120 kilometres, Nature 582, 501 (2020)"
+  org: Nature
+  url: https://doi.org/10.1038/s41586-020-2401-y
+  free: false
+
+rivest-1978:
+  source: "Ronald Rivest, Adi Shamir and Leonard Adleman, A method for obtaining digital signatures and public-key cryptosystems, Communications of the ACM 21, 120 (1978)"
+  org: ACM
+  url: https://doi.org/10.1145/359340.359342
+  free: false
+
+mosca-2018:
+  source: "Michele Mosca, Cybersecurity in an era with quantum computers: will we be ready?, IEEE Security & Privacy 16, 38 (2018)"
+  org: IEEE
+  url: https://doi.org/10.1109/MSP.2018.3761723
+  free: false
+
+boudot-2020:
+  source: "Fabrice Boudot, Pierrick Gaudry, Aurore Guillevic, Nadia Heninger, Emmanuel Thomé and Paul Zimmermann, Comparing the difficulty of factorization and discrete logarithm: a 240-digit experiment, CRYPTO 2020"
+  org: Springer
+  url: https://doi.org/10.1007/978-3-030-56880-1_3
+  free: false
+
+regev-2009:
+  source: "Oded Regev, On lattices, learning with errors, random linear codes, and cryptography, Journal of the ACM 56, 34 (2009)"
+  org: ACM
+  url: https://doi.org/10.1145/1568318.1568324
+  free: false
+
+fips-203:
+  source: "NIST, FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (2024)"
+  org: NIST
+  url: https://doi.org/10.6028/NIST.FIPS.203
+  free: true
+
+fips-204:
+  source: "NIST, FIPS 204: Module-Lattice-Based Digital Signature Standard (2024)"
+  org: NIST
+  url: https://doi.org/10.6028/NIST.FIPS.204
+  free: true
+
+fips-205:
+  source: "NIST, FIPS 205: Stateless Hash-Based Digital Signature Standard (2024)"
+  org: NIST
+  url: https://doi.org/10.6028/NIST.FIPS.205
+  free: true
+
+nist-pqc-2024:
+  source: "NIST, NIST releases first 3 finalized post-quantum encryption standards, news release of 13 August 2024"
+  org: NIST
+  url: https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards
+  free: true
+
+nist-hqc-2025:
+  source: "NIST, NIST selects HQC as fifth algorithm for post-quantum encryption, news release of 11 March 2025"
+  org: NIST
+  url: https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption
+  free: true
+
+bdcz-1998:
+  source: "Hans Briegel, Wolfgang Dür, Ignacio Cirac and Peter Zoller, Quantum repeaters: the role of imperfect local operations in quantum communication, Physical Review Letters 81, 5932 (1998)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevLett.81.5932
+  free: false
+
+dlcz-2001:
+  source: "Lu-Ming Duan, Mikhail Lukin, Ignacio Cirac and Peter Zoller, Long-distance quantum communication with atomic ensembles and linear optics, Nature 414, 413 (2001)"
+  org: Nature
+  url: https://doi.org/10.1038/35106500
+  free: false
+
+sangouard-2011:
+  source: "Nicolas Sangouard, Christoph Simon, Hugues de Riedmatten and Nicolas Gisin, Quantum repeaters based on atomic ensembles and linear optics, Reviews of Modern Physics 83, 33 (2011)"
+  org: APS
+  url: https://doi.org/10.1103/RevModPhys.83.33
+  free: false
+
+plob-2017:
+  source: "Stefano Pirandola, Riccardo Laurenza, Carlo Ottaviani and Leonardo Banchi, Fundamental limits of repeaterless quantum communications, Nature Communications 8, 15043 (2017)"
+  org: Nature Communications
+  url: https://doi.org/10.1038/ncomms15043
+  free: true
+
+lucamarini-2018:
+  source: "Marco Lucamarini, Zhiliang Yuan, James Dynes and Andrew Shields, Overcoming the rate–distance limit of quantum key distribution without quantum repeaters, Nature 557, 400 (2018)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1811.06826
+  free: true
+
+pompili-2021:
+  source: "Matteo Pompili and colleagues, Realization of a multinode quantum network of remote solid-state qubits, Science 372, 259 (2021)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2102.04471
+  free: true
+
+bhaskar-2020:
+  source: "Mihir Bhaskar and colleagues, Experimental demonstration of memory-enhanced quantum communication, Nature 580, 60 (2020)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1909.01323
+  free: true
+
+wehner-2018:
+  source: "Stephanie Wehner, David Elkouss and Ronald Hanson, Quantum internet: a vision for the road ahead, Science 362, eaam9288 (2018)"
+  org: Science
+  url: https://doi.org/10.1126/science.aam9288
+  free: false
+
+zukowski-1993:
+  source: "Marek Żukowski, Anton Zeilinger, Michael Horne and Artur Ekert, \"Event-ready-detectors\" Bell experiment via entanglement swapping, Physical Review Letters 71, 4287 (1993)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevLett.71.4287
+  free: false
+
+pan-1998:
+  source: "Jian-Wei Pan, Dik Bouwmeester, Harald Weinfurter and Anton Zeilinger, Experimental entanglement swapping: entangling photons that never interacted, Physical Review Letters 80, 3891 (1998)"
+  org: APS
+  url: https://doi.org/10.1103/PhysRevLett.80.3891
+  free: false
+
+kimble-2008:
+  source: "H. Jeff Kimble, The quantum internet, Nature 453, 1023 (2008)"
+  org: Nature
+  url: https://doi.org/10.1038/nature07127
+  free: false
+
+bfk-2009:
+  source: "Anne Broadbent, Joseph Fitzsimons and Elham Kashefi, Universal blind quantum computation, FOCS 2009"
+  org: arXiv version
+  url: https://arxiv.org/abs/0807.4154
+  free: true
+
+barz-2012:
+  source: "Stefanie Barz and colleagues, Demonstration of blind quantum computing, Science 335, 303 (2012)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1110.1381
+  free: true
+
+fitzsimons-kashefi-2017:
+  source: "Joseph Fitzsimons and Elham Kashefi, Unconditionally verifiable blind quantum computation, Physical Review A 96, 012303 (2017)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1203.5217
+  free: true
+
+ruv-2013:
+  source: "Ben Reichardt, Falk Unger and Umesh Vazirani, Classical command of quantum systems, Nature 496, 456 (2013)"
+  org: arXiv version
+  url: https://arxiv.org/abs/1209.0449
+  free: true
+
+mahadev-2018:
+  source: "Urmila Mahadev, Classical verification of quantum computations, FOCS 2018"
+  org: arXiv version
+  url: https://arxiv.org/abs/1804.01082
+  free: true
+
+gheorghiu-2019:
+  source: "Alexandru Gheorghiu, Theodoros Kapourniotis and Elham Kashefi, Verification of quantum computation: an overview of existing approaches, Theory of Computing Systems 63, 715 (2019)"
+  org: Springer
+  url: https://doi.org/10.1007/s00224-018-9872-3
+  free: true
+
+fitzsimons-2017:
+  source: "Joseph Fitzsimons, Private quantum computation: an introduction to blind quantum computing and related protocols, npj Quantum Information 3, 23 (2017)"
+  org: npj Quantum Information
+  url: https://doi.org/10.1038/s41534-017-0025-3
+  free: true
+
+liu-2025:
+  source: "Minzhao Liu and colleagues, Certified randomness using a trapped-ion quantum processor, Nature 640, 343 (2025)"
+  org: arXiv version
+  url: https://arxiv.org/abs/2503.20498
+  free: true
+
+castryck-decru-2022:
+  source: "Wouter Castryck and Thomas Decru, An efficient key recovery attack on SIDH, EUROCRYPT 2023"
+  org: IACR ePrint
+  url: https://eprint.iacr.org/2022/975
+  free: true
+
+beullens-2022:
+  source: "Ward Beullens, Breaking Rainbow takes a weekend on a laptop, CRYPTO 2022"
+  org: IACR ePrint
+  url: https://eprint.iacr.org/2022/214
+  free: true
+
+nist-ir-8547:
+  source: "NIST, IR 8547 (initial public draft): Transition to post-quantum cryptography standards (2024)"
+  org: NIST
+  url: https://doi.org/10.6028/NIST.IR.8547.ipd
+  free: true
+
+chrome-mlkem-2024:
+  source: "Google Security Blog, A new path for Kyber on the web, September 2024"
+  org: Google
+  url: https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html
+  free: true

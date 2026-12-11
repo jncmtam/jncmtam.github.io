@@ -82,10 +82,11 @@ export default function mount(root) {
     r: 0.6, th: 50, ph: 30, u: null, // mixed
     p: 0.5, be: 120, // reduced
     ch: 'amp', q: 0.3, n: 1, // channel
-    T1: Number(root.dataset.t1 || 100), T2: Number(root.dataset.t2 || 80), det: Number(root.dataset.det || 0.05), sig: 0, echo: false, start: 'plus', t: 0, timer: 0, // decay
+    T1: Number(root.dataset.t1 || 100), T2: Number(root.dataset.t2 || 80), det: Number(root.dataset.det || 0.05), sig: Number(root.dataset.sig || 0), echo: false, start: 'plus', t: 0, timer: 0, // decay
     th1: 30, r1: 1, th2: 110, r2: 1, dp: 0, // distance
   };
   const unit = root.dataset.unit || 'µs', funit = root.dataset.funit || 'MHz';
+  const tp = x => (x >= 999.5 ? Math.round(x).toLocaleString('en-US') : x.toPrecision(3));
   const TITLES = { mixed: 'Mixed states in the Bloch ball', reduced: 'Half of an entangled pair', channel: 'A channel squeezes the ball', decay: 'Relaxation and dephasing', distance: 'How far apart are two states?' };
   const controls = {
     mixed: slider('r', 'Length of the Bloch vector', 0, 1, 0.01, 'Length of the Bloch vector') + slider('th', 'Tilt θ', 0, 180, 1, 'Tilt in degrees') + slider('ph', 'Turn φ', 0, 359, 1, 'Turn in degrees')
@@ -96,7 +97,7 @@ export default function mount(root) {
       + slider('th', 'Input tilt θ', 0, 180, 1, 'Tilt of the input state') + slider('ph', 'Input turn φ', 0, 359, 1, 'Turn of the input state'),
     decay: `<div class="wg-ctrl"><span class="wg-lab">Start in</span><div class="wg-seg" data-st><button type="button" data-v="plus">|+⟩, for T2</button><button type="button" data-v="one">|1⟩, for T1</button></div></div>`
       + slider('T1', 'T1', 1, 3, 0.01, 'T1, logarithmic') + slider('T2', 'T2', 0, 3.3, 0.01, 'T2, logarithmic')
-      + slider('det', 'Detuning', 0, 0.2, 0.005, 'Detuning') + slider('sig', 'Spread of detunings', 0, 0.02, 0.0005, 'Spread of detunings')
+      + slider('det', 'Detuning', 0, 0.2, 0.001, 'Detuning') + slider('sig', 'Spread of detunings', 0, 0.02, 0.0005, 'Spread of detunings')
       + `<label class="wg-check"><input type="checkbox" data-echo> Spin echo: a π pulse halfway</label>`
       + slider('t', 'Time', 0, 1, 0.001, 'Time') + `<div class="wg-row"><button type="button" class="wg-btn primary" data-play>Play</button></div>`,
     distance: slider('th1', 'State 1: tilt θ', 0, 180, 1, 'Tilt of state 1') + slider('r1', 'State 1: length', 0, 1, 0.01, 'Length of state 1')
@@ -220,10 +221,10 @@ export default function mount(root) {
       el('text', { x: X0, y: Y0 - 8, fill: C.acc, 'font-size': 12 }, over).textContent = '⟨X⟩';
       el('text', { x: X0 + 40, y: Y0 - 8, fill: C.ink, 'font-size': 12 }, over).textContent = '−⟨Z⟩';
       el('text', { x: X0 + 90, y: Y0 - 8, fill: C.dim, 'font-size': 12, class: 'minor' }, over).textContent = 'dashed: e^(−t/T2)';
-      el('text', { x: X1, y: Y1 + 16, fill: C.dim, 'font-size': 11, 'text-anchor': 'end' }, over).textContent = `${T.toPrecision(3)} ${unit}`;
-      set('T1', `${S.T1.toPrecision(3)} ${unit}`); set('T2', `${S.T2.toPrecision(3)} ${unit}`); set('det', `${S.det.toFixed(3)} ${funit}`); set('sig', `${S.sig.toFixed(4)} ${funit}`); set('t', `${t.toPrecision(3)} ${unit}`);
+      el('text', { x: X1, y: Y1 + 16, fill: C.dim, 'font-size': 11, 'text-anchor': 'end' }, over).textContent = `${tp(T)} ${unit}`;
+      set('T1', `${tp(S.T1)} ${unit}`); set('T2', `${tp(S.T2)} ${unit}`); set('det', `${S.det.toFixed(3)} ${funit}`); set('sig', `${S.sig.toFixed(4)} ${funit}`); set('t', `${tp(t)} ${unit}`);
       ui.querySelectorAll('[data-st] button').forEach(bt => bt.setAttribute('aria-pressed', bt.dataset.v === S.start));
-      $('[data-hd]').innerHTML = `T2 ≤ 2T1 = ${(2 * S.T1).toPrecision(3)} <span style="text-transform:none">${unit}</span>`;
+      $('[data-hd]').innerHTML = `T2 ≤ 2T1 = ${tp(2 * S.T1)} <span style="text-transform:none">${unit}</span>`;
       read(['Coherence |r_xy|', fx(Math.hypot(r[0], r[1])), `e^(−t/T2) = ${fx(Math.exp(-t / S.T2))} for one spin`], ['Excited population', fx((1 - r[2]) / 2), 'P(1) = (1 − z)/2'], '');
     }
     if (mode === 'distance') {

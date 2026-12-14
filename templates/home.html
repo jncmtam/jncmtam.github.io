@@ -29,7 +29,7 @@
     {% if learn and learn.start %}
     <a class="learn-promo" href="{{ u(learn.start.url) }}">
       <span class="lp-k">{{ learn.kicker }} · Lesson {{ learn.start.num }}</span>
-      <span class="lp-t">{% if learn.start.headline %}<i>{{ learn.start.headline[0] }}</i> {{ learn.start.headline[1] }}{% else %}{{ learn.start.title }}{% endif %}</span>
+      <span class="lp-t">{{ learn.start.title }}</span>
       <span class="lp-d">{{ learn.title }}. Free, interactive, from first principles.</span>
     </a>
     {% endif %}

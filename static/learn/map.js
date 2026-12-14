@@ -184,11 +184,11 @@ function start(root) {
       p.label = mk('text', { class: 'cm-arclabel' }, gText);
       p.tp = mk('textPath', { href: `#cm-arc-${p.num}`, startOffset: '50%', 'text-anchor': 'middle' }, p.label);
       // longest first; the drawing uses the longest that fits the arc
-      p.texts = [`Part ${p.num} · ${p.title} · ${p.live}/${p.n}`, `Part ${p.num} · ${p.title}`, p.title, `Part ${p.num}`].map(t => t.toUpperCase());
+      p.texts = [`Part ${p.num} · ${p.title}`, p.title, `Part ${p.num}`].map(t => t.toUpperCase());
     } else {
       p.label = mk('text', { class: 'cm-plabel', 'text-anchor': 'middle' }, gText);
       const k = mk('tspan', { class: 'k' }, p.label);
-      k.textContent = `PART ${p.num} · ${p.live}/${p.n}`;
+      k.textContent = `PART ${p.num}`;
       p.lines = [];
       let line = '';
       for (const w of p.title.split(' ')) {
@@ -466,7 +466,7 @@ function start(root) {
       x = d.x; y = d.y - d.r - 9;
     } else {
       const [px, py] = scr(p.x, p.y), r = (p.num === 1 ? p.ring : p.r) * kOf(view);
-      tip.innerHTML = `<b>Part ${p.num}</b> ${esc(p.title)} <i>${p.live} of ${p.n} published</i>`;
+      tip.innerHTML = `<b>Part ${p.num}</b> ${esc(p.title)}`;
       x = px; y = Math.max(py - r - 8, 30);
       if (p.num === 0) y = py - r - 8;
     }
@@ -547,19 +547,19 @@ function start(root) {
         ${rel ? `<p class="cc-h">Connections</p><ul class="cc-rel">${rel}</ul>` : ''}
         ${x.url ? `<a class="btn cc-go" href="${esc(url(id))}">${done[id] ? 'Revisit' : 'Open'} lesson ${esc(x.num)}</a>` : '<p class="cc-soon">Coming soon. Lit dots are the lessons already published.</p>'}`;
     } else if (S.route !== null) {
-      const r = D.paths[S.route], live = r.lessons.filter(i => L[i].url).length;
-      h = `<p class="cc-k">Route · ${r.lessons.length} lessons · ${live} published</p><h3>${esc(r.name)}</h3><p class="cc-dek">${esc(r.who)}</p>
+      const r = D.paths[S.route];
+      h = `<p class="cc-k">Route</p><h3>${esc(r.name)}</h3><p class="cc-dek">${esc(r.who)}</p>
         <ol class="cc-list">${r.lessons.map(row).join('')}</ol>`;
     } else if (S.part !== null) {
       const p = partByNum[S.part];
-      h = `<p class="cc-k">Part ${p.num} · ${p.live} of ${p.n} published</p><h3>${esc(p.title)}</h3><p class="cc-dek">${esc(p.summary)}</p>
+      h = `<p class="cc-k">Part ${p.num}</p><h3>${esc(p.title)}</h3><p class="cc-dek">${esc(p.summary)}</p>
         <ol class="cc-list">${p.lessons.map(row).join('')}</ol>`;
     } else {
-      const total = ids.length, live = ids.filter(i => L[i].url).length, mine = ids.filter(i => done[i]).length;
-      h = `<p class="cc-k">${P.length} parts · ${total} lessons · ${live} published${mine ? ` · ${mine} done` : ''}</p>
+      const mine = ids.filter(i => done[i]).length;
+      h = `<p class="cc-k">${P.length} parts${mine ? ` · ${mine} lessons done` : ''}</p>
         <h3>The course at a glance</h3>
         <ul class="cc-legend"><li><span class="lg live"></span>Published</li><li><span class="lg"></span>Coming</li><li><span class="lg done"></span>Done in this browser</li></ul>
-        <ol class="cc-parts">${P.map(p => `<li><button type="button" data-part="${p.num}"><i>${p.num}</i><span>${esc(p.title)}</span><em>${p.live}/${p.n}</em></button></li>`).join('')}</ol>`;
+        <ol class="cc-parts">${P.map(p => `<li><button type="button" data-part="${p.num}"><i>${p.num}</i><span>${esc(p.title)}</span></button></li>`).join('')}</ol>`;
     }
     card.innerHTML = h;
   }

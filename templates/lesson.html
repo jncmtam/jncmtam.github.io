@@ -2,7 +2,7 @@
 {% set active = 'learn' %}
 {% set L = lesson %}
 {% set meta_title = 'Lesson ' ~ L.num ~ ', ' ~ L.title ~ ' | ' ~ site.title %}
-{% set meta_og = (L.headline|join(' ')) if L.headline else ('Lesson ' ~ L.num ~ ': ' ~ L.title) %}
+{% set meta_og = 'Lesson ' ~ L.num ~ ': ' ~ L.title %}
 {% set meta_desc = L.dek %}
 {% set meta_image = abs(L.url ~ L.image) if L.image else '' %}
 {% set meta_type = 'article' %}
@@ -19,7 +19,7 @@
   <header class="wrap lesson-hd">
     <p class="crumb"><a href="{{ u('/learn/') }}">{{ learn.kicker }}</a><span aria-hidden="true">/</span><a href="{{ u('/learn/#' ~ L.part.slug) }}">Part {{ L.part.num }}, {{ L.part.title }}</a></p>
     <p class="lesson-k"><b>Lesson {{ L.num }}</b><span>{{ L.title }}</span></p>
-    <h1>{% if L.headline %}<span class="h-light">{{ L.headline[0] }}</span> <span class="h-bold">{{ L.headline[1] }}</span>{% else %}{{ L.title }}{% endif %}</h1>
+    <h1>{{ L.title }}</h1>
     {% if L.dek %}<p class="dek">{{ L.dek }}</p>{% endif %}
     <p class="meta"><span>{{ L.level_name }} level</span><span>{{ L.minutes }} min</span>{% if L.date %}<time datetime="{{ L.date|iso }}">{{ L.date|fdate }}</time>{% endif %}{% if L.updated %}<span>Updated {{ L.updated|fdate }}</span>{% endif %}</p>
     {% if L.draft %}<p class="draft">Draft. Visible in local preview only.</p>{% endif %}

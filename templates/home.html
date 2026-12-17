@@ -7,40 +7,40 @@
     <a class="topic" href="{{ u('/topics/' ~ featured.topic.slug ~ '/') }}">{{ featured.topic.name }}</a>
     <h1><a href="{{ u(featured.url) }}">{{ featured.title }}</a></h1>
     {% if featured.dek %}<p class="dek">{{ featured.dek }}</p>{% endif %}
-    <p class="meta"><time datetime="{{ featured.date|iso }}">{{ featured.date|fdate }}</time><span>{{ featured.minutes }} min read</span></p>
-    <a class="btn" href="{{ u(featured.url) }}">Read the insight</a>
+    <p class="meta"><time datetime="{{ featured.date|iso }}">{{ featured.date|fdate }}</time><span>{{ t('{n} min read', n=featured.minutes) }}</span></p>
+    <a class="btn" href="{{ u(featured.url) }}">{{ t('Read the insight') }}</a>
   </div>
   {% if featured.cover %}<a class="lead-img" href="{{ u(featured.url) }}" tabindex="-1" aria-hidden="true">{% if featured.cover_light %}<img class="for-light" src="{{ u(featured.url ~ featured.cover_light) }}" alt="" width="1200" height="630" loading="lazy"><img class="for-dark" src="{{ u(featured.url ~ featured.cover) }}" alt="" width="1200" height="630" loading="lazy">{% else %}<img src="{{ u(featured.url ~ featured.cover) }}" alt="" width="1200" height="630">{% endif %}</a>{% endif %}
 </section>
 {% else %}
-<section class="wrap lead"><div class="lead-text"><h1>{{ site.title }}</h1><p class="dek">The first post is on its way.</p></div></section>
+<section class="wrap lead"><div class="lead-text"><h1>{{ site.title }}</h1><p class="dek">{{ t('The first post is on its way.') }}</p></div></section>
 {% endif %}
 <section class="wrap home-grid">
   <div>
-    <h2 class="sec-h">Latest</h2>
+    <h2 class="sec-h">{{ t('Latest') }}</h2>
     {% if latest %}
       {% set items = latest %}{% include "_list.html" %}
-      {% if more %}<p><a class="more" href="{{ u('/archive/') }}">All posts in the archive</a></p>{% endif %}
+      {% if more %}<p><a class="more" href="{{ u('/archive/') }}">{{ t('All posts in the archive') }}</a></p>{% endif %}
     {% else %}
-      <p class="empty">The insight above is the first one. New posts will be listed here as they are published, and every post is also filed under its topic and tags.</p>
+      <p class="empty">{{ t('The insight above is the first one. New posts will be listed here as they are published, and every post is also filed under its topic and tags.') }}</p>
     {% endif %}
   </div>
   <aside class="side">
     {% if learn and learn.start %}
     <a class="learn-promo" href="{{ u(learn.start.url) }}">
-      <span class="lp-k">{{ learn.kicker }} · Lesson {{ learn.start.num }}</span>
+      <span class="lp-k">{{ learn.kicker }} · {{ t('Lesson {num}', num=learn.start.num) }}</span>
       <span class="lp-t">{{ learn.start.title }}</span>
-      <span class="lp-d">{{ learn.title }}. Free, interactive, from first principles.</span>
+      <span class="lp-d">{{ learn.title }}. {{ t('Free, interactive, from first principles.') }}</span>
     </a>
     {% endif %}
-    <h2 class="sec-h">Topics</h2>
+    <h2 class="sec-h">{{ t('Topics') }}</h2>
     <ul class="topic-list">
       {% for t in topics %}
       <li{% if not t.posts %} class="none"{% endif %}><a href="{{ u('/topics/' ~ t.slug ~ '/') }}"><span>{{ t.name }}</span>{% if t.posts %}<b>{{ t.posts|length }}</b>{% endif %}</a></li>
       {% endfor %}
     </ul>
     {% if tags %}
-    <h2 class="sec-h">Tags</h2>
+    <h2 class="sec-h">{{ t('Tags') }}</h2>
     {% set ptags = tags %}{% include "_tags.html" %}
     {% endif %}
   </aside>

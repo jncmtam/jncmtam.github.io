@@ -83,13 +83,13 @@ quizzes.forEach(form => {
       lab.classList.toggle('right', i === answer);
       lab.classList.toggle('wrong', !ok && lab.contains(pick));
     });
-    form.querySelector('.q-res').textContent = ok ? 'Correct.' : 'Not quite. The right answer is marked.';
+    form.querySelector('.q-res').textContent = ok ? qt('Correct.') : qt('Not quite. The right answer is marked.');
     form.querySelector('.q-why').hidden = false;
     results[form.dataset.q] = ok;
     const answered = Object.keys(results).length;
     const right = Object.values(results).filter(Boolean).length;
     if (scoreEl && answered === quizzes.length) {
-      scoreEl.textContent = `You got ${right} of ${quizzes.length}.` + (right === quizzes.length ? ' Ready for the next lesson.' : ' Read the explanations, then try the exercises above.');
+      scoreEl.textContent = qt('You got {a} of {b}.', { a: right, b: quizzes.length }) + ' ' + (right === quizzes.length ? qt('Ready for the next lesson.') : qt('Read the explanations, then try the exercises above.'));
     }
     if (lessonId) { store.quiz[lessonId] = { right, answered, total: quizzes.length }; save(store); }
   });
@@ -103,8 +103,8 @@ if (doneBtn) {
   const paint = () => {
     const done = Boolean(store.done[id]);
     doneBtn.setAttribute('aria-pressed', done);
-    doneBtn.textContent = done ? `Lesson ${num} completed` : `Mark lesson ${num} as complete`;
-    note.textContent = done ? 'Saved in this browser. Press again to undo.' : '';
+    doneBtn.textContent = done ? qt('Lesson {num} completed', { num }) : qt('Mark lesson {num} as complete', { num });
+    note.textContent = done ? qt('Saved in this browser. Press again to undo.') : '';
   };
   doneBtn.addEventListener('click', () => {
     if (store.done[id]) delete store.done[id]; else store.done[id] = new Date().toISOString().slice(0, 10);
@@ -120,7 +120,7 @@ const prog = document.querySelector('.progress-note[data-progress-of]');
 if (prog) {
   const live = prog.dataset.progressOf.split(',').filter(Boolean);
   const n = live.filter(id => store.done[id]).length;
-  if (n) prog.textContent = `You have completed ${n} of the ${live.length} published ${live.length === 1 ? 'lesson' : 'lessons'}.`;
+  if (n) prog.textContent = qt('You have completed {a} of the {n} published lesson.|||You have completed {a} of the {n} published lessons.', { a: n, n: live.length });
 }
 
 // ---------- glossary: filter as the reader types ----------
@@ -140,7 +140,7 @@ if (glFind) {
     items.forEach(({ el, raw, hay }) => { const ok = words.every(w => (exact ? raw : hay).includes(w)); el.hidden = !ok; shown += ok; });
     groups.forEach(g => { g.hidden = !g.querySelector('.gl-item:not([hidden])'); });
     letters.forEach(a => a.classList.toggle('off', document.querySelector(a.getAttribute('href')).hidden));
-    count.textContent = words.length ? `${shown} of ${items.length} terms` : `${items.length} terms`;
+    count.textContent = words.length ? qt("{a} of {n} terms", { a: shown, n: items.length }) : qt("{n} terms", { n: items.length });
     none.hidden = shown > 0;
   };
   glFind.addEventListener('input', run);

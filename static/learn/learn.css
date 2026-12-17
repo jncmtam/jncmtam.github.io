@@ -542,3 +542,5 @@
 }
 .course-cta .gl-cta{font:500 15px var(--sans);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px}
 .course-cta .gl-cta:hover{color:var(--acc-ink)}
+.intro-box.untranslated{grid-column:1/-1;max-width:640px}
+.intro-box.untranslated .btn{margin-top:6px}

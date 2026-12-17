@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% set active = 'learn' %}
 {% set L = lesson %}
-{% set meta_title = 'Lesson ' ~ L.num ~ ', ' ~ L.title ~ ' | ' ~ site.title %}
-{% set meta_og = 'Lesson ' ~ L.num ~ ': ' ~ L.title %}
+{% set meta_title = t('Lesson {num}', num=L.num) ~ ', ' ~ L.title ~ ' | ' ~ site.title %}
+{% set meta_og = t('Lesson {num}', num=L.num) ~ ': ' ~ L.title %}
 {% set meta_desc = L.dek %}
 {% set meta_image = abs(L.url ~ L.image) if L.image else '' %}
 {% set meta_type = 'article' %}
@@ -10,47 +10,58 @@
 <link rel="stylesheet" href="{{ asset('/assets/vendor/katex/katex.min.css') }}">
 <link rel="stylesheet" href="{{ asset('/assets/learn/learn.css') }}">
 <script type="importmap">{{ modmap|tojson }}</script>
+{% if widget_strings %}<script>window.QURA_L10N.w={{ widget_strings|tojson }};</script>{% endif %}
 {% for s in L.styles %}<link rel="stylesheet" href="{{ u(L.url ~ s) }}">
 {% endfor %}
-<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "LearningResource", "name": "Lesson " ~ L.num ~ ": " ~ L.title, "description": L.dek, "educationalLevel": L.level_name, "timeRequired": "PT" ~ L.minutes ~ "M", "isAccessibleForFree": true, "inLanguage": "en", "isPartOf": {"@type": "Course", "name": learn.title, "url": abs('/learn/')}, "provider": {"@type": "Organization", "name": site.title}}|tojson }}</script>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "LearningResource", "name": t("Lesson {num}", num=L.num) ~ ": " ~ L.title, "description": L.dek, "educationalLevel": L.level_name, "timeRequired": "PT" ~ L.minutes ~ "M", "isAccessibleForFree": true, "inLanguage": lang, "isPartOf": {"@type": "Course", "name": learn.title, "url": abs('/learn/')}, "provider": {"@type": "Organization", "name": site.title}}|tojson }}</script>
 {% endblock %}
 {% block main %}
 <article class="lesson" data-lesson="{{ L.id }}">
   <header class="wrap lesson-hd">
-    <p class="crumb"><a href="{{ u('/learn/') }}">{{ learn.kicker }}</a><span aria-hidden="true">/</span><a href="{{ u('/learn/#' ~ L.part.slug) }}">Part {{ L.part.num }}, {{ L.part.title }}</a></p>
-    <p class="lesson-k"><b>Lesson {{ L.num }}</b><span>{{ L.title }}</span></p>
+    <p class="crumb"><a href="{{ u('/learn/') }}">{{ learn.kicker }}</a><span aria-hidden="true">/</span><a href="{{ u('/learn/#' ~ L.part.slug) }}">{{ t('Part {num}', num=L.part.num) }}, {{ L.part.title }}</a></p>
+    <p class="lesson-k"><b>{{ t('Lesson {num}', num=L.num) }}</b><span>{{ L.title }}</span></p>
     <h1>{{ L.title }}</h1>
     {% if L.dek %}<p class="dek">{{ L.dek }}</p>{% endif %}
-    <p class="meta"><span>{{ L.level_name }} level</span><span>{{ L.minutes }} min</span>{% if L.date %}<time datetime="{{ L.date|iso }}">{{ L.date|fdate }}</time>{% endif %}{% if L.updated %}<span>Updated {{ L.updated|fdate }}</span>{% endif %}</p>
-    {% if L.draft %}<p class="draft">Draft. Visible in local preview only.</p>{% endif %}
+    <p class="meta"><span>{{ t('{level} level', level=L.level_name) }}</span><span>{{ t('{n} min', n=L.minutes) }}</span>{% if L.date %}<time datetime="{{ L.date|iso }}">{{ L.date|fdate }}</time>{% endif %}{% if L.updated %}<span>{{ t('Updated {date}', date=L.updated|fdate) }}</span>{% endif %}</p>
+    {% if L.draft %}<p class="draft">{{ t('Draft. Visible in local preview only.') }}</p>{% endif %}
   </header>
+  {% if not L.translated %}
+  <section class="wrap lesson-intro">
+    <div class="intro-box untranslated">
+      <h2>{{ t('This lesson is being written in Vietnamese') }}</h2>
+      <p>{{ t('The Vietnamese version of this lesson is not ready yet. The English lesson is complete, and your progress is shared between the two.') }}</p>
+      <p><a class="btn" href="{{ alt(L.url) }}" hreflang="en" lang="en" data-lang-to="en">{{ t('Read Lesson {num} in English', num=L.num) }}</a></p>
+    </div>
+  </section>
+  {% else %}
 
-  <section class="wrap lesson-intro" aria-label="About this lesson">
+  <section class="wrap lesson-intro" aria-label="{{ t('About this lesson') }}">
     {% if L.objectives %}
     <div class="intro-box">
-      <h2>By the end you can</h2>
+      <h2>{{ t('By the end you can') }}</h2>
       <ul>{% for o in L.objectives %}<li>{{ o|safe }}</li>{% endfor %}</ul>
     </div>
     {% endif %}
     <div class="intro-box">
-      <h2>Before you start</h2>
+      <h2>{{ t('Before you start') }}</h2>
       {% if L.before %}<p>{{ L.before|safe }}</p>{% endif %}
       {% if L.prereq_items %}
-      <ul class="pre">{% for x in L.prereq_items %}<li>{% if x.url %}<a href="{{ u(x.url) }}">{{ x.num }} {{ x.title }}</a>{% else %}{{ x.num }} {{ x.title }} <span class="soon-tag">coming</span>{% endif %}</li>{% endfor %}</ul>
+      <ul class="pre">{% for x in L.prereq_items %}<li>{% if x.url %}<a href="{{ u(x.url) }}">{{ x.num }} {{ x.title }}</a>{% else %}{{ x.num }} {{ x.title }} <span class="soon-tag">{{ t('coming') }}</span>{% endif %}</li>{% endfor %}</ul>
       {% endif %}
-      {% if learn.glossary %}<p class="gl-link">A term you have not met? The <a href="{{ u('/learn/glossary/') }}">glossary</a> defines it and points to its lesson.</p>{% endif %}
+      {% if learn.glossary %}<p class="gl-link">{{ t('A term you have not met? The {link} defines it and points to its lesson.', link='<a href="' ~ u('/learn/glossary/') ~ '">' ~ t('glossary') ~ '</a>')|safe }}</p>{% endif %}
     </div>
   </section>
 
   {% if L.toc %}
   {# The lesson's own outline. site.js turns it into the section rail that follows the reader. #}
   <nav class="wrap secmap" aria-labelledby="secmap-h" data-secmap>
-    <h2 class="secmap-h" id="secmap-h">In this lesson <span>{{ L.toc|length + (1 if L.quiz else 0) + (1 if L.reading else 0) }} sections</span></h2>
+    {% set nsec = L.toc|length + (1 if L.quiz else 0) + (1 if L.reading else 0) %}
+    <h2 class="secmap-h" id="secmap-h">{{ t('In this lesson') }} <span>{{ t('{n} section|||{n} sections', n=nsec) }}</span></h2>
     <ol class="sm-list">
       {% for h in L.toc %}<li><a href="#{{ h.id }}"><i>{{ '%02d' % loop.index }}</i><span>{{ h.name }}</span></a></li>
       {% endfor %}
-      {% if L.quiz %}<li><a href="#check"><i>{{ '%02d' % (L.toc|length + 1) }}</i><span>Check your understanding</span></a></li>{% endif %}
-      {% if L.reading %}<li><a href="#further-reading"><i>{{ '%02d' % (L.toc|length + (2 if L.quiz else 1)) }}</i><span>Further reading</span></a></li>{% endif %}
+      {% if L.quiz %}<li><a href="#check"><i>{{ '%02d' % (L.toc|length + 1) }}</i><span>{{ t('Check your understanding') }}</span></a></li>{% endif %}
+      {% if L.reading %}<li><a href="#further-reading"><i>{{ '%02d' % (L.toc|length + (2 if L.quiz else 1)) }}</i><span>{{ t('Further reading') }}</span></a></li>{% endif %}
     </ol>
   </nav>
   {% endif %}
@@ -61,8 +72,8 @@
 
   {% if L.quiz %}
   <section class="prose quiz-wrap" id="check" aria-labelledby="check-h">
-    <h2 id="check-h">Check your understanding</h2>
-    <p class="note">Pick an answer and press Check. Each answer comes with the reasoning.</p>
+    <h2 id="check-h">{{ t('Check your understanding') }}</h2>
+    <p class="note">{{ t('Pick an answer and press Check. Each answer comes with the reasoning.') }}</p>
     {% for q in L.quiz %}{% set qi = loop.index %}
     <form class="quiz" data-answer="{{ q.answer }}" data-q="{{ qi }}">
       <fieldset>
@@ -70,7 +81,7 @@
         {% for o in q.options %}<label><input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}" required><span>{{ o|safe }}</span></label>
         {% endfor %}
       </fieldset>
-      <div class="q-actions"><button type="submit">Check</button><p class="q-res" role="status" aria-live="polite"></p></div>
+      <div class="q-actions"><button type="submit">{{ t('Check') }}</button><p class="q-res" role="status" aria-live="polite"></p></div>
       <div class="q-why" hidden>{{ q.why|safe }}</div>
     </form>
     {% endfor %}
@@ -80,42 +91,43 @@
 
   {% if L.reading %}
   <section class="prose reading" id="further-reading" aria-labelledby="read-h">
-    <h2 id="read-h">Further reading</h2>
-    <p class="note">The same ground in other leading courses and texts, and what each adds.</p>
+    <h2 id="read-h">{{ t('Further reading') }}</h2>
+    <p class="note">{{ t('The same ground in other leading courses and texts, and what each adds.') }}</p>
     <ol class="refs">
       {% for r in L.reading %}
       <li>
         <p class="r-src">{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.source }}</a>{% else %}{{ r.source }}{% endif %}</p>
-        <p class="r-org">{{ r.org }}{% if r.where %} · {{ r.where }}{% endif %}{% if r.free %} · free online{% endif %}</p>
+        <p class="r-org">{{ r.org }}{% if r.where %} · {{ r.where }}{% endif %}{% if r.free %} · {{ t('free online') }}{% endif %}</p>
         {% if r.why %}<p class="r-why">{{ r.why|safe }}</p>{% endif %}
       </li>
       {% endfor %}
     </ol>
   </section>
   {% endif %}
+  {% endif %}
 
   <footer class="wrap lesson-ft">
     <div class="complete">
-      <button type="button" class="btn mark-done" data-lesson="{{ L.id }}" data-num="{{ L.num }}">Mark lesson {{ L.num }} as complete</button>
+      <button type="button" class="btn mark-done" data-lesson="{{ L.id }}" data-num="{{ L.num }}">{{ t('Mark lesson {num} as complete', num=L.num) }}</button>
       <p class="done-note" aria-live="polite"></p>
     </div>
-    <nav class="pn" aria-label="Lessons">
-      {% if L.prev and L.prev.url %}<a href="{{ u(L.prev.url) }}"><span>Previous</span>{{ L.prev.num }} {{ L.prev.title }}</a>{% else %}<a href="{{ u('/learn/') }}"><span>Course</span>All lessons</a>{% endif %}
-      {% if L.next %}{% if L.next.url %}<a class="nx" href="{{ u(L.next.url) }}"><span>Next</span>{{ L.next.num }} {{ L.next.title }}</a>{% else %}<p class="nx"><span>Coming next</span>{{ L.next.num }} {{ L.next.title }}</p>{% endif %}{% endif %}
+    <nav class="pn" aria-label="{{ t('Lessons') }}">
+      {% if L.prev and L.prev.url %}<a href="{{ u(L.prev.url) }}"><span>{{ t('Previous') }}</span>{{ L.prev.num }} {{ L.prev.title }}</a>{% else %}<a href="{{ u('/learn/') }}"><span>{{ t('Course') }}</span>{{ t('All lessons') }}</a>{% endif %}
+      {% if L.next %}{% if L.next.url %}<a class="nx" href="{{ u(L.next.url) }}"><span>{{ t('Next') }}</span>{{ L.next.num }} {{ L.next.title }}</a>{% else %}<p class="nx"><span>{{ t('Coming next') }}</span>{{ L.next.num }} {{ L.next.title }}</p>{% endif %}{% endif %}
     </nav>
     {% if L.posts %}
     <section class="related">
-      <h2 class="sec-h">This idea in the news</h2>
+      <h2 class="sec-h">{{ t('This idea in the news') }}</h2>
       {% set items = L.posts %}{% include "_list.html" %}
     </section>
     {% endif %}
     <div class="share">
-      <span>Share</span>
+      <span>{{ t('Share') }}</span>
       <a href="https://www.facebook.com/sharer/sharer.php?u={{ abs(L.url)|urlencode }}" rel="noopener" target="_blank">Facebook</a>
       <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ abs(L.url)|urlencode }}" rel="noopener" target="_blank">LinkedIn</a>
-      <a href="https://x.com/intent/post?url={{ abs(L.url)|urlencode }}&amp;text={{ ('Lesson ' ~ L.num ~ ': ' ~ L.title)|urlencode }}" rel="noopener" target="_blank">X</a>
-      <button type="button" class="copy" data-copy="{{ abs(L.url) }}">Copy link</button>
-      <button type="button" data-print>Print or save as PDF</button>
+      <a href="https://x.com/intent/post?url={{ abs(L.url)|urlencode }}&amp;text={{ (t('Lesson {num}', num=L.num) ~ ': ' ~ L.title)|urlencode }}" rel="noopener" target="_blank">X</a>
+      <button type="button" class="copy" data-copy="{{ abs(L.url) }}">{{ t('Copy link') }}</button>
+      <button type="button" data-print>{{ t('Print or save as PDF') }}</button>
     </div>
   </footer>
 </article>

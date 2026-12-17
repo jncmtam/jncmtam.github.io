@@ -1,0 +1,120 @@
+# Vietnamese texts for data/phd.yml, item by item in the same order (url is only there to check the order).
+# Dates, kinds, regions and links stay in phd.yml. University names stay in their official form.
+title: Học bổng tiến sĩ ngành tính toán lượng tử
+dek: "Chương trình tiến sĩ, học bổng và vị trí đang tuyển tại các trường đại học hàng đầu ở Mỹ và châu Âu, với hạn nộp được đối chiếu trên trang chính thức của từng nơi. Các vị trí lấy từ các trang tuyển dụng công khai được cập nhật mỗi ngày."
+cycle: Kỳ nhập học mùa thu 2027
+
+items:
+  - url: https://oge.mit.edu/programs/physics/
+    name: Tiến sĩ Vật lý
+    place: Cambridge, Massachusetts
+    time: "23:59 giờ miền Đông nước Mỹ"
+    note: "Nộp một hồ sơ duy nhất qua cổng tuyển sinh sau đại học của MIT, mở từ ngày 15 tháng 9."
+
+  - url: https://www.eecs.mit.edu/academics/graduate-programs/admission-process/
+    name: Tiến sĩ Kỹ thuật Điện và Khoa học Máy tính
+
+  - url: https://gsas.harvard.edu/program/quantum-science-and-engineering
+    name: Tiến sĩ Khoa học và Kỹ thuật Lượng tử
+    time: "17:00"
+    note: "Một chương trình tiến sĩ riêng về lượng tử. Hồ sơ nộp cho Harvard Griffin GSAS qua chương trình Quantum Science and Engineering, chương trình này chỉ tuyển tiến sĩ."
+
+  - url: https://physics.stanford.edu/graduate/graduate-admissions/application-faqs
+    name: Tiến sĩ Vật lý
+    time: "23:59 giờ miền Tây nước Mỹ"
+    funding: "Stanford cam kết tài trợ năm năm học tiến sĩ cho mọi nghiên cứu sinh được nhận và duy trì kết quả học tập tốt."
+
+  - url: https://knight-hennessy.stanford.edu/program
+    name: Học bổng Knight-Hennessy
+    funding: "Tài trợ tới ba năm học sau đại học tại Stanford, kể cả các chương trình tiến sĩ."
+    note: "Hồ sơ học bổng nộp riêng và sớm hơn. Với ngành vật lý, hạn nộp hồ sơ tiến sĩ là ngày 1 tháng 12 năm 2026."
+
+  - url: https://physics.berkeley.edu/academic/graduate-degree/graduate-admissions
+    name: Tiến sĩ Vật lý
+    time: "20:59 giờ miền Tây nước Mỹ"
+    note: "Thư giới thiệu và mọi hồ sơ phải nộp trước hạn. Thư mời nhập học bắt đầu được gửi từ giữa tháng 2."
+
+  - url: https://pma.caltech.edu/research-and-academics/physics/physics-graduate-studies/information-for-applicants-2
+    name: Tiến sĩ Vật lý
+    note: "Với khoá nhập học mùa thu 2027, bài thi GRE môn vật lý là bắt buộc và bài thi GRE tổng quát được khuyến khích."
+
+  - url: https://pme.uchicago.edu/admissions/phd-programs-admissions/how-apply
+    name: Tiến sĩ Khoa học và Kỹ thuật Lượng tử
+    time: "23:59 giờ miền Trung nước Mỹ"
+    note: "Chọn “2027 Regular” trong hồ sơ. Chương trình tiến sĩ Kỹ thuật Phân tử của trường đã đóng cho năm 2027."
+
+  - url: https://www.gatescambridge.org/apply/timeline/
+    name: Học bổng Gates Cambridge
+    deadline_note: "Ngày 8 tháng 12 năm 2026 hoặc ngày 6 tháng 1 năm 2027, tuỳ theo chương trình"
+    funding: "Toàn bộ chi phí học tập, gồm học phí và trợ cấp sinh hoạt, tới bốn năm cho nghiên cứu sinh tiến sĩ. Khoảng 70 suất mỗi năm, trong đó khoảng hai phần ba dành cho tiến sĩ."
+    eligibility: "Công dân mọi quốc gia ngoài Vương quốc Anh. Người cư trú tại Mỹ và có quốc tịch Mỹ nộp ở một vòng sớm hơn, đã đóng ngày 14 tháng 10 năm 2026."
+
+  - url: https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants
+    name: Học bổng Clarendon
+    deadline_note: "Hạn tuyển sinh tháng 12 hoặc tháng 1 của chương trình bạn chọn"
+    funding: "Toàn bộ học phí cho cả sinh viên trong nước và quốc tế, cùng trợ cấp sinh hoạt ít nhất bằng mức tối thiểu cho nghiên cứu sinh của UKRI."
+    note: "Không có đơn riêng: ai nộp hồ sơ DPhil đúng hạn của chương trình đều được tự động xét."
+
+  - url: https://study.ed.ac.uk/programmes/postgraduate-research/1130-centre-for-doctoral-training-in-quantum-informatics
+    name: EPSRC CDT về Tin học Lượng tử
+    org: University of Edinburgh, cùng Heriot-Watt, UCL, Oxford và Strathclyde
+    funding: "Trợ cấp sinh hoạt, học phí theo mức trong nước hoặc quốc tế, và một khoản tài trợ nghiên cứu và đi lại trong bốn năm. Không chi trả phí thị thực và phụ phí y tế cho người nhập cư."
+    eligibility: "Trung tâm dự kiến nhận khoảng sáu sinh viên quốc tế mỗi khoá."
+
+  - url: https://www.aqt.ac.uk/apply
+    name: EPSRC CDT về Công nghệ Lượng tử Ứng dụng
+    org: University of Strathclyde, University of Glasgow và Heriot-Watt University
+    place: Glasgow và Edinburgh
+    deadline_note: "Đang nhận hồ sơ cho năm 2027/28; xem trang của trung tâm để biết ngày đóng"
+    funding: "Học bổng toàn phần tại một trong ba trường chủ trì. Ứng viên chọn tối đa ba đề tài."
+    note: "Một buổi giới thiệu trực tuyến cho ứng viên quốc tế dự kiến diễn ra ngày 14 tháng 1 năm 2027."
+
+  - url: https://phd.ista.ac.at/phd-application-admission/
+    name: Chương trình tiến sĩ
+    place: Klosterneuburg, gần Vienna
+    time: "15:00 giờ CET"
+    funding: "Mọi nghiên cứu sinh đều được tài trợ toàn phần. Không học phí và không phí nộp hồ sơ."
+    note: "Thư giới thiệu phải nộp trước ngày 12 tháng 1 năm 2027."
+
+  - url: https://www.mcqst.de/support/doctoral-program/join/application.html
+    name: Học bổng tiến sĩ MCQST
+    org: Munich Center for Quantum Science and Technology, cùng Munich Quantum Valley
+    eligibility: "Chỉ dành cho ứng viên bên ngoài: ai đã học thạc sĩ hoặc làm luận văn thạc sĩ ở Munich thì không được nộp."
+    note: "Thay cho học bổng IMPRS-QST trước đây. Thư giới thiệu phải nộp trước ngày 15 tháng 1 năm 2027; không nhận hồ sơ qua e-mail."
+
+  - url: https://www.epfl.ch/education/phd/edpy-physics/edpy-how-to-apply/
+    name: Chương trình tiến sĩ Vật lý (EDPY)
+    deadline_note: "Ngày 30 tháng 4 và ngày 31 tháng 10 hằng năm"
+    note: "Việc nhận gồm hai bước: hội đồng chấp nhận hồ sơ, rồi một giáo sư hướng dẫn mời bạn vào nhóm sau buổi phỏng vấn."
+
+  - url: https://ethz.ch/en/doctorate.html
+    name: Vị trí nghiên cứu sinh
+    funding: "Trừ một vài ngoại lệ, nghiên cứu sinh ở ETH được tuyển dụng làm trợ lý khoa học có lương."
+    note: "Tiến sĩ ở đây là một đề tài nghiên cứu dưới sự hướng dẫn của một giáo sư, nên bạn nộp vào một nhóm đang có vị trí trống."
+
+  - url: https://nqcp.ku.dk/join-us/job-openings/
+    name: Vị trí tiến sĩ tại NQCP
+    note: "Chương trình Tính toán Lượng tử của Quỹ Novo Nordisk đăng các đề tài tiến sĩ, mỗi đề tài có hạn nộp riêng."
+
+  - url: https://qutech.nl/careers/
+    name: Vị trí tuyển dụng tại QuTech
+    org: QuTech, TU Delft và TNO
+    note: "Viện nghiên cứu về tính toán lượng tử và internet lượng tử, do TU Delft và TNO thành lập. Các vị trí được đăng trên trang tuyển dụng của viện."
+
+  - url: https://marie-sklodowska-curie-actions.ec.europa.eu/actions/doctoral-networks
+    name: Mạng lưới tiến sĩ Marie Skłodowska-Curie
+    org: Uỷ ban châu Âu, tại các trường chủ trì khắp châu Âu
+    place: Khắp châu Âu
+    funding: "Trợ cấp sinh hoạt và trợ cấp di chuyển, chi trả qua trường chủ trì."
+    eligibility: "Mọi quốc tịch. Nói chung, bạn không được sống hoặc làm việc tại nước của trường chủ trì quá 12 trong 36 tháng trước khi được tuyển."
+    note: "Mỗi mạng lưới tự tuyển nghiên cứu sinh của mình; các vị trí được đăng trên EURAXESS."
+
+boards:
+  - name: EURAXESS
+    what: "Cổng việc làm nghiên cứu của Uỷ ban châu Âu, nơi đăng các vị trí Marie Skłodowska-Curie và nhiều vị trí tiến sĩ của các trường."
+  - name: FindAPhD
+    what: "Các đề tài tiến sĩ do các trường đăng, tìm được theo ngành, quốc gia và nguồn tài trợ."
+  - name: jobs.ac.uk
+    what: "Trang việc làm học thuật lớn nhất nước Anh, gồm cả học bổng tiến sĩ và các trung tâm đào tạo tiến sĩ."
+  - name: AcademicTransfer
+    what: "Trang việc làm học thuật của Hà Lan, nơi các trường đại học Hà Lan đăng vị trí tiến sĩ."

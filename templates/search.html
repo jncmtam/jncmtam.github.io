@@ -1,27 +1,27 @@
 {% extends "base.html" %}
 {% set active = 'search' %}
-{% set meta_desc = 'Search the posts, lessons and glossary of ' ~ site.title ~ ' by word, topic or tag.' %}
+{% set meta_desc = t('Search the posts, lessons and glossary of {site} by word, topic or tag.', site=site.title) %}
 {% block main %}
 <section class="wrap page-hd">
-  <h1>Search</h1>
+  <h1>{{ t('Search') }}</h1>
   <form class="search" id="search" role="search" data-index="{{ u('/search.json') }}">
-    <label class="sr" for="q">Search posts, lessons and terms</label>
-    <input id="q" name="q" type="search" placeholder="Search posts, lessons and terms" autocomplete="off">
-    <label class="sr" for="topic">Topic</label>
+    <label class="sr" for="q">{{ t('Search posts, lessons and terms') }}</label>
+    <input id="q" name="q" type="search" placeholder="{{ t('Search posts, lessons and terms') }}" autocomplete="off">
+    <label class="sr" for="topic">{{ t('Topic') }}</label>
     <select id="topic" name="topic">
-      <option value="">All topics</option>
+      <option value="">{{ t('All topics') }}</option>
       {% for t in topics if t.posts %}<option value="{{ t.name }}">{{ t.name }}</option>{% endfor %}
-      {% if learn %}<option value="Learn">Lessons</option>{% if learn.glossary %}<option value="Glossary">Glossary</option>{% endif %}{% endif %}
+      {% if learn %}<option value="{{ t('Lessons') }}">{{ t('Lessons') }}</option>{% if learn.glossary %}<option value="{{ t('Glossary') }}">{{ t('Glossary') }}</option>{% endif %}{% endif %}
     </select>
   </form>
   {% if tags %}
-  <div class="chips" id="chips" aria-label="Filter by tag">
+  <div class="chips" id="chips" aria-label="{{ t('Filter by tag') }}">
     {% for t in tags %}<button type="button" data-tag="{{ t.name }}" aria-pressed="false">{{ t.name }}</button>{% endfor %}
   </div>
   {% endif %}
 </section>
 <section class="wrap narrow" aria-labelledby="results-h">
-  <h2 class="sr" id="results-h">Results</h2>
+  <h2 class="sr" id="results-h">{{ t('Results') }}</h2>
   <p class="count" id="status" aria-live="polite"></p>
   <ol class="plist" id="results"></ol>
 </section>

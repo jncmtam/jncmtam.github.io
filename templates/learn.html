@@ -6,7 +6,7 @@
 {% block head %}
 <link rel="stylesheet" href="{{ asset('/assets/learn/learn.css') }}">
 <script type="importmap">{{ modmap|tojson }}</script>
-<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Course", "name": learn.title, "description": learn.dek, "isAccessibleForFree": true, "inLanguage": "en", "provider": {"@type": "Organization", "name": site.title, "url": abs('/')}}|tojson }}</script>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Course", "name": learn.title, "description": learn.dek, "isAccessibleForFree": true, "inLanguage": lang, "provider": {"@type": "Organization", "name": site.title, "url": abs('/')}}|tojson }}</script>
 {% endblock %}
 {% block main %}
 <section class="wrap course-hd">
@@ -15,19 +15,19 @@
   <p class="dek">{{ learn.dek }}</p>
   {% if learn.start %}
   <p class="course-cta">
-    <a class="btn" href="{{ u(learn.start.url) }}">Start with Lesson {{ learn.start.num }}: {{ learn.start.title }}</a>
-    {% if learn.glossary %}<a class="gl-cta" href="{{ u('/learn/glossary/') }}">Glossary and notation</a>{% endif %}
+    <a class="btn" href="{{ u(learn.start.url) }}">{{ t('Start with Lesson {num}: {title}', num=learn.start.num, title=learn.start.title) }}</a>
+    {% if learn.glossary %}<a class="gl-cta" href="{{ u('/learn/glossary/') }}">{{ t('Glossary and notation') }}</a>{% endif %}
     <span class="progress-note" data-progress-of="{{ learn.live|map(attribute='id')|join(',') }}"></span>
   </p>
   {% endif %}
   <dl class="course-facts">
-    <div><dt>{{ learn.parts|length }} parts</dt><dd>from one experiment to research-level error correction</dd></div>
+    <div><dt>{{ t('{n} parts', n=learn.parts|length) }}</dt><dd>{{ t('from one experiment to research-level error correction') }}</dd></div>
     {% if learn.live|length == learn.lessons|length %}
-    <div><dt>{{ learn.lessons|length }} lessons</dt><dd>all published, each with exercises, worked solutions and a quiz</dd></div>
+    <div><dt>{{ t('{n} lessons', n=learn.lessons|length) }}</dt><dd>{{ t('all published, each with exercises, worked solutions and a quiz') }}</dd></div>
     {% else %}
-    <div><dt>{{ learn.live|length }} of {{ learn.lessons|length }}</dt><dd>lessons published; new ones arrive part by part</dd></div>
+    <div><dt>{{ t('{a} of {b}', a=learn.live|length, b=learn.lessons|length) }}</dt><dd>{{ t('lessons published; new ones arrive part by part') }}</dd></div>
     {% endif %}
-    <div><dt>Free</dt><dd>no account needed; your progress stays in this browser</dd></div>
+    <div><dt>{{ t('Free') }}</dt><dd>{{ t('no account needed; your progress stays in this browser') }}</dd></div>
   </dl>
 </section>
 
@@ -36,16 +36,16 @@
 <section class="wrap cmap" aria-labelledby="cmap-h" data-cmap data-base="{{ u('') }}">
   <header class="cm-hd">
     <div>
-      <h2 class="sec-h" id="cmap-h">Course map</h2>
-      <p class="cm-dek">The toolkit sits at the centre, Part 1 circles it like a shell, and the seven fields it opens orbit outside. Point at a lesson to see what it builds on and what it leads to. Click a part to look inside.</p>
+      <h2 class="sec-h" id="cmap-h">{{ t('Course map') }}</h2>
+      <p class="cm-dek">{{ t('The toolkit sits at the centre, Part 1 circles it like a shell, and the seven fields it opens orbit outside. Point at a lesson to see what it builds on and what it leads to. Click a part to look inside.') }}</p>
     </div>
     <div class="cm-tools">
-      <div class="cm-routes" role="group" aria-label="Trace a route on the map">
+      <div class="cm-routes" role="group" aria-label="{{ t('Trace a route on the map') }}">
         {% for p in learn.paths %}<button type="button" data-route="{{ loop.index0 }}" aria-pressed="false">{{ p.name }}</button>{% endfor %}
       </div>
       <div class="cm-find">
         <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <input type="search" placeholder="Find a concept" aria-label="Find a concept or lesson on the map" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cm-results">
+        <input type="search" placeholder="{{ t('Find a concept') }}" aria-label="{{ t('Find a concept or lesson on the map') }}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cm-results">
         <ul class="cm-results" id="cm-results" role="listbox" hidden></ul>
       </div>
     </div>
@@ -53,7 +53,7 @@
   <div class="cm-body">
     <div class="cm-stage">
       <svg class="cm-svg" aria-hidden="true"></svg>
-      <button type="button" class="cm-back" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 3L5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Whole map</button>
+      <button type="button" class="cm-back" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 3L5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t('Whole map') }}</button>
       <div class="cm-tip" hidden></div>
     </div>
     <aside class="cm-card" aria-live="polite"></aside>
@@ -63,7 +63,7 @@
 {% endif %}
 
 <section class="wrap paths" aria-labelledby="paths-h">
-  <h2 class="sec-h" id="paths-h">Choose a route</h2>
+  <h2 class="sec-h" id="paths-h">{{ t('Choose a route') }}</h2>
   <div class="path-grid">
     {% for p in learn.paths %}
     <div class="path">
@@ -71,10 +71,10 @@
       <p>{{ p.who }}</p>
       {% if p.live %}
       {% set m = p.live_minutes or 0 %}
-      <p class="path-n">{{ p.live|length }} {{ 'lesson' if p.live|length == 1 else 'lessons' }} published · {% if m < 90 %}{{ m }} min{% else %}about {{ (m / 60)|round|int }} hours{% endif %}</p>
+      <p class="path-n">{{ t('{n} lesson|||{n} lessons', n=p.live|length) }} · {% if m < 90 %}{{ t('{n} min', n=m) }}{% else %}{{ t('about {n} hours', n=(m / 60)|round|int) }}{% endif %}</p>
       <p class="path-ids">{% for x in p.live %}<a href="{{ u(x.url) }}" title="{{ x.title }}">{{ x.num }}</a>{% endfor %}</p>
       {% else %}
-      <p class="path-n">First lessons on this route are on the way.</p>
+      <p class="path-n">{{ t('First lessons on this route are on the way.') }}</p>
       {% endif %}
     </div>
     {% endfor %}
@@ -82,22 +82,21 @@
 </section>
 
 <section class="wrap syllabus" aria-labelledby="syl-h">
-  <h2 class="sec-h" id="syl-h">Syllabus</h2>
+  <h2 class="sec-h" id="syl-h">{{ t('Syllabus') }}</h2>
   {% for part in learn.parts %}
   <section class="part" id="{{ part.slug }}">
     <header class="part-hd">
-      <p class="part-num">Part {{ part.num }}</p>
+      <p class="part-num">{{ t('Part {num}', num=part.num) }}</p>
       <h3>{{ part.title }}</h3>
       <p>{{ part.summary }}</p>
-      <p class="count">{{ part.live }} of {{ part['items']|length }} published</p>
     </header>
     <ol class="lessons">
       {% for x in part['items'] %}
       <li class="lrow{% if not x.url %} soon{% endif %}" data-lesson="{{ x.id }}">
         <span class="lnum">{{ x.num }}</span>
         {% if x.url %}<a class="lt" href="{{ u(x.url) }}">{{ x.title }}</a>{% else %}<span class="lt">{{ x.title }}</span>{% endif %}
-        <span class="lmeta">{{ x.level_name }}{% if x.minutes %} · {{ x.minutes }} min{% endif %}</span>
-        <span class="lstate">{% if x.url %}<span class="done-mark">Done</span>{% else %}Coming{% endif %}</span>
+        <span class="lmeta">{{ x.level_name }}{% if x.minutes %} · {{ t('{n} min', n=x.minutes) }}{% endif %}</span>
+        <span class="lstate">{% if x.url %}<span class="done-mark">{{ t('Done') }}</span>{% else %}{{ t('Coming') }}{% endif %}</span>
       </li>
       {% endfor %}
     </ol>
@@ -106,7 +105,7 @@
 </section>
 
 <section class="wrap mapped">
-  <h2 class="sec-h">How the course is built</h2>
+  <h2 class="sec-h">{{ t('How the course is built') }}</h2>
   <p>{{ learn.mapped }}</p>
 </section>
 {% endblock %}

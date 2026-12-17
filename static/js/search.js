@@ -39,7 +39,7 @@
       ${secs(p).length ? `<ul class="hit-secs">${secs(p).map(([t, a]) => `<li><a href="${esc(p.url + a)}">${esc(t)}</a></li>`).join('')}</ul>` : ''}
       <ul class="tags">${p.tags.map(t => `<li><a href="${base}tags/${slug(t)}/">${esc(t)}</a></li>`).join('')}</ul></div></li>`).join('');
     const filtered = words.length || topic.value || picked.size;
-    status.textContent = filtered ? `${hits.length} of ${posts.length} ${posts.length === 1 ? 'item' : 'items'} shown` : `${posts.length} ${posts.length === 1 ? 'item' : 'items'}`;
+    status.textContent = filtered ? qt('{a} of {n} item shown|||{a} of {n} items shown', { a: hits.length, n: posts.length }) : qt('{n} item|||{n} items', { n: posts.length });
     const next = new URLSearchParams();
     if (q.value) next.set('q', q.value);
     if (topic.value) next.set('topic', topic.value);
@@ -56,7 +56,7 @@
     render();
   }));
 
-  status.textContent = 'Loading the index…';
+  status.textContent = qt('Loading the index…');
   fetch(form.dataset.index).then(r => r.json()).then(data => { posts = data; render(); })
-    .catch(() => { status.textContent = 'Search could not load. The archive lists every post and the course page every lesson.'; });
+    .catch(() => { status.textContent = qt('Search could not load. The archive lists every post and the course page every lesson.'); });
 }

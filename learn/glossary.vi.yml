@@ -1,0 +1,875 @@
+# Vietnamese definitions for learn/glossary.yml. The key is the English term, exactly as glossary.yml
+# writes it; the Vietnamese name stays in glossary.yml (vi:). Formulas are copied unchanged.
+# notation: the meaning of each symbol, in the same order as the notation list in glossary.yml.
+
+terms:
+  # ---------- Phần 0: bộ công cụ toán ----------
+  Complex number: >-
+    Số có dạng $z = a + ib$, với phần thực $a$, phần ảo $b$ và $i^2 = -1$.
+    Các biên độ trong cơ học lượng tử đều là số phức.
+  Modulus and argument: >-
+    Độ lớn $|z|$ và góc $\varphi$ của một số phức, sao cho $z = |z|e^{i\varphi}$.
+    Khi nhân hai số phức, độ lớn được nhân với nhau còn góc được cộng lại.
+  Euler's formula: >-
+    $e^{i\theta} = \cos\theta + i\sin\theta$. Công thức này viết mọi số phức có độ lớn 1 dưới dạng một pha thuần tuý.
+  Complex conjugate: >-
+    $z^* = a - ib$ khi $z = a + ib$, tức là ảnh của $z$ qua phép đối xứng trục thực. Ta luôn có $zz^* = |z|^2$.
+  Interference: >-
+    Biên độ của các cách khác nhau dẫn tới cùng một kết quả được cộng lại trước khi bình phương,
+    nên chúng có thể tăng cường hoặc triệt tiêu lẫn nhau.
+  Roots of unity: >-
+    $N$ số phức $e^{2\pi ik/N}$; nâng số nào trong chúng lên luỹ thừa $N$ cũng được 1.
+    Với $N > 1$, tổng của chúng bằng 0, và đây chính là điều làm nên biến đổi Fourier lượng tử.
+  Global phase: >-
+    Một thừa số $e^{i\varphi}$ nhân vào toàn bộ trạng thái. Nó không làm đổi xác suất của bất kỳ phép đo nào,
+    nên hai trạng thái chỉ khác nhau một pha toàn cục là cùng một trạng thái vật lý.
+  Relative phase: >-
+    Pha giữa các số hạng của một chồng chập, chẳng hạn dấu trừ phân biệt $\ket{+}$ với $\ket{-}$.
+    Nó làm thay đổi kết quả khi ta đo theo các cơ sở khác.
+  Ket and bra: >-
+    Ket $\ket{\psi}$ là một vectơ cột mô tả trạng thái. Bra $\bra{\psi}$ là chuyển vị liên hợp của nó, một vectơ hàng.
+  Inner product: >-
+    $\langle\phi|\psi\rangle = \sum_k \phi_k^*\psi_k$. Bình phương độ lớn của nó là xác suất thu được $\ket{\phi}$
+    khi đo $\ket{\psi}$ theo một cơ sở có chứa $\ket{\phi}$.
+  Normalised state: >-
+    Trạng thái có $\langle\psi|\psi\rangle = 1$, nhờ vậy xác suất của mọi kết quả cộng lại bằng 1.
+  Orthonormal basis: >-
+    Một tập các vectơ đơn vị, đôi một trực giao, mà mọi vectơ trong không gian đều viết được qua chúng.
+    Theo nghĩa dùng trong khoá học này, mỗi phép đo đều chọn ra một cơ sở như vậy.
+  Outer product: >-
+    Ma trận $\ket{\psi}\bra{\phi}$. Với một vectơ đơn vị, $\ket{\psi}\bra{\psi}$ là toán tử chiếu lên vectơ đó.
+  Projector: >-
+    Ma trận Hermite thoả $P^2 = P$. Nó giữ lại phần của vectơ nằm trong một không gian con và bỏ đi phần còn lại.
+  Completeness relation: >-
+    $\sum_k \ket{k}\bra{k} = I$ với mọi cơ sở trực chuẩn $\{\ket{k}\}$.
+  Cauchy–Schwarz inequality: >-
+    $|\langle\phi|\psi\rangle| \le \|\phi\|\,\|\psi\|$, dấu bằng xảy ra khi và chỉ khi một vectơ là bội của vectơ kia.
+  Born rule: >-
+    Đo $\ket{\psi}$ theo một cơ sở trực chuẩn $\{\ket{k}\}$ cho kết quả $k$ với xác suất $|\langle k|\psi\rangle|^2$.
+  Adjoint: >-
+    $A^\dagger$, chuyển vị liên hợp của ma trận $A$. Còn gọi là liên hợp Hermite, hay đọc là "A dagger".
+  Unitary matrix: >-
+    Ma trận thoả $U^\dagger U = I$. Ma trận unita bảo toàn tích trong, và mọi cổng tác động lên một hệ kín đều là ma trận unita.
+  Hermitian matrix: >-
+    Ma trận bằng chính liên hợp Hermite của nó, $A = A^\dagger$. Các trị riêng của nó đều là số thực.
+  Eigenvector and eigenvalue: >-
+    Vectơ khác không $v$ thoả $Av = \lambda v$; số $\lambda$ là trị riêng tương ứng.
+  Observable: >-
+    Ma trận Hermite đại diện cho một đại lượng đo được. Các trị riêng của nó là những kết quả có thể thu được,
+    còn các vectơ riêng là những trạng thái chắc chắn cho ra từng kết quả đó.
+  Spectral theorem: >-
+    Mọi ma trận Hermite hoặc unita đều viết được dưới dạng $\sum_k \lambda_k \ket{v_k}\bra{v_k}$,
+    với các vectơ riêng trực chuẩn $\ket{v_k}$.
+  Commutator: >-
+    $[A, B] = AB - BA$. Hai toán tử giao hoán khi giao hoán tử bằng 0, và khi đó thứ tự tác động của chúng không quan trọng.
+  Trace: >-
+    $\mathrm{Tr}\,A$, tổng các phần tử trên đường chéo của ma trận. Nó bằng tổng các trị riêng, và $\mathrm{Tr}(AB) = \mathrm{Tr}(BA)$.
+  Tensor product: >-
+    $\ket{a}\otimes\ket{b}$, trạng thái chung của hai hệ được chuẩn bị độc lập. Với ma trận,
+    $A \otimes B$ tác động $A$ lên hệ thứ nhất và $B$ lên hệ thứ hai.
+  Product state: >-
+    Trạng thái của nhiều hệ viết được thành tích tensor của các trạng thái riêng cho từng hệ.
+  Pauli string: >-
+    Tích tensor của các ma trận Pauli, mỗi qubit một ma trận, chẳng hạn $X \otimes Z \otimes I$, viết gọn là $XZI$.
+  Hadamard transform: >-
+    $H^{\otimes n}$, tức một cổng Hadamard trên mỗi qubit trong $n$ qubit. Nó đưa $\ket{x}$ về $2^{-n/2}\sum_y (-1)^{x\cdot y}\ket{y}$,
+    và đưa $\ket{0\cdots0}$ về chồng chập đều của cả $2^n$ chuỗi bit.
+  Expectation value: >-
+    Giá trị trung bình của một đại lượng qua nhiều lần chạy. Với đại lượng quan sát được $A$ ở trạng thái $\ket{\psi}$,
+    giá trị kỳ vọng là $\langle\psi|A|\psi\rangle$.
+  Standard error: >-
+    Độ phân tán của một ước lượng khi lặp lại thí nghiệm. Một xác suất $p$ ước lượng từ $N$ lần chạy
+    có sai số chuẩn $\sqrt{p(1-p)/N}$.
+  Confidence interval: >-
+    Một khoảng tính từ dữ liệu, sẽ chứa giá trị thật trong một tỉ lệ lần lặp đã định trước, chẳng hạn 95%.
+    Với số đếm từ các lần chạy, khoảng 95% thường dùng là giá trị ước lượng cộng trừ 1.96 lần sai số chuẩn.
+  Rule of three: >-
+    Nếu một sự kiện chưa xảy ra lần nào trong $N$ phép thử độc lập, thì khoảng $3/N$ là cận trên 95% cho xác suất của nó.
+  Bayes' rule: >-
+    $P(A \mid B) = P(B \mid A)\,P(A)/P(B)$. Định lý này chuyển xác suất của bằng chứng khi biết nguyên nhân
+    thành xác suất của nguyên nhân khi biết bằng chứng.
+  Total variation distance: >-
+    Một nửa tổng các $|p_k - q_k|$ trên mọi kết quả, tức là độ chênh lớn nhất giữa xác suất mà hai phân bố
+    gán cho cùng một sự kiện.
+  Reversible gate: >-
+    Cổng mà đầu ra xác định duy nhất đầu vào, nên nó chỉ hoán vị các chuỗi bit. NOT, CNOT, Toffoli và Fredkin đều khả nghịch.
+  Landauer's bound: >-
+    Xoá một bit thông tin toả ra môi trường một lượng nhiệt ít nhất là $k_B T \ln 2$.
+  Toffoli gate: >-
+    Cổng NOT có hai điều khiển: lật bit thứ ba khi hai bit đầu đều bằng 1. Có thêm bit phụ,
+    nó dựng được mọi phép tính khả nghịch.
+  Ancilla: >-
+    Qubit hoặc bit thêm vào để làm chỗ tính toán trung gian, thường được chuẩn bị ở 0 và trả về 0 khi kết thúc.
+  Uncomputation: >-
+    Chạy ngược một phép tính sau khi đã chép kết quả ra, để các bit trung gian trở về 0 và không còn tương quan với kết quả.
+  Bit oracle: >-
+    Dạng khả nghịch $\ket{x}\ket{y} \mapsto \ket{x}\ket{y \oplus f(x)}$ của một hàm $f$.
+  Phase kickback: >-
+    Khi một cổng có điều khiển tác động lên qubit đích đang ở một trạng thái riêng của nó, trị riêng hiện ra
+    thành một pha trên qubit điều khiển. Oracle pha và ước lượng pha đều dựa vào hiện tượng này.
+
+  # ---------- Phần 1: qubit và mạch ----------
+  Qubit: >-
+    Hệ lượng tử hai mức, có trạng thái $\alpha\ket{0} + \beta\ket{1}$ với các số phức $\alpha, \beta$ thoả $|\alpha|^2 + |\beta|^2 = 1$.
+  Amplitude: >-
+    Số phức gắn với mỗi kết quả trong một trạng thái. Xác suất của kết quả đó là bình phương độ lớn của biên độ.
+  Superposition: >-
+    Trạng thái viết được thành tổng có trọng số của các trạng thái cơ sở, chẳng hạn $\ket{+} = (\ket{0} + \ket{1})/\sqrt2$.
+    Một trạng thái có phải là chồng chập hay không phụ thuộc vào cơ sở: bản thân $\ket{+}$ là một trạng thái của cơ sở $X$.
+  Mach–Zehnder interferometer: >-
+    Hai bộ tách chùm với hai đường đi ở giữa. Khi hai đường dài bằng nhau, mọi photon đều ra cùng một cổng,
+    điều mà một photon chọn ngẫu nhiên một đường sẽ không làm được.
+  Bloch sphere: >-
+    Cách biểu diễn trạng thái qubit $\cos\frac\theta2\ket{0} + e^{i\varphi}\sin\frac\theta2\ket{1}$ thành điểm có góc cực $\theta$
+    và góc phương vị $\varphi$ trên mặt cầu đơn vị, với $\ket{0}$ ở cực bắc và $\ket{1}$ ở cực nam.
+  Measurement in a basis: >-
+    Chọn một cơ sở trực chuẩn $\{\ket{k}\}$: kết quả $k$ xuất hiện với xác suất $|\langle k|\psi\rangle|^2$,
+    và sau phép đo qubit ở trạng thái $\ket{k}$.
+  Computational basis: >-
+    Cơ sở $\ket{0}, \ket{1}$ cùng các tích tensor của nó, là cơ sở mà phần cứng đo theo mặc định.
+  X basis: >-
+    Các trạng thái $\ket{\pm} = (\ket{0} \pm \ket{1})/\sqrt2$, là trạng thái riêng của $X$. Đo theo cơ sở này
+    tương đương với tác động $H$ rồi đo theo cơ sở tính toán.
+  State tomography: >-
+    Tái dựng một trạng thái từ thống kê đo theo nhiều cơ sở. Với một qubit, giá trị trung bình của $X$, $Y$ và $Z$
+    cho toàn bộ vectơ Bloch.
+  Stern–Gerlach experiment: >-
+    Thí nghiệm năm 1922, trong đó một chùm nguyên tử bạc đi qua từ trường không đều tách thành hai chùm riêng biệt.
+    Về sau người ta hiểu đó là phép đo spin của electron.
+  Pauli matrices: >-
+    Cổng lật bit $X$, cổng lật pha $Z$ và $Y = iXZ$. Mỗi ma trận vừa Hermite vừa unita, bình phương lên bằng $I$,
+    và hai ma trận khác nhau bất kỳ thì phản giao hoán.
+  Hadamard gate: >-
+    $H = \frac{1}{\sqrt2}\begin{pmatrix}1 & 1\\ 1 & -1\end{pmatrix}$. Nó hoán đổi cơ sở $Z$ và cơ sở $X$,
+    đưa $\ket{0}$ thành $\ket{+}$ và $\ket{1}$ thành $\ket{-}$.
+  S and T gates: >-
+    $S = \mathrm{diag}(1, i)$ và $T = \mathrm{diag}(1, e^{i\pi/4})$, tức các phép quay 90° và 45° quanh trục $z$.
+    $T^2 = S$ và $S^2 = Z$.
+  Rotation gates: >-
+    $R_x(\theta)$, $R_y(\theta)$ và $R_z(\theta)$, quay vectơ Bloch một góc $\theta$ quanh một trục.
+    Tổng quát, $R_P(\theta) = e^{-i\theta P/2}$ với $P$ là một ma trận Pauli.
+  ZYZ decomposition: >-
+    Mọi cổng một qubit đều bằng $e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)$ với các góc thích hợp:
+    một phép quay mặt cầu Bloch, sai khác một pha toàn cục.
+  Virtual Z gate: >-
+    Phép quay $Z$ thực hiện bằng phần mềm, bằng cách dịch pha mọi xung về sau trên qubit đó. Nó không tốn thời gian và không thêm lỗi.
+  CNOT gate: >-
+    Cổng NOT có điều khiển, $\ket{a}\ket{b} \mapsto \ket{a}\ket{b \oplus a}$: lật qubit đích khi qubit điều khiển bằng 1.
+  CZ gate: >-
+    Cổng Z có điều khiển, nhân $\ket{11}$ với $-1$ và giữ nguyên các trạng thái cơ sở còn lại. Nó đối xử với hai qubit như nhau,
+    và CNOT chính là CZ kẹp giữa hai cổng Hadamard trên qubit đích.
+  SWAP gate: >-
+    Cổng hoán đổi trạng thái của hai qubit. Ba cổng CNOT ghép lại thành một cổng SWAP.
+  Controlled gate: >-
+    Cổng tác động $U$ lên qubit đích khi qubit điều khiển ở $\ket{1}$ và không làm gì khi nó ở $\ket{0}$;
+    với chồng chập, cổng tác động lên từng số hạng.
+  Entanglement: >-
+    Trạng thái thuần của nhiều hệ được gọi là rối khi nó không phải trạng thái tích. Với trạng thái hỗn hợp, xem mục trạng thái tách được.
+  Bell states: >-
+    Bốn trạng thái hai qubit $(\ket{00} \pm \ket{11})/\sqrt2$ và $(\ket{01} \pm \ket{10})/\sqrt2$, ký hiệu $\ket{\Phi^\pm}$ và $\ket{\Psi^\pm}$.
+    Chúng rối cực đại và lập thành một cơ sở trực chuẩn, gọi là cơ sở Bell.
+  Singlet: >-
+    $\ket{\Psi^-} = (\ket{01} - \ket{10})/\sqrt2$, trạng thái Bell mà hai nửa luôn cho kết quả ngược nhau
+    khi đo dọc cùng một trục, bất kể trục nào.
+  GHZ state: >-
+    $(\ket{0\cdots0} + \ket{1\cdots1})/\sqrt2$ trên $n$ qubit, đặt theo tên Greenberger, Horne và Zeilinger.
+  No-signalling: >-
+    Không thao tác nào trên một nửa của cặp rối làm thay đổi thống kê của riêng nửa kia,
+    nên chỉ riêng rối lượng tử không thể mang theo thông điệp.
+  No-cloning theorem: >-
+    Không quá trình vật lý nào sao chép được một trạng thái lượng tử chưa biết: không có phép unita nào
+    đưa $\ket{\psi}\ket{0}$ thành $\ket{\psi}\ket{\psi}$ với mọi $\ket{\psi}$.
+  Teleportation: >-
+    Chuyển một trạng thái qubit chưa biết bằng một cặp Bell dùng chung và hai bit cổ điển.
+    Phép đo Bell phá huỷ bản gốc, nên không có bản sao nào được tạo ra.
+  Superdense coding: >-
+    Gửi hai bit cổ điển bằng cách truyền một qubit, nhờ một cặp Bell đã chia sẻ từ trước.
+  Bell measurement: >-
+    Phép đo theo cơ sở Bell. Trong mạch, đó là một cổng CNOT và một cổng Hadamard, rồi đo theo cơ sở tính toán.
+  Bell's theorem: >-
+    Không mô hình biến ẩn định xứ nào tái tạo được mọi tiên đoán của cơ học lượng tử cho các hệ rối.
+  Local hidden variables: >-
+    Những mô hình trong đó mọi kết quả đo đã được định sẵn bởi dữ liệu dùng chung và chỉ phụ thuộc vào thiết lập đo tại chỗ.
+  CHSH game: >-
+    Một phép thử định lý Bell với hai người chơi. Mọi chiến lược biến ẩn định xứ thắng với xác suất không quá 75%;
+    đo trên một cặp Bell thắng với xác suất $\cos^2(\pi/8) \approx 85.4\%$.
+  Tsirelson bound: >-
+    $2\sqrt2$, giá trị lớn nhất mà cơ học lượng tử cho phép đối với tổ hợp tương quan CHSH, so với 2 cho biến ẩn định xứ.
+  Loophole-free Bell test: >-
+    Thí nghiệm Bell bịt kín cả kẽ hở định xứ lẫn kẽ hở phát hiện trong cùng một lần chạy.
+    Thí nghiệm đầu tiên như vậy được công bố từ Delft năm 2015.
+  Universal gate set: >-
+    Bộ cổng mà mạch dựng từ nó xấp xỉ được mọi phép unita với độ chính xác tuỳ ý. Các cổng một qubit cùng CNOT là phổ dụng,
+    và $H$, $T$ cùng CNOT cũng vậy.
+  Clifford+T: >-
+    Bộ cổng $H$, $S$, CNOT và $T$: phổ dụng, và là mục tiêu thường gặp của các máy chịu lỗi.
+  Solovay–Kitaev theorem: >-
+    Với một bộ cổng một qubit phổ dụng chứa cả nghịch đảo của từng cổng, mọi cổng một qubit đều xấp xỉ được trong sai số $\varepsilon$
+    bằng $O(\log^c(1/\varepsilon))$ cổng; trong thuật toán Dawson–Nielsen, $c \approx 3.97$.
+  T-count: >-
+    Số cổng $T$ trong một mạch. Trên máy chịu lỗi, đây là chi phí chính, vì mỗi cổng $T$ tiêu tốn một trạng thái ma thuật.
+  Mid-circuit measurement: >-
+    Đo một số qubit trong khi mạch vẫn đang chạy trên các qubit còn lại.
+  Feed-forward: >-
+    Dùng kết quả của một phép đo giữa mạch để chọn các cổng tiếp theo ngay trong cùng lần chạy, trong lúc các qubit khác chờ.
+  Deferred measurement principle: >-
+    Một phép đo mà kết quả chỉ dùng để điều khiển các cổng về sau có thể dời xuống cuối mạch,
+    khi thay các điều khiển cổ điển bằng cổng có điều khiển lượng tử.
+  State injection: >-
+    Thực hiện một cổng bằng cách tiêu thụ một trạng thái đã chuẩn bị sẵn. Cổng $T$ dùng trạng thái $T\ket{+}$, một CNOT,
+    một phép đo và một phép hiệu chỉnh Clifford chọn theo kết quả đo.
+  Pauli frame: >-
+    Một bản ghi, giữ trong phần mềm, về các phép hiệu chỉnh Pauli còn nợ. Chúng được áp dụng bằng cách diễn giải lại
+    các kết quả đo về sau, không cần cổng nào.
+  State-vector simulation: >-
+    Lưu cả $2^n$ biên độ của một trạng thái $n$ qubit và cập nhật chúng qua từng cổng. Với 16 byte mỗi biên độ,
+    30 qubit cần 16 GiB.
+  Gottesman–Knill theorem: >-
+    Các mạch gồm cổng Clifford tác động lên trạng thái ổn định, kèm phép đo Pauli, mô phỏng được hiệu quả trên máy tính cổ điển.
+  Tensor network: >-
+    Một trạng thái hoặc mạch được lưu thành nhiều tensor nhỏ nối với nhau qua các chỉ số chung.
+    Chi phí của nó tăng theo mức độ rối qua các nhát cắt.
+
+  # ---------- Phần 2: thuật toán ----------
+  Oracle: >-
+    Một hộp đen tính một hàm cho thuật toán. Độ phức tạp truy vấn đếm xem nó được gọi bao nhiêu lần.
+  Phase oracle: >-
+    $\ket{x} \mapsto (-1)^{f(x)}\ket{x}$. Một oracle bit trở thành oracle pha khi qubit đích của nó ở $\ket{-}$.
+  Query complexity: >-
+    Số lần gọi oracle mà một thuật toán cần. Nhiều kết quả tăng tốc lượng tử được chứng minh theo thước đo này.
+  Deutsch–Jozsa algorithm: >-
+    Với một hàm trên $n$ bit, biết trước là hằng hoặc cân bằng, thuật toán quyết định bằng một truy vấn duy nhất
+    xem hàm có phải hằng không. Một thuật toán cổ điển tất định có thể cần tới $2^{n-1} + 1$ truy vấn.
+  Bernstein–Vazirani algorithm: >-
+    Tìm chuỗi ẩn $s$ từ oracle của $f(x) = s \cdot x \bmod 2$ chỉ với một truy vấn, trong khi thuật toán cổ điển cần $n$ truy vấn.
+  Simon's algorithm: >-
+    Tìm chuỗi ẩn $s$ thoả $f(x) = f(x \oplus s)$ với khoảng $n$ truy vấn, trong khi thuật toán cổ điển cần khoảng $2^{n/2}$.
+  Hidden subgroup problem: >-
+    Tìm một nhóm con $H$ của nhóm $G$ từ một hàm không đổi trên mỗi lớp kề của $H$ và khác nhau trên các lớp kề khác nhau.
+    Thuật toán Simon và thuật toán Shor giải các trường hợp nhóm giao hoán.
+  Quantum Fourier transform: >-
+    $\ket{j} \mapsto N^{-1/2}\sum_k e^{2\pi ijk/N}\ket{k}$ trên $N = 2^n$ trạng thái cơ sở, dựng từ $O(n^2)$ cổng.
+  Phase estimation: >-
+    Cho các luỹ thừa có điều khiển của $U$ và một trạng thái riêng có trị riêng $e^{2\pi i\varphi}$, thuật toán ước lượng $\varphi$
+    tới $t$ bit, dùng $t$ qubit đếm và một phép QFT ngược.
+  Heisenberg scaling: >-
+    Sai số giảm theo $1/T$, với $T$ là tổng số lần dùng $U$, so với $1/\sqrt{T}$ khi lặp lại các mẫu độc lập.
+  Hadamard test: >-
+    Một mạch có một qubit điều khiển, mà thống kê đo của nó cho ra $\mathrm{Re}\,\langle\psi|U|\psi\rangle$.
+  Order: >-
+    Số $r > 0$ nhỏ nhất thoả $a^r \equiv 1 \pmod N$.
+  Shor's algorithm: >-
+    Phân tích $N$ ra thừa số trong thời gian đa thức, bằng cách tìm cấp của một số $a$ ngẫu nhiên theo modulo $N$
+    nhờ ước lượng pha và liên phân số.
+  Continued fractions: >-
+    Khai triển giúp khôi phục phân số $s/r$, và từ đó là cấp $r$, từ pha đo được trong thuật toán Shor.
+  Modular exponentiation: >-
+    Tính $a^x \bmod N$. Đây là phần số học cốt lõi của thuật toán Shor và chiếm phần lớn số cổng của nó.
+  Grover's algorithm: >-
+    Tìm một phần tử được đánh dấu trong $N$ phần tử với khoảng $\frac{\pi}{4}\sqrt{N}$ lần gọi oracle.
+  Diffusion operator: >-
+    Phép phản xạ của Grover qua chồng chập đều $\ket{s}$, tức toán tử $2\ket{s}\bra{s} - I$.
+  Amplitude amplification: >-
+    Dạng tổng quát của vòng lặp Grover, nâng xác suất thành công $p$ lên gần 1 với khoảng $1/\sqrt{p}$ lần lặp.
+  Amplitude estimation: >-
+    Ước lượng một xác suất thành công tới độ chính xác $\varepsilon$ với $O(1/\varepsilon)$ lần dùng mạch,
+    so với $O(1/\varepsilon^2)$ mẫu theo cách cổ điển.
+  Optimality of Grover search: >-
+    Mọi thuật toán lượng tử đều cần $\Omega(\sqrt{N})$ truy vấn để tìm một phần tử được đánh dấu trong $N$ phần tử,
+    nên không thể làm tốt hơn thuật toán Grover.
+  Hamiltonian: >-
+    Toán tử Hermite $H$ biểu diễn năng lượng của một hệ. Nó sinh ra tiến hoá theo thời gian $e^{-iHt}$.
+  Hamiltonian simulation: >-
+    Dựng một mạch xấp xỉ $e^{-iHt}$ tới một độ chính xác cho trước.
+  Trotter formula: >-
+    $e^{-i(A+B)t} \approx \left(e^{-iAt/r}e^{-iBt/r}\right)^r$. Sai số của công thức tích bậc một này giảm như $t^2/r$
+    nhân với độ lớn của $[A, B]$.
+  No fast-forwarding: >-
+    Nói chung, mô phỏng một Hamiltonian trong thời gian $t$ cần số cổng tăng ít nhất tuyến tính theo $t$.
+  Variational principle: >-
+    $\langle\psi|H|\psi\rangle \ge E_0$ với mọi $\ket{\psi}$ đã chuẩn hoá, trong đó $E_0$ là năng lượng trạng thái cơ bản của $H$.
+  Variational quantum eigensolver (VQE): >-
+    Một vòng lặp trong đó bộ tối ưu cổ điển điều chỉnh một mạch có tham số để hạ năng lượng đo được $\langle H\rangle$.
+  Ansatz: >-
+    Họ các mạch có tham số mà một thuật toán biến phân tìm kiếm trong đó.
+  Parameter-shift rule: >-
+    Với cổng $e^{-i\theta P/2}$ trong đó $P$ là một ma trận Pauli, đạo hàm của một giá trị kỳ vọng bằng một nửa hiệu
+    giữa giá trị của nó tại $\theta + \pi/2$ và tại $\theta - \pi/2$.
+  QAOA: >-
+    Thuật toán tối ưu xấp xỉ lượng tử: $p$ lớp xen kẽ giữa pha chi phí $e^{-i\gamma C}$ và toán tử trộn $e^{-i\beta B}$,
+    với các góc được điều chỉnh bằng máy tính cổ điển.
+  MaxCut: >-
+    Chia các đỉnh của một đồ thị thành hai nhóm sao cho số cạnh nối giữa hai nhóm là lớn nhất. Đây là bài toán thử chuẩn của QAOA.
+  Barren plateau: >-
+    Một vùng tham số trong đó gradient của mạch biến phân nhỏ theo hàm mũ của số qubit, khiến việc huấn luyện bị đình trệ.
+  Quantum linear systems problem: >-
+    Chuẩn bị một trạng thái tỉ lệ với $A^{-1}\ket{b}$. Thuật toán HHL làm việc này trong thời gian đa thức theo logarit của số chiều,
+    với điều kiện $A$ thưa và có số điều kiện tốt, $\ket{b}$ chuẩn bị được với chi phí thấp, và ta chỉ cần đọc ra một vài tính chất của nghiệm.
+  Condition number: >-
+    $\kappa$, tỉ số giữa giá trị kỳ dị lớn nhất và nhỏ nhất của một ma trận. Chi phí của các bộ giải hệ tuyến tính lượng tử tăng theo nó.
+  QRAM: >-
+    Bộ nhớ truy cập ngẫu nhiên lượng tử: một thiết bị được đề xuất, nhận một chồng chập các địa chỉ và trả về chồng chập tương ứng
+    của các giá trị đã lưu. Nhiều kết quả tăng tốc trong học máy lượng tử giả định có sẵn thiết bị này.
+  Block encoding: >-
+    Đặt ma trận $A/\alpha$ vào khối góc trên bên trái của một ma trận unita lớn hơn. Đây là dạng đầu vào cho qubit hoá
+    và cho phép biến đổi giá trị kỳ dị lượng tử.
+  Quantum walk: >-
+    Phiên bản lượng tử của bước ngẫu nhiên, được điều khiển bởi một qubit "đồng xu" trong thời gian rời rạc, hoặc bởi Hamiltonian
+    của đồ thị trong thời gian liên tục. Trên một đường thẳng, nó lan ra tỉ lệ với số bước, trong khi bước ngẫu nhiên cổ điển chỉ lan theo căn bậc hai.
+  Glued trees: >-
+    Một đồ thị mà trên đó bước ngẫu nhiên lượng tử thời gian liên tục đi từ gốc này sang gốc kia nhanh hơn theo hàm mũ
+    so với bất kỳ thuật toán cổ điển nào.
+  Resource estimation: >-
+    Đếm số qubit logic, số cổng, số qubit vật lý và thời gian chạy mà một thuật toán cần trên một kiến trúc chịu lỗi cụ thể.
+  Logical qubit: >-
+    Qubit được mã hoá trong nhiều qubit vật lý bằng một mã sửa lỗi. Qubit vật lý là một qubit của chính phần cứng.
+
+  # ---------- Phần 3: thông tin lượng tử ----------
+  Density matrix: >-
+    $\rho = \sum_k p_k\ket{\psi_k}\bra{\psi_k}$: một ma trận dương có vết bằng 1. Nó mô tả một trạng thái có bất định cổ điển,
+    hoặc một phần của một hệ lớn hơn.
+  Pure and mixed states: >-
+    Trạng thái là thuần khi $\rho = \ket{\psi}\bra{\psi}$, ngược lại là hỗn hợp. Độ thuần $\mathrm{Tr}\,\rho^2$ bằng 1 khi và chỉ khi trạng thái là thuần.
+  Maximally mixed state: >-
+    $I/d$, trạng thái ứng với việc hoàn toàn không biết gì về một hệ $d$ mức.
+  Bloch ball: >-
+    Khối cầu đặc gồm các ma trận mật độ của qubit $\frac12(I + \vec r\cdot\vec\sigma)$ với $|\vec r| \le 1$.
+    Trạng thái thuần nằm trên mặt cầu, trạng thái hỗn hợp nằm bên trong.
+  Partial trace: >-
+    $\mathrm{Tr}_B$, phép toán cho ra trạng thái của riêng hệ $A$ từ một trạng thái của $AB$. Kết quả là ma trận mật độ rút gọn.
+  Schmidt decomposition: >-
+    Mọi trạng thái thuần của hai hệ đều viết được dưới dạng $\sum_k \sqrt{\lambda_k}\,\ket{a_k}\ket{b_k}$ với các tập trực chuẩn
+    $\{\ket{a_k}\}$ và $\{\ket{b_k}\}$. Số số hạng khác không được gọi là hạng Schmidt.
+  Purification: >-
+    Một trạng thái thuần của hệ lớn hơn mà vết riêng phần của nó là một trạng thái hỗn hợp cho trước. Mọi trạng thái hỗn hợp đều có phép thuần hoá.
+  Quantum channel: >-
+    Một ánh xạ tuyến tính hoàn toàn dương và bảo toàn vết: dạng tổng quát nhất của một biến đổi vật lý lên trạng thái, kể cả nhiễu.
+  Kraus operators: >-
+    Các ma trận $K_i$ thoả $\sum_i K_i^\dagger K_i = I$, dùng để viết một kênh dưới dạng $\rho \mapsto \sum_i K_i\rho K_i^\dagger$.
+  Stinespring dilation: >-
+    Mọi kênh đều là một phép unita trên hệ và một môi trường, rồi bỏ môi trường đi.
+  Choi matrix: >-
+    Kết quả khi tác động một kênh lên một nửa của trạng thái rối cực đại. Một ánh xạ tuyến tính là hoàn toàn dương
+    khi và chỉ khi ma trận Choi của nó dương.
+  Depolarizing channel: >-
+    Với xác suất $p$, trạng thái bị thay bằng trạng thái hỗn hợp cực đại; ngược lại nó được giữ nguyên.
+  Amplitude damping: >-
+    Kênh mô tả mất năng lượng, đưa $\ket{1}$ về $\ket{0}$ với xác suất $\gamma$.
+  Dephasing: >-
+    Nhiễu làm co các phần tử ngoài đường chéo của $\rho$ trong cơ sở tính toán và giữ nguyên các phần tử trên đường chéo.
+  Decoherence: >-
+    Sự mất đi các quan hệ pha của một trạng thái khi hệ trở nên rối với môi trường.
+  T1 and T2: >-
+    $T_1$ là thời gian hồi phục năng lượng, trong đó qubit ở trạng thái kích thích phân rã dần về $\ket{0}$.
+    $T_2$ là thời gian kết hợp, trong đó các chồng chập mất pha. Luôn có $T_2 \le 2T_1$.
+  Spin echo: >-
+    Một xung $\pi$ đặt giữa khoảng thời gian chờ. Nó đảo ngược pha tích luỹ từ nhiễu chậm, để đến cuối khoảng chờ phần pha đó tự triệt tiêu.
+  Dynamical decoupling: >-
+    Các chuỗi xung trong thời gian chờ giúp lấy trung bình loại bỏ nhiễu chậm, mở rộng ý tưởng của tiếng vọng spin.
+  Ramsey experiment: >-
+    Hai xung $\pi/2$ cách nhau một khoảng chờ. Các vân giao thoa đo được độ lệch tần số và thời gian khử pha $T_2^*$.
+  Pauli twirling: >-
+    Lấy trung bình một quá trình nhiễu qua các cổng Pauli ngẫu nhiên đặt trước nó và được hoàn tác sau nó,
+    biến nhiễu thành một kênh Pauli có cùng độ trung thực quá trình.
+  Trace distance: >-
+    $D(\rho, \sigma) = \frac12\mathrm{Tr}\,|\rho - \sigma|$. Khi phải nhận ra một trong hai trạng thái có khả năng như nhau,
+    phép đo tốt nhất thành công với xác suất $\frac12 + \frac12 D$.
+  Fidelity: >-
+    $F(\rho, \sigma) = \big(\mathrm{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho}\big)^2$, bằng $|\langle\psi|\varphi\rangle|^2$ với hai trạng thái thuần
+    và bằng 1 với hai trạng thái giống hệt nhau. Khoá học dùng dạng bình phương này.
+  Uhlmann's theorem: >-
+    Độ trung thực của hai trạng thái hỗn hợp bằng bình phương độ chồng lấn lớn nhất giữa các phép thuần hoá của chúng.
+  Fuchs–van de Graaf inequalities: >-
+    $1 - \sqrt{F} \le D \le \sqrt{1 - F}$, liên hệ giữa khoảng cách vết và độ trung thực.
+  Contractivity: >-
+    Không kênh nào làm tăng khoảng cách vết giữa hai trạng thái. Xử lý chỉ có thể khiến các trạng thái khó phân biệt hơn.
+  Von Neumann entropy: >-
+    $S(\rho) = -\mathrm{Tr}\,\rho\log_2\rho$, tức entropy Shannon của các trị riêng của $\rho$. Nó bằng 0 với trạng thái thuần
+    và bằng $\log_2 d$ với trạng thái hỗn hợp cực đại.
+  Entanglement entropy: >-
+    Entropy von Neumann của một nửa trong trạng thái thuần của hai hệ, thước đo chuẩn cho độ rối giữa chúng.
+  Schumacher compression: >-
+    Một nguồn phát ra các bản sao của $\rho$ có thể được nén xuống $S(\rho)$ qubit cho mỗi bản sao, và không thể nén hơn.
+  Quantum mutual information: >-
+    $I(A{:}B) = S(A) + S(B) - S(AB)$, tổng tương quan giữa hai hệ.
+  Conditional entropy: >-
+    $S(A|B) = S(AB) - S(B)$. Nó có thể âm, và điều đó chỉ xảy ra với trạng thái rối.
+  Strong subadditivity: >-
+    $S(ABC) + S(B) \le S(AB) + S(BC)$ với ba hệ bất kỳ.
+  Holevo bound: >-
+    Lượng thông tin mà một phép đo trích ra được về $x$ từ các trạng thái $\rho_x$ được gửi với xác suất $p_x$
+    không vượt quá $\chi = S\big(\sum_x p_x\rho_x\big) - \sum_x p_xS(\rho_x)$. Do đó $n$ qubit mang được nhiều nhất $n$ bit cổ điển.
+  Holevo–Schumacher–Westmoreland theorem: >-
+    Với đầu vào là trạng thái tích, dung lượng cổ điển của một kênh bằng đại lượng Holevo lớn nhất của các đầu ra của nó.
+  POVM: >-
+    Phép đo tổng quát cho bởi các ma trận dương $E_k$ thoả $\sum_k E_k = I$; kết quả $k$ có xác suất $\mathrm{Tr}(E_k\rho)$.
+  Naimark dilation: >-
+    Mọi POVM đều thực hiện được dưới dạng một phép đo xạ ảnh trên hệ cùng với một qubit phụ.
+  Helstrom measurement: >-
+    Phép đo phân biệt hai trạng thái đã biết với xác suất sai trung bình nhỏ nhất.
+  Unambiguous state discrimination: >-
+    Nhận ra trạng thái nào trong hai trạng thái đã được gửi mà không bao giờ nhầm, đổi lại đôi khi phải trả lời "không biết".
+    Với hai trạng thái thuần có khả năng như nhau, xác suất thành công tốt nhất là $1 - |\langle\psi|\varphi\rangle|$.
+  Separable state: >-
+    Trạng thái của hai hệ là hỗn hợp của các trạng thái tích, $\sum_k p_k\,\rho_k^A\otimes\rho_k^B$.
+    Trạng thái không tách được thì là trạng thái rối.
+  PPT criterion: >-
+    Nếu chuyển vị riêng phần của một trạng thái hai hệ có trị riêng âm, thì trạng thái đó rối. Với hai qubit,
+    và với một qubit cùng một qutrit, điều ngược lại cũng đúng.
+  Concurrence and negativity: >-
+    Hai thước đo độ rối. Độ đồng quy đi từ 0 với trạng thái hai qubit tách được đến 1 với trạng thái Bell;
+    độ âm được dựng từ các trị riêng âm của chuyển vị riêng phần.
+  Werner state: >-
+    Hỗn hợp $p\ket{\Psi^-}\bra{\Psi^-} + (1-p)\,I/4$ của một trạng thái singlet và nhiễu trắng. Nó rối khi và chỉ khi $p > 1/3$.
+  Entanglement witness: >-
+    Một đại lượng quan sát được có giá trị kỳ vọng không âm trên mọi trạng thái tách được, nên một giá trị âm chứng minh có rối.
+  LOCC: >-
+    Thao tác cục bộ và liên lạc cổ điển, tức mọi điều hai bên ở xa nhau làm được mà không gửi hệ lượng tử cho nhau.
+    LOCC không tạo ra được rối lượng tử.
+  Entanglement distillation: >-
+    Biến nhiều cặp rối có nhiễu thành ít cặp hơn nhưng tinh khiết hơn, chỉ dùng LOCC.
+
+  # ---------- Phần 4: sửa lỗi và chịu lỗi ----------
+  Quantum error correction: >-
+    Bảo vệ thông tin lượng tử bằng cách trải nó ra trên nhiều qubit và đo những phép kiểm tra làm lộ lỗi mà không làm lộ dữ liệu.
+  Repetition code: >-
+    Mã hoá một bit thành $n$ bản sao và giải mã bằng bỏ phiếu đa số. Với $n$ lẻ, mã sửa được tối đa $(n-1)/2$ lần lật bit.
+  Logical error: >-
+    Lỗi còn sót lại trên thông tin đã mã hoá sau khi sửa. Mục tiêu của một mã là đẩy tỉ lệ lỗi này xuống.
+  Code space: >-
+    Không gian con sinh bởi các trạng thái logic của một mã, chẳng hạn $\ket{000}$ và $\ket{111}$ với mã lật bit ba qubit.
+  Bit-flip and phase-flip codes: >-
+    Các mã ba qubit có trạng thái logic $\ket{000}, \ket{111}$ và $\ket{{+}{+}{+}}, \ket{{-}{-}{-}}$.
+    Mỗi mã sửa được một lỗi $X$ hoặc một lỗi $Z$.
+  Syndrome: >-
+    Kết quả của các phép kiểm tra trong một mã. Chúng cho biết vị trí lỗi mà không tiết lộ gì về trạng thái đã mã hoá.
+  Parity check: >-
+    Phép đo tích của $Z$ (hoặc của $X$) trên nhiều qubit. Nó cho biết số qubit bị lật trong nhóm đó là chẵn hay lẻ.
+  Discretization of errors: >-
+    Đo hội chứng chiếu một lỗi liên tục về một trong vài lỗi Pauli, nên mã nào sửa được các lỗi Pauli đó
+    thì sửa được mọi lỗi tổ hợp từ chúng.
+  Shor's code: >-
+    Mã chín qubit lồng ba mã lật bit vào trong một mã lật pha. Nó sửa được mọi lỗi trên một qubit.
+  Concatenated code: >-
+    Mã mà mỗi qubit vật lý của nó lại được mã hoá bằng một mã khác. Lặp lại bước này đẩy tỉ lệ lỗi logic giảm dần qua từng tầng.
+  Degenerate code: >-
+    Mã trong đó các lỗi khác nhau tác động giống nhau lên không gian mã, nên không cần phân biệt chúng.
+  Code distance: >-
+    Số qubit nhỏ nhất mà một lỗi không bị phát hiện phải chạm tới để thay đổi trạng thái logic.
+    Mã có khoảng cách $d$ sửa được tối đa $\lfloor (d-1)/2\rfloor$ lỗi.
+  Pauli group: >-
+    Mọi tích tensor của $I, X, Y, Z$ trên $n$ qubit, kèm các pha chung $\pm1$ và $\pm i$.
+  Stabilizer code: >-
+    Không gian riêng chung ứng với trị riêng $+1$ của một nhóm các toán tử Pauli giao hoán với nhau và không chứa $-I$.
+    Với $n - k$ phần tử sinh độc lập, mã này mã hoá $k$ qubit trong $n$ qubit.
+  Logical operator: >-
+    Một toán tử Pauli giao hoán với mọi stabilizer nhưng không phải là stabilizer, nên nó thay đổi trạng thái đã mã hoá mà không bị phát hiện.
+  Five-qubit code: >-
+    Mã $[[5,1,3]]$, mã nhỏ nhất sửa được một lỗi bất kỳ trên một qubit bất kỳ.
+  Quantum Hamming bound: >-
+    Một mã không suy biến trên $n$ qubit sửa được mọi lỗi đơn cần thoả $2^{n-k} \ge 1 + 3n$. Với $k = 1$, ta được $n \ge 5$.
+  Hamming code: >-
+    Mã cổ điển $[7,4,3]$, mà các phép kiểm tra chẵn lẻ đọc ra luôn vị trí của bit bị lật dưới dạng nhị phân.
+  Dual code: >-
+    Tập các chuỗi bit có tích trong modulo 2 với mọi từ mã của một mã tuyến tính đều bằng 0.
+  CSS code: >-
+    Mã stabilizer dựng từ hai mã tuyến tính cổ điển, một mã cho các phép kiểm tra $X$ và một mã cho các phép kiểm tra $Z$.
+    Tên mã lấy từ Calderbank, Shor và Steane.
+  Steane code: >-
+    Mã CSS $[[7,1,3]]$ dựng từ mã Hamming. Mọi cổng Clifford đều thực hiện được theo kiểu ngang trên mã này.
+  Transversal gate: >-
+    Cổng logic dựng từ các cổng mà mỗi cổng chạm tối đa một qubit trong mỗi khối mã, nên một lỗi đơn không lan được bên trong một khối.
+  Clifford group: >-
+    Các phép unita biến toán tử Pauli thành toán tử Pauli qua phép liên hợp. Nhóm này sinh bởi $H$, $S$ và CNOT.
+  Stabilizer state: >-
+    Trạng thái được giữ cố định bởi $n$ toán tử Pauli độc lập, giao hoán với nhau, trên $n$ qubit. Đó chính là những trạng thái
+    mà mạch Clifford tạo ra từ $\ket{0\cdots0}$.
+  Tableau: >-
+    Bảng ghi mạch Clifford đưa mỗi $X_j$ và $Z_j$ tới đâu. Các trình mô phỏng stabilizer cập nhật bảng này qua từng cổng.
+  Heisenberg picture: >-
+    Theo dõi các toán tử thay đổi thế nào qua mạch, trong khi giữ trạng thái cố định.
+  Toric code: >-
+    Mã stabilizer của Kitaev, với qubit nằm trên các cạnh của một lưới vuông cuộn trên mặt xuyến, kiểm tra $X$ trên các hình sao
+    và kiểm tra $Z$ trên các ô vuông. Nó mã hoá hai qubit logic.
+  Surface code: >-
+    Phiên bản phẳng của mã toric. Mã bề mặt xoay có khoảng cách $d$ là mã $[[d^2, 1, d]]$ và dùng $2d^2 - 1$ qubit vật lý,
+    tính cả các qubit đo.
+  Anyon: >-
+    Một kích thích giống hạt trong không gian hai chiều, mà phép hoán đổi có thể làm trạng thái thay đổi nhiều hơn một dấu.
+    Các khuyết tật của mã toric hành xử như anyon.
+  Detection event: >-
+    Sự thay đổi kết quả của một phép kiểm tra từ vòng đo này sang vòng đo sau. Các sự kiện phát hiện là đầu vào của bộ giải mã.
+  Decoder: >-
+    Thuật toán cổ điển biến các sự kiện phát hiện thành một phép hiệu chỉnh.
+  Minimum-weight perfect matching: >-
+    Bộ giải mã ghép các sự kiện phát hiện thành từng cặp sao cho tổng trọng số của các lỗi suy ra là nhỏ nhất.
+    Bài toán được giải bằng thuật toán blossom của Edmonds.
+  Union-find decoder: >-
+    Bộ giải mã mở rộng các cụm quanh sự kiện phát hiện cho tới khi mỗi cụm có thể được trung hoà, trong thời gian gần tuyến tính.
+  BP+OSD: >-
+    Lan truyền niềm tin (belief propagation) rồi giải mã thống kê có thứ tự (ordered-statistics decoding),
+    một bộ giải mã phổ biến cho mã qLDPC.
+  Real-time decoding: >-
+    Giải mã đủ nhanh để theo kịp dòng dữ liệu hội chứng và chọn kịp các cổng điều khiển tiến.
+  Backlog problem: >-
+    Nếu giải mã chậm hơn tốc độ dữ liệu hội chứng đến, phần dữ liệu chưa xử lý tăng lên không giới hạn và phép tính chậm lại gần như đứng yên.
+  Threshold: >-
+    Tỉ lệ lỗi vật lý mà dưới mức đó, mã lớn hơn cho tỉ lệ lỗi logic thấp hơn. Định lý ngưỡng nói rằng dưới ngưỡng,
+    các phép tính dài tuỳ ý chỉ cần chi phí phụ tăng theo đa thức của logarit.
+  Suppression factor Λ: >-
+    Hệ số mà lỗi logic mỗi chu kỳ giảm đi khi khoảng cách của mã bề mặt tăng thêm 2.
+  Noise models: >-
+    Mô hình dung lượng mã chỉ đặt lỗi lên qubit dữ liệu; mô hình hiện tượng luận thêm phép đo bị lỗi;
+    mô hình mức mạch đặt lỗi ở mọi cổng, mọi phép khởi tạo lại và mọi phép đo.
+  Fault-tolerant gadget: >-
+    Mạch thực hiện một phép toán logic, trong đó một lỗi đơn bất kỳ chỉ gây ra tối đa một lỗi sửa được trong mỗi khối đầu ra.
+  Eastin–Knill theorem: >-
+    Không mã nào phát hiện được lỗi tuỳ ý trên một qubit bất kỳ lại có một bộ cổng ngang phổ dụng.
+  Hook error: >-
+    Một lỗi đơn trên qubit phụ dùng để đo hội chứng nhưng lan sang hai qubit dữ liệu trở lên.
+  Flag qubit: >-
+    Một qubit phụ thêm vào để báo hiệu khi một lỗi trong lúc trích hội chứng có thể đã lan thành lỗi lớn hơn.
+  Magic state: >-
+    Trạng thái không phải trạng thái ổn định, chẳng hạn $T\ket{+}$. Cùng các phép Clifford và phép đo, nó cung cấp
+    các cổng $T$ giúp máy chịu lỗi trở nên phổ dụng.
+  Magic state distillation: >-
+    Biến nhiều trạng thái ma thuật có nhiễu thành ít trạng thái hơn nhưng tốt hơn, bằng mạch Clifford.
+    Giao thức 15 đổi 1 đưa sai số từ $\varepsilon$ xuống khoảng $35\varepsilon^3$.
+  Magic state cultivation: >-
+    Đề xuất năm 2024 của Gidney, Shutty và Jones, nuôi một trạng thái $T$ có độ trung thực cao ngay trong một mảng mã bề mặt,
+    dùng kiểm tra và hậu chọn lọc thay cho một nhà máy chưng cất lớn.
+  Lattice surgery: >-
+    Thực hiện phép toán logic trên các mảng mã bề mặt bằng cách ghép và tách chúng. Một phép ghép đo tích của các toán tử Pauli logic,
+    chẳng hạn $Z_LZ_L$.
+  qLDPC code: >-
+    Mã kiểm tra chẵn lẻ mật độ thấp lượng tử: mỗi phép kiểm tra chạm một số qubit có giới hạn, và mỗi qubit nằm trong một số phép kiểm tra có giới hạn.
+  Encoding rate: >-
+    $k/n$, số qubit logic trên mỗi qubit vật lý.
+  Bravyi–Poulin–Terhal bound: >-
+    Mã có các phép kiểm tra cục bộ trong hai chiều thoả $kd^2 = O(n)$, nên muốn tỉ lệ mã hoá và khoảng cách cùng cao thì cần các liên kết tầm xa.
+  Hypergraph product: >-
+    Cách dựng của Tillich và Zémor tạo ra một mã CSS lượng tử từ hai mã cổ điển.
+  Bivariate bicycle codes: >-
+    Một họ mã qLDPC được đề xuất năm 2023 bởi một nhóm của IBM do Sergey Bravyi dẫn dắt. Thành viên nổi tiếng nhất, mã gross, là $[[144, 12, 12]]$.
+  Break-even: >-
+    Thời điểm một qubit được mã hoá giữ thông tin lâu hơn qubit vật lý tốt nhất trong cùng thiết bị.
+  Post-selection: >-
+    Chỉ giữ lại những lần chạy vượt qua một phép kiểm tra và loại bỏ phần còn lại. Các lần chạy được giữ tốt hơn,
+    còn tỉ lệ bị loại là cái giá phải trả.
+
+  # ---------- Phần 5: phần cứng ----------
+  DiVincenzo criteria: >-
+    Năm yêu cầu cho một máy tính lượng tử do David DiVincenzo đưa ra năm 2000: qubit được mô tả rõ trong một hệ mở rộng được,
+    khởi tạo được, thời gian kết hợp dài, một bộ cổng phổ dụng, và đo được từng qubit. Hai yêu cầu nữa liên quan tới việc gửi qubit giữa các nơi.
+  Error budget: >-
+    Bảng phân tích tổng sai số của một mạch thành phần đóng góp của từng loại thao tác.
+  Leakage: >-
+    Trạng thái của qubit thoát ra các mức năng lượng nằm ngoài $\ket{0}$ và $\ket{1}$.
+  Crosstalk: >-
+    Ảnh hưởng không mong muốn của một thao tác trên một qubit lên các qubit lân cận.
+  Josephson junction: >-
+    Hai chất siêu dẫn ngăn cách bởi một lớp cách điện mỏng. Các cặp Cooper xuyên hầm qua lớp này, tạo ra độ tự cảm phi tuyến
+    biến một mạch điện thành qubit.
+  Transmon: >-
+    Qubit siêu dẫn gồm một tiếp giáp Josephson mắc song song với một tụ điện lớn, giúp nó ít nhạy với nhiễu điện tích.
+  Anharmonicity: >-
+    Hiệu giữa tần số chuyển mức 0–1 và 1–2. Nhờ nó, các xung điều khiển được $\ket{0}$ và $\ket{1}$ mà không kích thích lên $\ket{2}$.
+  Dispersive readout: >-
+    Đọc trạng thái qubit từ độ dịch tần số mà nó gây ra cho một bộ cộng hưởng ghép với nó.
+  Dilution refrigerator: >-
+    Tủ lạnh đạt tới khoảng 10 đến 20 millikelvin nhờ hỗn hợp heli-3 và heli-4. Qubit siêu dẫn và qubit spin hoạt động bên trong nó.
+  Paul trap: >-
+    Bẫy ion giữ các hạt mang điện bằng điện trường dao động.
+  Mølmer–Sørensen gate: >-
+    Cổng tạo rối hai ion, điều khiển thông qua chuyển động chung của các ion. Chuyển động đi theo những vòng khép kín
+    trong không gian pha, nên kết thúc đúng nơi nó bắt đầu.
+  QCCD architecture: >-
+    Chip ion bẫy có các vùng riêng biệt, ion được di chuyển giữa các vùng để thực hiện cổng, lưu trữ và đọc kết quả.
+  Optical tweezers: >-
+    Các chùm laser hội tụ chặt, mỗi chùm giữ và có thể di chuyển một nguyên tử trung hoà.
+  Rydberg blockade: >-
+    Một nguyên tử bị kích thích lên trạng thái Rydberg làm dịch các mức Rydberg của các nguyên tử lân cận, nên trong bán kính phong toả
+    chỉ một nguyên tử được kích thích. Hiệu ứng này tạo ra cổng CZ.
+  Erasure error: >-
+    Lỗi đã biết vị trí. Mã có khoảng cách $d$ sửa được $d - 1$ lỗi xoá nhưng chỉ sửa được $\lfloor (d-1)/2\rfloor$ lỗi chưa biết vị trí.
+  Dual-rail encoding: >-
+    Qubit photon được lưu dưới dạng một photon nằm ở một trong hai mode, chẳng hạn hai đường đi hoặc hai khe thời gian.
+  Hong–Ou–Mandel effect: >-
+    Hai photon giống hệt nhau đi vào bộ tách chùm 50:50 từ hai phía luôn ra cùng một phía.
+  KLM scheme: >-
+    Chứng minh năm 2001 của Knill, Laflamme và Milburn rằng photon đơn, quang học tuyến tính, đầu dò và điều khiển tiến
+    là đủ cho tính toán lượng tử mở rộng được.
+  Fusion-based quantum computing: >-
+    Dựng một tài nguyên rối lớn từ các khối nhỏ bằng các phép đo tạo rối gọi là phép hợp nhất (fusion), rồi tính toán bằng phép đo.
+  Boson sampling: >-
+    Lấy mẫu kiểu phân bố đầu ra của các photon giống hệt nhau đi qua một mạng quang tuyến tính, một bài toán được tin là khó với máy tính cổ điển.
+  Quantum dot: >-
+    Một vùng nhỏ trong chất bán dẫn chứa một số electron được kiểm soát. Spin của một electron trong đó có thể làm qubit.
+  Silicon-28: >-
+    Đồng vị silic không có spin hạt nhân. Silic-28 tinh khiết loại bỏ nhiễu spin hạt nhân, vốn giới hạn thời gian kết hợp của qubit spin.
+  NV centre: >-
+    Một nguyên tử nitơ nằm cạnh một vị trí khuyết nguyên tử cacbon trong kim cương. Spin electron của nó được thiết lập và đọc bằng ánh sáng.
+  Majorana zero mode: >-
+    Mode có năng lượng bằng không ở đầu một chất siêu dẫn tô-pô. Một cặp mode như vậy lưu tính chẵn lẻ của một fermion,
+    trải ra ở hai nơi.
+  Braiding: >-
+    Di chuyển các anyon không giao hoán vòng quanh nhau để thực hiện cổng. Bện các mode Majorana chỉ cho ra cổng Clifford.
+  Randomized benchmarking: >-
+    Chạy các chuỗi cổng Clifford ngẫu nhiên có độ dài tăng dần và khớp đường suy giảm của xác suất sống sót.
+    Kết quả khớp cho sai số trên mỗi cổng Clifford, tách riêng khỏi sai số chuẩn bị và đo.
+  SPAM errors: >-
+    Sai số chuẩn bị trạng thái và đo (state preparation and measurement).
+  Quantum volume: >-
+    $2^m$ với $m$ lớn nhất sao cho các mạch ngẫu nhiên rộng $m$ qubit và sâu $m$ lớp cho ra kết quả nặng trong hơn hai phần ba số lần chạy.
+  Cross-entropy benchmarking: >-
+    Chấm điểm các mẫu thu từ mạch ngẫu nhiên bằng xác suất lý tưởng của các chuỗi quan sát được: $F_\text{XEB} = 2^n\langle p(x_i)\rangle - 1$.
+  Coherent error: >-
+    Lỗi unita có hệ thống, chẳng hạn quay quá một chút. Khi lặp lại, các lỗi này có thể cộng dồn theo biên độ
+    và tăng nhanh hơn lỗi ngẫu nhiên.
+  Randomized compiling: >-
+    Chèn các cổng Pauli ngẫu nhiên triệt tiêu nhau trong mạch lý tưởng, biến lỗi kết hợp thành nhiễu Pauli ngẫu nhiên.
+  Control stack: >-
+    Phần cứng và phần mềm cổ điển biến một mạch thành các xung điều khiển, và biến tín hiệu đọc trở lại thành bit.
+  Cryo-CMOS: >-
+    Mạch điện tử điều khiển được chế tạo để hoạt động ở vài kelvin bên trong tủ lạnh, giảm số dây cáp đi từ nhiệt độ phòng.
+
+  # ---------- Phần 6: độ phức tạp ----------
+  BQP: >-
+    Các bài toán mà một họ mạch lượng tử đồng nhất, kích thước đa thức, giải được với sai số tối đa 1/3 trên mọi đầu vào.
+  BPP: >-
+    Các bài toán mà một thuật toán cổ điển ngẫu nhiên giải được trong thời gian đa thức với sai số tối đa 1/3 trên mọi đầu vào.
+  NP: >-
+    Các bài toán mà câu trả lời "có" luôn đi kèm một chứng cứ kiểm tra được trong thời gian đa thức.
+  PSPACE: >-
+    Các bài toán giải được với bộ nhớ đa thức. Lớp này chứa PP, và PP chứa BQP.
+  Oracle separation: >-
+    Chứng minh rằng hai lớp khác nhau khi có một oracle nào đó. Nó loại bỏ một số kỹ thuật chứng minh
+    nhưng không giải quyết câu hỏi trong thế giới thật.
+  Polynomial method: >-
+    Sau $T$ truy vấn, xác suất chấp nhận là một đa thức bậc tối đa $2T$ theo các bit đầu vào,
+    nên chặn dưới cho bậc cho ra chặn dưới cho số truy vấn.
+  Adversary method: >-
+    Chặn dưới cho số truy vấn dựa trên việc một truy vấn chỉ thay đổi được rất ít các trạng thái ứng với những đầu vào cần phân biệt.
+  Element distinctness: >-
+    Quyết định xem $N$ số có đôi một khác nhau không. Bước ngẫu nhiên lượng tử làm được với $O(N^{2/3})$ truy vấn, và đó là tối ưu.
+  Collision problem: >-
+    Tìm hai đầu vào có cùng đầu ra của một hàm hai đổi một. Bài toán cần $\Theta(N^{1/3})$ truy vấn lượng tử.
+  Quantum advantage: >-
+    Một tác vụ được làm trên máy tính lượng tử mà không phương pháp cổ điển nào đã biết làm được với thời gian hoặc chi phí tương đương.
+  Random circuit sampling: >-
+    Lấy mẫu chuỗi bit từ đầu ra của các mạch ngẫu nhiên, tác vụ trong thí nghiệm Sycamore của Google năm 2019.
+  Porter–Thomas distribution: >-
+    Phân bố dạng mũ của các xác suất đầu ra của mạch ngẫu nhiên, với mật độ gần bằng $2^n e^{-2^n p}$.
+  Spoofing: >-
+    Một phương pháp cổ điển đạt được điểm số của một phép đo chuẩn mà không giải tác vụ mà phép đo chuẩn đó đại diện.
+  QMA: >-
+    Các bài toán mà câu trả lời "có" có chứng cứ lượng tử: những trạng thái mà một bộ kiểm chứng lượng tử thời gian đa thức chấp nhận
+    với xác suất ít nhất 2/3, trong khi không trạng thái nào khiến nó chấp nhận một trường hợp "không" với xác suất trên 1/3.
+  Local Hamiltonian problem: >-
+    Quyết định xem năng lượng trạng thái cơ bản của một tổng các số hạng, mỗi số hạng trên $k$ qubit, nhỏ hơn $a$ hay lớn hơn $b$,
+    với $b - a$ ít nhất bằng nghịch đảo một đa thức. Bài toán là QMA-đầy đủ khi $k \ge 2$.
+  Feynman–Kitaev clock: >-
+    Cách dựng biến một mạch thành một Hamiltonian có trạng thái cơ bản, gọi là trạng thái lịch sử, là chồng chập của các bước của mạch.
+  Quantum PCP conjecture: >-
+    Câu hỏi còn mở: việc ước lượng năng lượng trạng thái cơ bản có còn QMA-khó không khi khoảng cách hứa hẹn là một tỉ lệ hằng số của số số hạng.
+  Dequantization: >-
+    Các thuật toán cổ điển đạt được một mức tăng tốc lượng tử được tuyên bố, khi chúng được truy cập dữ liệu theo cùng kiểu với thuật toán lượng tử.
+  Sample-and-query access: >-
+    Khả năng đọc bất kỳ phần tử nào của một vectơ và lấy mẫu chỉ số $i$ với xác suất $|v_i|^2/\|v\|^2$.
+  Cluster state: >-
+    Các qubit trên một lưới, mỗi qubit ở $\ket{+}$, với một cổng CZ giữa mọi cặp lân cận. Đo từng qubit trên một trạng thái cụm đủ lớn
+    thực hiện được mọi phép tính.
+  Adiabatic quantum computation: >-
+    Thay đổi chậm một Hamiltonian, từ một Hamiltonian có trạng thái cơ bản dễ chuẩn bị tới một Hamiltonian có trạng thái cơ bản mã hoá đáp án.
+    Thời gian cần thiết tăng khi khe phổ nhỏ nhất dọc đường đi thu hẹp lại.
+  Spectral gap: >-
+    Hiệu năng lượng giữa trạng thái cơ bản và trạng thái kích thích thứ nhất.
+  Quantum annealing: >-
+    Phiên bản heuristic của tiến hoá đoạn nhiệt, chạy trên phần cứng ở nhiệt độ hữu hạn, chủ yếu với Hamiltonian Ising có trường ngang.
+  Stoquastic Hamiltonian: >-
+    Hamiltonian có mọi phần tử ngoài đường chéo trong cơ sở tính toán đều là số thực không dương.
+
+  # ---------- Phần 7: mật mã và mạng ----------
+  Quantum key distribution: >-
+    Tạo ra một khoá bí mật dùng chung, mà độ an toàn dựa trên vật lý, khi có sẵn một kênh cổ điển đã xác thực.
+  BB84: >-
+    Giao thức QKD đầu tiên, do Bennett và Brassard đưa ra năm 1984: các bit được gửi theo cơ sở $Z$ hoặc $X$ chọn ngẫu nhiên,
+    và việc nghe lén bị lộ qua các lỗi.
+  Sifting: >-
+    Chỉ giữ lại những lượt mà bên gửi và bên nhận tình cờ dùng cùng một cơ sở.
+  QBER: >-
+    Tỉ lệ lỗi bit lượng tử, tức phần các bit khoá đã sàng lọc mà hai bên không khớp nhau.
+  Intercept-resend attack: >-
+    Kẻ nghe lén đo từng qubit theo một cơ sở ngẫu nhiên rồi gửi tiếp kết quả. Với BB84, cách tấn công này gây ra tỉ lệ lỗi 25% trong khoá đã sàng lọc.
+  Information reconciliation: >-
+    Sửa các khác biệt giữa khoá thô của hai bên bằng cách trao đổi qua một kênh công khai.
+  Privacy amplification: >-
+    Băm một khoá bí mật một phần thành một khoá ngắn hơn mà kẻ nghe lén gần như không biết gì về nó.
+  Secret key rate: >-
+    Số bit bí mật trên mỗi bit đã sàng lọc. Với BB84 có tỉ lệ lỗi $Q$, nó vào khoảng $1 - 2h(Q)$, chỉ dương khi $Q$ dưới khoảng 11%.
+  Decoy states: >-
+    Các xung có cường độ khác nhau được trộn vào QKD dùng laser yếu, để phát hiện các tấn công tách lấy photon thừa.
+  E91: >-
+    Giao thức năm 1991 của Ekert, lấy khoá từ phép đo trên các cặp rối và kiểm tra kẻ nghe lén bằng một phép thử Bell.
+  Device-independent QKD: >-
+    QKD mà độ an toàn chỉ suy ra từ một vi phạm bất đẳng thức Bell quan sát được, không cần tin vào cách thiết bị được chế tạo.
+  Monogamy of entanglement: >-
+    Một qubit đã rối cực đại với một đối tác thì không thể rối với bất kỳ thứ gì khác.
+  RSA: >-
+    Hệ mật khoá công khai mà độ an toàn dựa trên độ khó của việc phân tích tích hai số nguyên tố lớn. Thuật toán Shor phá được nó.
+  Elliptic-curve cryptography: >-
+    Các hệ mật khoá công khai dựa trên bài toán logarit rời rạc trên đường cong elliptic. Thuật toán Shor cũng phá được chúng.
+  Harvest now, decrypt later: >-
+    Ghi lại lưu lượng đã mã hoá ngay hôm nay để giải mã khi đã có một máy tính lượng tử đủ lớn.
+  Mosca's inequality: >-
+    Gọi $x$ là số năm dữ liệu phải giữ bí mật, $y$ là số năm cần để chuyển đổi, và $z$ là số năm cho tới khi một máy tính lượng tử
+    phá được hệ mật; ta gặp vấn đề nếu $x + y > z$.
+  Cryptographically relevant quantum computer: >-
+    Một máy tính lượng tử đủ lớn và đủ tin cậy để phá khoá RSA hoặc khoá đường cong elliptic ở các kích thước đang dùng.
+  Post-quantum cryptography: >-
+    Các hệ mật khoá công khai cổ điển được thiết kế để chống lại tấn công lượng tử, chẳng hạn các hệ dựa trên lưới và trên hàm băm.
+  Learning with errors: >-
+    Khôi phục $s$ từ các phương trình tuyến tính có nhiễu $b = As + e \bmod q$. Dạng lưới module của nó là nền tảng của ML-KEM và ML-DSA.
+  ML-KEM: >-
+    Chuẩn đóng gói khoá dựa trên lưới module FIPS 203, công bố năm 2024, xuất phát từ CRYSTALS-Kyber.
+  ML-DSA: >-
+    Chuẩn chữ ký số dựa trên lưới module FIPS 204, công bố năm 2024, xuất phát từ CRYSTALS-Dilithium.
+  SLH-DSA: >-
+    Chuẩn chữ ký số dựa trên hàm băm, không trạng thái, FIPS 205, công bố năm 2024, xuất phát từ SPHINCS+.
+  Hybrid key exchange: >-
+    Kết hợp một phương thức trao đổi khoá cổ điển với một phương thức hậu lượng tử, để phiên kết nối vẫn an toàn khi một trong hai còn đứng vững.
+  Crypto-agility: >-
+    Xây dựng hệ thống sao cho các thuật toán mật mã của nó thay được mà không phải xây lại cả hệ thống.
+  Quantum repeater: >-
+    Một chuỗi các nút có bộ nhớ lượng tử, kéo dài rối lượng tử qua khoảng cách lớn bằng hoán đổi rối và làm tinh khiết,
+    mà không khuếch đại tín hiệu nào.
+  Entanglement swapping: >-
+    Một phép đo Bell trên một nửa của mỗi cặp trong hai cặp Bell khiến hai nửa ở xa trở nên rối với nhau, dù chúng chưa bao giờ gặp nhau.
+  PLOB bound: >-
+    Giới hạn khi không có bộ lặp, $-\log_2(1 - \eta)$ bit bí mật cho mỗi lần dùng một kênh có tổn hao với độ truyền qua $\eta$.
+  Twin-field QKD: >-
+    QKD dùng giao thoa đơn photon tại một trạm ở giữa. Tốc độ khoá của nó tỉ lệ với $\sqrt{\eta}$,
+    nên có thể vượt giới hạn PLOB mà không cần bộ lặp.
+  Quantum memory: >-
+    Thiết bị lưu trạng thái của một qubit. Bộ lặp cần nó để giữ rối trong khi các liên kết lân cận vẫn đang thử.
+  Heralded entanglement: >-
+    Rối lượng tử mà sự thành công được báo hiệu bằng một tiếng kêu của đầu dò, nên các lần thử thất bại được biết và bị loại bỏ.
+  Blind quantum computing: >-
+    Giao một phép tính cho một máy chủ lượng tử mà máy chủ không biết gì về phép tính đó ngoài một cận trên cho kích thước của nó.
+  Trap qubits: >-
+    Các qubit kiểm tra được giấu đi, có kết quả mà phía khách hàng đã biết, được trộn vào một phép tính mù để bắt quả tang máy chủ gian lận.
+  Self-testing: >-
+    Chứng nhận trạng thái và phép đo bên trong các thiết bị không đáng tin chỉ từ thống kê đầu ra của chúng,
+    chẳng hạn từ một vi phạm CHSH cực đại.
+  Mahadev protocol: >-
+    Giao thức năm 2018 của Urmila Mahadev cho phép một khách hàng hoàn toàn cổ điển kiểm chứng một phép tính lượng tử,
+    với giả định bài toán học có lỗi là khó đối với máy tính lượng tử.
+
+  # ---------- Phần 8: thực hành ----------
+  Shot: >-
+    Một lần chạy mạch, kết thúc bằng một chuỗi bit. Xác suất được ước lượng từ số đếm qua nhiều lần chạy.
+  Kernel: >-
+    Trong CUDA-Q, một hàm được đánh dấu là mã lượng tử, được trình biên dịch biến thành một mạch.
+  Sampler and Estimator: >-
+    Hai hàm nguyên thuỷ của Qiskit. Sampler trả về số đếm của các chuỗi bit, còn Estimator trả về giá trị kỳ vọng của các đại lượng quan sát được.
+  Bit order: >-
+    Qubit nào được một framework viết đầu tiên trong chuỗi bit. Qiskit đặt qubit 0 ở bên phải; Cirq, CUDA-Q và khoá học này đặt nó ở bên trái.
+  Native gates: >-
+    Các cổng mà một thiết bị chạy trực tiếp. Các bộ xử lý Heron của IBM chạy CZ, $R_z$, $\sqrt{X}$ và $X$.
+  Coupling map: >-
+    Đồ thị cho biết cặp qubit nào thực hiện được cổng hai qubit.
+  Heavy-hex lattice: >-
+    Cách bố trí qubit của IBM: một lưới lục giác có thêm một qubit trên mỗi cạnh, nên không qubit nào có quá ba láng giềng.
+  Transpiler: >-
+    Trình biên dịch của Qiskit. Nó viết lại mạch bằng các cổng gốc của thiết bị, đặt mạch lên các qubit vật lý, định tuyến và tối ưu hoá mạch.
+  Layout and routing: >-
+    Bố trí chọn một qubit vật lý cho mỗi qubit của mạch; định tuyến chèn thêm cổng SWAP để mọi cổng hai qubit đều tác động lên hai qubit kề nhau.
+  Estimated success probability: >-
+    Tích của $1 - \text{error}$ qua mọi thao tác của một mạch đã biên dịch, một chỉ số nhanh để so sánh các cách biên dịch.
+  Error mitigation: >-
+    Các phương pháp giảm độ lệch của giá trị kỳ vọng đo trên mạch có nhiễu bằng cách hậu xử lý nhiều lần chạy.
+    Chúng không cần mã hoá và tốn thêm số lần chạy.
+  Readout error mitigation: >-
+    Hiệu chỉnh số đếm đo được bằng ma trận nhầm lẫn của thiết bị, tức bảng xác suất đọc ra mỗi kết quả khi biết trạng thái đã chuẩn bị.
+  Zero-noise extrapolation: >-
+    Chạy một mạch ở vài mức nhiễu được khuếch đại, rồi ngoại suy các giá trị đo được về mức nhiễu bằng không.
+  Gate folding: >-
+    Khuếch đại nhiễu bằng cách thay cổng $G$ bằng $GG^\dagger G$, điều này không làm đổi mạch lý tưởng.
+  Probabilistic error cancellation: >-
+    Viết nghịch đảo của nhiễu thành một tổ hợp giả xác suất của các thao tác và lấy mẫu từ đó. Số lần chạy cần thiết tăng theo $\gamma^2$,
+    trong đó $\gamma \ge 1$ đo phần trọng số âm.
+  Resilience level: >-
+    Thiết lập của Estimator trong Qiskit Runtime để chọn cách giảm thiểu lỗi: 0 là không dùng, 1 là giảm thiểu lỗi đọc (mặc định),
+    và 2 là thêm ngoại suy về nhiễu bằng không.
+  Variational loop: >-
+    Bộ tối ưu cổ điển đề xuất tham số, thiết bị lượng tử ước lượng hàm chi phí, và kết quả định hướng cho lần đề xuất tiếp theo.
+  COBYLA: >-
+    Bộ tối ưu không dùng gradient, khớp các mô hình tuyến tính của hàm chi phí bên trong một vùng tin cậy.
+  SPSA: >-
+    Xấp xỉ ngẫu nhiên bằng nhiễu loạn đồng thời (simultaneous perturbation stochastic approximation), ước lượng gradient
+    từ hai lần tính dọc một hướng ngẫu nhiên, bất kể có bao nhiêu tham số.
+  Measurement grouping: >-
+    Đo trong cùng một mạch các số hạng Pauli giao hoán với nhau theo từng qubit, giúp giảm số mạch cần để tính một năng lượng.
+  Chemical accuracy: >-
+    Sai số $1.6\times10^{-3}$ hartree (khoảng 1 kcal/mol), mục tiêu thường dùng cho năng lượng tính toán trong hoá học.
+  Noise floor: >-
+    Sai số chuẩn $\sigma/\sqrt{N}$ của một ước lượng năng lượng từ $N$ lần chạy. Bộ tối ưu không thể định vị cực tiểu chính xác hơn mức này,
+    và muốn hạ sàn nhiễu xuống một nửa thì phải tốn gấp bốn lần số lần chạy.
+  Fake backend: >-
+    Trình mô phỏng của Qiskit sao chép bản đồ ghép nối, cổng và tỉ lệ lỗi của một thiết bị thật từ một ảnh chụp hiệu chuẩn.
+  Wilson interval: >-
+    Khoảng tin cậy cho xác suất nhị thức vẫn hợp lý khi gần 0 và gần 1, nơi cách lấy ước lượng cộng trừ sai số chuẩn không còn dùng được.
+  Bootstrap: >-
+    Ước lượng độ bất định của một thống kê bằng cách tính lại nó trên nhiều mẫu lấy lại từ dữ liệu.
+  Drift: >-
+    Sự thay đổi chậm của tỉ lệ lỗi của thiết bị giữa các lần hiệu chuẩn, và cả trong lúc chạy.
+  Matrix product state: >-
+    Trạng thái được lưu thành một chuỗi tensor, mỗi qubit một tensor. Chi phí của nó tăng theo chiều liên kết $\chi$,
+    và $\chi$ phải đạt tới $2^S$ khi entropy rối qua một nhát cắt là $S$.
+  Bond dimension: >-
+    Kích thước của chỉ số nối hai tensor kề nhau trong trạng thái tích ma trận. Nó chặn trên hạng Schmidt qua nhát cắt đó.
+  Density-matrix simulation: >-
+    Lưu toàn bộ $\rho$ với $4^n$ phần tử. Cách này xử lý nhiễu chính xác nhưng cần bộ nhớ bằng một vectơ trạng thái $2n$ qubit.
+  Quantum trajectories: >-
+    Mô phỏng nhiễu bằng cách rút ngẫu nhiên các toán tử Kraus dọc theo nhiều lần chạy vectơ trạng thái, thay vì lưu ma trận mật độ.
+  Project question: >-
+    Một câu hỏi đã sẵn sàng khi bạn viết ra được con số sẽ báo cáo, giá trị lý tưởng của nó hoặc một tham chiếu cổ điển,
+    các mạch tạo ra nó và độ chính xác nó cần.
+
+notation:
+  - Ket, vectơ cột của một trạng thái
+  - Bra, chuyển vị liên hợp của $\ket{\psi}$
+  - Tích trong của $\ket{\phi}$ và $\ket{\psi}$
+  - Tích ngoài, một ma trận
+  - Số phức liên hợp của $z$
+  - Liên hợp Hermite (chuyển vị liên hợp) của $A$
+  - Vết, tổng các phần tử trên đường chéo
+  - Giao hoán tử $AB - BA$
+  - Tích tensor
+  - Phép cộng modulo 2 (XOR)
+  - Tích trong theo bit $\sum_i x_iy_i \bmod 2$
+  - Các trạng thái của cơ sở tính toán
+  - $(\ket{0} \pm \ket{1})/\sqrt2$, cơ sở $X$
+  - $(\ket{0} \pm i\ket{1})/\sqrt2$, cơ sở $Y$
+  - Góc cực và góc phương vị trên mặt cầu Bloch
+  - Ma trận đơn vị và các ma trận Pauli
+  - Cổng Hadamard, cổng pha ($\sqrt{Z}$) và cổng $\pi/8$ ($\sqrt{S}$)
+  - Các phép quay $R_x(\theta)$, $R_y(\theta)$, $R_z(\theta)$ một góc $\theta$ quanh trục $x$, $y$ và $z$
+  - Bốn trạng thái Bell
+  - Một cổng Hadamard trên mỗi qubit trong $n$ qubit
+  - Chặn trên, chặn dưới và chặn chặt cho tốc độ tăng
+  - Ma trận mật độ
+  - Vết riêng phần theo hệ $B$
+  - Một kênh lượng tử
+  - Thời gian hồi phục và thời gian kết hợp
+  - Khoảng cách vết
+  - Độ trung thực, dạng bình phương
+  - Entropy von Neumann, tính bằng bit
+  - Entropy nhị phân $-p\log_2 p - (1-p)\log_2(1-p)$
+  - Đại lượng Holevo (Phần 3); chiều liên kết (Bài 8.6)
+  - Mã trên $n$ qubit mã hoá $k$ qubit với khoảng cách $d$
+  - Các toán tử Pauli logic của một mã
+  - Tỉ lệ lỗi ngưỡng
+  - Hệ số triệt lỗi cho mỗi lần tăng khoảng cách thêm 2
+  - Tỉ lệ lỗi bit lượng tử trong QKD
+  - Độ truyền qua của kênh

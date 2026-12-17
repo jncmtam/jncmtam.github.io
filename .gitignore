@@ -16,3 +16,4 @@ node_modules/
 *.psb
 *.ai
 *.jsx
+_i18n-report.txt

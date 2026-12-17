@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% set active = 'topics' if kind == 'Topic' else 'tags' %}
-{% set meta_desc = intro or (kind ~ ': ' ~ title ~ '. Posts from ' ~ site.title ~ '.') %}
+{% set meta_desc = intro or (t(kind) ~ ': ' ~ title ~ '. ' ~ t('Posts from {site}.', site=site.title)) %}
 {% block main %}
 <section class="wrap page-hd">
-  <p class="crumb"><a href="{{ u('/topics/' if kind == 'Topic' else '/tags/') }}">{{ 'All topics' if kind == 'Topic' else 'All tags' }}</a></p>
+  <p class="crumb"><a href="{{ u('/topics/' if kind == 'Topic' else '/tags/') }}">{{ t('All topics') if kind == 'Topic' else t('All tags') }}</a></p>
   <h1>{{ title }}</h1>
   {% if intro %}<p class="dek">{{ intro }}</p>{% endif %}
-  <p class="count">{{ items|length }} post{{ '' if items|length == 1 else 's' }}</p>
+  <p class="count">{{ t('{n} post|||{n} posts', n=items|length) }}</p>
 </section>
 <section class="wrap narrow">
-  {% if items %}{% include "_list.html" %}{% else %}<p class="empty">Nothing here yet. Posts filed under this {{ kind|lower }} will appear here.</p>{% endif %}
+  {% if items %}{% include "_list.html" %}{% else %}<p class="empty">{{ t('Nothing here yet. Posts filed under this topic will appear here.') if kind == 'Topic' else t('Nothing here yet. Posts filed under this tag will appear here.') }}</p>{% endif %}
 </section>
 {% endblock %}

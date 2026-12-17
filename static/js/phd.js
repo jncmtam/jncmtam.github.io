@@ -3,7 +3,9 @@
 (function () {
   var list = document.getElementById('phd-list');
   if (!list) return;
-  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var vi = document.documentElement.lang === 'vi';
+  var fd = function (d) { return vi ? d.getDate() + ' tháng ' + (d.getMonth() + 1) + ', ' + d.getFullYear() : d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
   var cycle = list.dataset.cycle || 'this cycle';
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var cards = Array.prototype.slice.call(list.querySelectorAll('.phd-card'));
@@ -17,15 +19,15 @@
     var next = dates.filter(function (d) { return d >= today; })[0];
     var st = c.querySelector('[data-status]');
     if (!next) {
-      c.dataset.state = 'closed'; st.textContent = 'Closed for ' + cycle; c._rank = [3, 0]; return;
+      c.dataset.state = 'closed'; st.textContent = qt('Closed for {cycle}', { cycle: cycle }); c._rank = [3, 0]; return;
     }
     var days = Math.round((next - today) / 864e5);
     if (days <= 21) {
       c.dataset.state = 'soon';
-      st.textContent = 'Closes ' + (days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'in ' + days + ' days');
+      st.textContent = qt('Closes {when}', { when: days === 0 ? qt('today') : days === 1 ? qt('tomorrow') : qt('in {n} days', { n: days }) });
     } else {
       c.dataset.state = 'open';
-      st.textContent = 'Next deadline ' + next.getDate() + ' ' + MON[next.getMonth()] + ' ' + next.getFullYear();
+      st.textContent = qt('Next deadline {date}', { date: fd(next) });
     }
     c._rank = [1, next.getTime()];
   });
@@ -41,7 +43,7 @@
       c.hidden = !ok; if (ok) shown++;
     });
     document.getElementById('phd-none').hidden = shown > 0;
-    document.getElementById('phd-count').textContent = shown + (shown === 1 ? ' route' : ' routes') + ' shown.';
+    document.getElementById('phd-count').textContent = qt('{n} route shown.|||{n} routes shown.', { n: shown });
     if (feed) {
       var n = 0;
       Array.prototype.forEach.call(feed.children, function (li) {

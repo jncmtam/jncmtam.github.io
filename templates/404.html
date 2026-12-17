@@ -1,7 +1,10 @@
 {% extends "base.html" %}
+{% set no_redirect = true %}
 {% block main %}
 <section class="wrap page-hd">
   <h1>This page is not here</h1>
   <p class="dek">It may have moved, or the link may be mistyped. Try the <a href="{{ u('/archive/') }}">archive</a> or <a href="{{ u('/search/') }}">search</a>.</p>
+  <h2 class="sec-h" lang="vi">Không có trang này</h2>
+  <p class="dek" lang="vi">Có thể trang đã được chuyển đi, hoặc đường dẫn bị gõ nhầm. Bạn thử xem <a href="{{ alt('/archive/') }}">kho bài</a> hoặc <a href="{{ alt('/search/') }}">tìm kiếm</a>.</p>
 </section>
 {% endblock %}

@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% set active = 'archive' %}
-{% set meta_desc = 'Every post from ' ~ site.title ~ ', newest first.' %}
+{% set meta_desc = t('Every post from {site}, newest first.', site=site.title) %}
 {% block main %}
 <section class="wrap page-hd">
-  <h1>Archive</h1>
-  <p class="count">{{ posts|length }} post{{ '' if posts|length == 1 else 's' }}</p>
+  <h1>{{ t('Archive') }}</h1>
+  <p class="count">{{ t('{n} post|||{n} posts', n=posts|length) }}</p>
 </section>
 <section class="wrap narrow">
   {% for year, items in years %}
   <h2 class="year">{{ year }}</h2>
   {% include "_list.html" %}
-  {% else %}<p class="empty">No posts yet.</p>{% endfor %}
+  {% else %}<p class="empty">{{ t('No posts yet.') }}</p>{% endfor %}
 </section>
 {% endblock %}

@@ -8,8 +8,9 @@
   const current = () => root.dataset.theme || (sys.matches ? 'dark' : 'light');
   const label = () => {
     const next = current() === 'dark' ? 'light' : 'dark';
-    btn.setAttribute('aria-label', `Switch to ${next} theme`);
-    btn.title = `Switch to ${next} theme`;
+    const text = next === 'light' ? qt('Switch to light theme') : qt('Switch to dark theme');
+    btn.setAttribute('aria-label', text);
+    btn.title = text;
   };
   btn.hidden = false;
   label();
@@ -39,7 +40,7 @@ document.querySelectorAll('button[data-copy]').forEach(btn => {
     const label = btn.textContent;
     try {
       await navigator.clipboard.writeText(btn.dataset.copy);
-      btn.textContent = 'Link copied';
+      btn.textContent = qt('Link copied');
     } catch (e) {
       btn.textContent = btn.dataset.copy;
     }
@@ -138,12 +139,12 @@ document.querySelectorAll('button[data-copy]').forEach(btn => {
 
   const rail = document.createElement('nav');
   rail.className = 'secrail';
-  rail.setAttribute('aria-label', 'Sections of this lesson');
+  rail.setAttribute('aria-label', qt('Sections of this lesson'));
   rail.innerHTML = `<p class="sr-h"><b data-cur>${items[0].num}</b> / ${total}</p>${list('sr-list')}`;
 
   const pill = document.createElement('nav');
   pill.className = 'secpill';
-  pill.setAttribute('aria-label', 'Sections of this lesson');
+  pill.setAttribute('aria-label', qt('Sections of this lesson'));
   pill.innerHTML = `<div class="sp-sheet" id="sp-sheet">${list('sp-list')}</div>
     <button type="button" class="sp-btn" aria-expanded="false" aria-controls="sp-sheet">
       <i data-cur>${items[0].num}</i><em>/ ${total}</em><b data-name>${esc(items[0].name)}</b>
@@ -240,3 +241,13 @@ document.querySelectorAll('button[data-copy]').forEach(btn => {
   addEventListener('resize', ask);
   update();
 })();
+
+// Language switch: keep the reader where they are (query and #section), and remember the choice.
+document.querySelectorAll('a[data-lang-to]').forEach(a => {
+  a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    try { localStorage.setItem('qura-lang', a.dataset.langTo); } catch (err) { /* private browsing */ }
+    e.preventDefault();
+    location.href = a.getAttribute('href') + location.search + location.hash;
+  });
+});

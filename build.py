@@ -160,8 +160,11 @@ def align_ids(html, toc, boxes, en, src):
 def math_signature(body):
     """The display formulas and figures of a lesson, to check that a translation kept them."""
     _, store = protect_math(body)
-    display = sorted(tex for tex, d in store if d)
-    inline = sorted(tex for tex, d in store if not d)
+    # Words inside \text{...} are language, not mathematics: compare the symbols around them.
+    words = re.compile(r"\\(?:text|textrm)\{[^{}]*\}")
+    sym = lambda tex: re.sub(r"\s+", "", words.sub("", tex))
+    display = sorted(sym(tex) for tex, d in store if d)
+    inline = sorted(sym(tex) for tex, d in store if not d)
     widgets = re.findall(r'data-widget="([^"]+)"', body)
     exercises = len(re.findall(r"^::: exercise", body, re.M))
     solutions = len(re.findall(r"^::: solution", body, re.M))

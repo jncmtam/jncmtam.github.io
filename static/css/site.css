@@ -384,16 +384,3 @@ a.btn:hover::after{transform:translateX(4px)}
 .prose figure>img,.prose figure>a>img,.prose p>img{border-radius:var(--r-md);box-shadow:var(--shadow-sm)}
 .prose pre{border-radius:var(--r-md)}
 .prose code{border-radius:6px}
-
-/* Language switch: a globe, then EN and VI with the current one lit */
-.lang-sw{display:inline-flex;align-items:center;gap:2px;align-self:center;height:30px;padding:0 4px 0 8px;border:1px solid var(--rule);border-radius:999px;font:500 12.5px/1 var(--sans);letter-spacing:.04em;color:var(--mute)}
-.lang-sw .lang-ic{margin-right:3px;flex:none}
-.lang-sw span,.lang-sw a{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 6px;border-radius:999px}
-.nav .lang-sw a{padding:0 6px;color:var(--mute)}
-.nav .lang-sw a::after{display:none}
-.lang-sw .on{background:var(--neon);color:var(--on-neon)}
-.nav .lang-sw a:hover,.nav .lang-sw a:focus-visible{color:var(--strong);background:color-mix(in srgb,var(--rule) 55%,transparent)}
-@media print{.lang-sw{display:none}}
-/* Vietnamese stacks tone marks above and below the letters: give serif headings more room */
-html[lang=vi] :is(.lead h1,.page-hd h1,.post-hd h1,.course-hd h1,.lesson-hd h1,.gl-hd h1){line-height:1.2}
-html[lang=vi] :is(.lp-t,.prow h3,.tcard h2,.phd-card h3,.prose h2,.path h3,.part-hd h3,.cm-card h3){line-height:1.3}

@@ -34,54 +34,8 @@ PAGES = ROOT / "pages"
 STATIC = ROOT / "static"
 TEMPLATES = ROOT / "templates"
 LEARN = ROOT / "learn"
-I18N = ROOT / "i18n"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
-# Every page is built once per language. English keeps the original addresses;
-# Vietnamese lives under /vi/ with the same slugs, so switching language only swaps the prefix.
-LANGS = {"en": "", "vi": "/vi"}
-PLURAL = "|||"
-
-
-class Tr:
-    """gettext-style lookup: the English text is the key, i18n/<lang>.yml holds the translation.
-    "one|||other" picks a plural form by n. {name} placeholders are filled from keyword arguments."""
-
-    def __init__(self, lang):
-        self.lang = lang
-        self.missing = set()
-        self.table, self.js, self.data = {}, {}, {}
-        if lang != "en":
-            data = yaml.safe_load((I18N / f"{lang}.yml").read_text(encoding="utf-8")) or {}
-            for section in ("ui", "js", "widgets"):
-                self.table.update(data.get(section) or {})
-            self.js = {**(data.get("js") or {})}
-            self.widgets = data.get("widgets") or {}
-            self.data = data
-        else:
-            self.widgets = {}
-
-    def __call__(self, key, **kw):
-        text = key
-        if self.lang != "en":
-            if key in self.table:
-                text = self.table[key]
-            else:
-                self.missing.add(key)
-        if PLURAL in text:
-            one, other = text.split(PLURAL, 1)
-            text = one if kw.get("n") == 1 else other
-        if kw:
-            text = re.sub(r"\{(\w+)\}", lambda m: str(kw[m.group(1)]) if m.group(1) in kw else m.group(0), text)
-        return text
-
-    def get(self, *path, default=None):
-        node = self.data
-        for k in path:
-            if not isinstance(node, dict) or k not in node:
-                return default
-            node = node[k]
-        return node
 
 
 # ---------- helpers ----------
@@ -112,63 +66,8 @@ def to_date(value):
     return dt.date.fromisoformat(str(value))
 
 
-def fdate(d, lang="en"):
-    if lang == "vi":
-        return f"{d.day} tháng {d.month}, {d.year}"
+def fdate(d):
     return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
-
-
-def localize_links(html, lang):
-    """Point the site-internal links of a rendered page at the same language."""
-    prefix = LANGS[lang]
-    if not prefix:
-        return html
-    return re.sub(r'href="/(?!assets/|vi/|/)', f'href="{prefix}/', html)
-
-
-HEAD_ID = re.compile(r'(<h([1-6])\b[^>]*?\sid=")([^"]+)(")')
-BOX_ID = re.compile(r'(<(?:div|details) class="box [a-z]+" id=")([^"]+)(")')
-
-
-def align_ids(html, toc, boxes, en, src):
-    """Give a translated lesson the English section and box ids, position by position,
-    so deep links, the course map and the glossary point at the same place in both languages."""
-    for pattern, kind in ((HEAD_ID, "headings"), (BOX_ID, "titled boxes")):
-        theirs = [m.group(3) if pattern is HEAD_ID else m.group(2) for m in pattern.finditer(en["content"])]
-        mine = [m.group(3) if pattern is HEAD_ID else m.group(2) for m in pattern.finditer(html)]
-        if pattern is HEAD_ID:
-            lv_en = [m.group(2) for m in pattern.finditer(en["content"])]
-            lv_me = [m.group(2) for m in pattern.finditer(html)]
-            if lv_en != lv_me:
-                sys.exit(f"{src}: the {kind} do not match the English lesson ({len(lv_me)} against {len(lv_en)}, "
-                         f"levels {''.join(lv_me)} against {''.join(lv_en)})")
-        elif len(theirs) != len(mine):
-            sys.exit(f"{src}: {len(mine)} {kind} against {len(theirs)} in the English lesson")
-        it = iter(theirs)
-        if pattern is HEAD_ID:
-            html = pattern.sub(lambda m: m.group(1) + next(it) + m.group(4), html)
-        else:
-            html = pattern.sub(lambda m: m.group(1) + next(it) + m.group(3), html)
-        mapping = dict(zip(mine, theirs))
-        if pattern is HEAD_ID:
-            toc = [{**t, "id": mapping.get(t["id"], t["id"])} for t in toc]
-        else:
-            boxes = [{**b, "id": mapping.get(b["id"], b["id"])} for b in boxes]
-    return html, toc, boxes
-
-
-def math_signature(body):
-    """The display formulas and figures of a lesson, to check that a translation kept them."""
-    _, store = protect_math(body)
-    # Words inside \text{...} are language, not mathematics: compare the symbols around them.
-    words = re.compile(r"\\(?:text|textrm)\{[^{}]*\}")
-    sym = lambda tex: re.sub(r"\s+", "", words.sub("", tex))
-    display = sorted(sym(tex) for tex, d in store if d)
-    inline = sorted(sym(tex) for tex, d in store if not d)
-    widgets = re.findall(r'data-widget="([^"]+)"', body)
-    exercises = len(re.findall(r"^::: exercise", body, re.M))
-    solutions = len(re.findall(r"^::: solution", body, re.M))
-    return display, inline, widgets, exercises, solutions
 
 
 def plain_text(html):
@@ -217,7 +116,7 @@ def inline_md(text):
     return restore_math(html, store)
 
 
-def expand_blocks(text, src="lesson", boxes=None, tr=None):
+def expand_blocks(text, src="lesson", boxes=None):
     """Turn ::: kind Title ... ::: fences into styled boxes. Solutions and refreshers fold.
     Titled boxes get an id, and are listed in boxes (when given) so search can link to them."""
     out, stack, used = [], [], set()
@@ -225,8 +124,7 @@ def expand_blocks(text, src="lesson", boxes=None, tr=None):
         m = BLOCK_OPEN.match(line)
         if m and m.group(1) in BLOCKS:
             kind, title = m.group(1), m.group(2)
-            label = tr(BLOCKS[kind]) if tr else BLOCKS[kind]
-            head, ident = f'<span class="box-k">{label}</span>', ""
+            head, ident = f'<span class="box-k">{BLOCKS[kind]}</span>', ""
             if title:
                 head += f' <span class="box-t">{inline_md(title)}</span>'
                 base_id = "b-" + slugify(plain_text(inline_md(title)))
@@ -236,7 +134,7 @@ def expand_blocks(text, src="lesson", boxes=None, tr=None):
                 used.add(box_id)
                 ident = f' id="{box_id}"'
                 if boxes is not None and kind in SEARCHABLE:
-                    boxes.append({"id": box_id, "name": plain_text(inline_md(title)), "kind": label})
+                    boxes.append({"id": box_id, "name": plain_text(inline_md(title)), "kind": BLOCKS[kind]})
             if kind in FOLDED:
                 out += ["", f'<details class="box {kind}"{ident} markdown="1">', f"<summary>{head}</summary>", ""]
                 stack.append("</details>")
@@ -254,11 +152,11 @@ def expand_blocks(text, src="lesson", boxes=None, tr=None):
     return "\n".join(out)
 
 
-def render_markdown(body, math=False, src="", boxes=None, tr=None):
+def render_markdown(body, math=False, src="", boxes=None):
     store = []
     if math:
         body, store = protect_math(body)
-        body = expand_blocks(body, src, boxes, tr)
+        body = expand_blocks(body, src, boxes)
     md = markdown.Markdown(
         extensions=["extra", "toc", "sane_lists", "smarty"],
         extension_configs={"toc": {"toc_depth": "2-2"}},
@@ -289,33 +187,19 @@ def load_site(url_override=None, serve=False):
     return site
 
 
-def load_posts(site, drafts=False, lang="en", tr=None, report=None):
-    """Posts in one language. A translation sits beside the original as index.<lang>.md and
-    replaces its title, dek and body; topic, tags, date and images come from the original."""
-    tr = tr or Tr("en")
+def load_posts(site, drafts=False):
     posts = []
-    sources = sorted(POSTS.glob("*/index.md")) + sorted(p for p in POSTS.glob("*.md") if p.stem.count(".") == 0)
+    sources = sorted(POSTS.glob("*/index.md")) + sorted(POSTS.glob("*.md"))
     for src in sources:
         meta, body = read_source(src)
         if meta.get("draft") and not drafts:
             continue
-        translated = True
-        if lang != "en":
-            vsrc = src.with_name(f"{src.stem}.{lang}.md")
-            if vsrc.exists():
-                vmeta, body = read_source(vsrc)
-                meta = {**meta, **{k: vmeta[k] for k in ("title", "dek") if k in vmeta}}
-            else:
-                translated = False
-                if report is not None:
-                    report.append(f"post not translated: {src.relative_to(ROOT)}")
         folder = src.parent if src.name == "index.md" else None
         stem = folder.name if folder else src.stem
         slug = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", stem)
         if "title" not in meta or "date" not in meta:
             sys.exit(f"{src}: every post needs a title and a date")
         html, toc = render_markdown(body)
-        html = localize_links(html, lang)
         text = plain_text(html)
         topic = meta.get("topic") or "Uncategorised"
         tags = meta.get("tags") or []
@@ -327,10 +211,8 @@ def load_posts(site, drafts=False, lang="en", tr=None, report=None):
             "date": to_date(meta["date"]),
             "updated": to_date(meta["updated"]) if meta.get("updated") else None,
             "author": meta.get("author") or site.get("author", ""),
-            "lang": lang if translated else "en",
-            "topic": {"name": tr.get("topics", slugify(topic), "name", default=topic), "slug": slugify(topic)},
-            "tags": [{"name": tr.get("tags", slugify(t), default=t), "slug": slugify(t)} for t in tags],
-            "translated": translated,
+            "topic": {"name": topic, "slug": slugify(topic)},
+            "tags": [{"name": t, "slug": slugify(t)} for t in tags],
             "featured": bool(meta.get("featured")),
             "draft": bool(meta.get("draft")),
             "slug": slug,
@@ -365,13 +247,11 @@ def load_posts(site, drafts=False, lang="en", tr=None, report=None):
     return posts
 
 
-def group_topics(site, posts, tr=None):
-    tr = tr or Tr("en")
+def group_topics(site, posts):
     topics = {}
     for t in site.get("topics", []):
         slug = t.get("slug") or slugify(t["name"])
-        topics[slug] = {"name": tr.get("topics", slug, "name", default=t["name"]), "slug": slug,
-                        "description": tr.get("topics", slug, "description", default=t.get("description", "")), "posts": []}
+        topics[slug] = {"name": t["name"], "slug": slug, "description": t.get("description", ""), "posts": []}
     for p in posts:
         t = topics.setdefault(p["topic"]["slug"], {**p["topic"], "description": "", "posts": []})
         t["posts"].append(p)
@@ -389,80 +269,15 @@ def group_tags(posts):
 # ---------- learn ----------
 
 LEVELS = {"L0": "Foundation", "L1": "Core", "L2": "Advanced", "L3": "Research"}
-TRANSLATED_META = ("title", "dek", "before", "objectives", "keywords")
 
 
-def course_overrides(course, lang, report):
-    """Apply learn/course.<lang>.yml: course texts, part titles and summaries, lesson titles, routes."""
-    if lang == "en":
-        return course
-    src = LEARN / f"course.{lang}.yml"
-    ov = yaml.safe_load(src.read_text(encoding="utf-8")) if src.exists() else {}
-    ov = ov or {}
-    for k in ("title", "kicker", "dek", "mapped"):
-        if k in ov:
-            course[k] = ov[k]
-        elif k in course:
-            report.append(f"course.{lang}.yml: missing {k}")
-    parts = ov.get("parts") or {}
-    titles = ov.get("lessons") or {}
-    for part in course["parts"]:
-        po = parts.get(part["num"]) or {}
-        for k in ("title", "summary"):
-            if k in po:
-                part[k] = po[k]
-            else:
-                report.append(f"course.{lang}.yml: part {part['num']} has no {k}")
-        for entry in part["lessons"]:
-            if entry["id"] in titles:
-                entry["title"] = titles[entry["id"]]
-            else:
-                report.append(f"course.{lang}.yml: no title for {entry['id']}")
-    paths = ov.get("paths") or []
-    for i, path in enumerate(course.get("paths", [])):
-        po = paths[i] if i < len(paths) else {}
-        for k in ("name", "who"):
-            if k in po:
-                path[k] = po[k]
-            else:
-                report.append(f"course.{lang}.yml: route {i + 1} has no {k}")
-    return course
-
-
-def merge_lesson_meta(meta, vmeta, src):
-    """The translated front matter replaces the texts; ids, numbers and links stay the original's."""
-    out = {**meta, **{k: vmeta[k] for k in TRANSLATED_META if k in vmeta}}
-    if "reading" in vmeta:
-        mine = {r["ref"]: r for r in vmeta["reading"]}
-        out["reading"] = [{**r, **{k: mine[r["ref"]][k] for k in ("where", "why") if k in mine.get(r["ref"], {})}}
-                          for r in meta.get("reading") or []]
-        extra = set(mine) - {r["ref"] for r in meta.get("reading") or []}
-        if extra:
-            sys.exit(f"{src}: reading refs not in the original lesson: {', '.join(sorted(extra))}")
-    if "quiz" in vmeta:
-        q_en, q_me = meta.get("quiz") or [], vmeta["quiz"]
-        if len(q_en) != len(q_me):
-            sys.exit(f"{src}: {len(q_me)} quiz questions against {len(q_en)} in the original")
-        for i, (x, y) in enumerate(zip(q_en, q_me), 1):
-            if int(x["answer"]) != int(y["answer"]) or len(x["options"]) != len(y["options"]):
-                sys.exit(f"{src}: quiz question {i} must keep the original's options and answer")
-        out["quiz"] = q_me
-    return out
-
-
-def load_learn(posts, drafts=False, lang="en", tr=None, en=None, report=None):
-    """Read learn/course.yml (the full syllabus) and every written lesson in learn/*/*/index.md.
-    For another language, index.<lang>.md beside a lesson is its translation; en is the English
-    course, whose section ids the translation takes over."""
+def load_learn(posts, drafts=False):
+    """Read learn/course.yml (the full syllabus) and every written lesson in learn/*/*/index.md."""
     if not (LEARN / "course.yml").exists():
         return None
-    tr = tr or Tr("en")
-    report = report if report is not None else []
     course = yaml.safe_load((LEARN / "course.yml").read_text(encoding="utf-8"))
-    course = course_overrides(course, lang, report)
     refs = yaml.safe_load((LEARN / "references.yml").read_text(encoding="utf-8")) or {}
     post_by_slug = {p["slug"]: p for p in posts}
-    en_by_id = {x["id"]: x for x in en["lessons"]} if en else {}
 
     written = {}
     for src in sorted(LEARN.glob("*/*/index.md")):
@@ -482,29 +297,9 @@ def load_learn(posts, drafts=False, lang="en", tr=None, en=None, report=None):
                    "minutes": entry.get("minutes"), "num": f"{part['num']}.{i}", "part": part, "url": None}
             if les["id"] in written:
                 src, meta, body = written.pop(les["id"])
+                boxes = []
+                html, toc = render_markdown(body, math=True, src=str(src), boxes=boxes)
                 slug = meta.get("slug") or slugify(meta.get("title", les["title"]))
-                translated = True
-                if lang != "en":
-                    vsrc = src.with_name(f"index.{lang}.md")
-                    if vsrc.exists():
-                        vmeta, vbody = read_source(vsrc)
-                        a, b = math_signature(body), math_signature(vbody)
-                        names = ("display formulas", "inline formulas", "interactive figures", "exercises", "solutions")
-                        for name, x, y in zip(names, a, b):
-                            if x != y:
-                                if name == "inline formulas":
-                                    gone = sorted(set(x) - set(y))
-                                    report.append(f"{vsrc.relative_to(ROOT)}: inline formulas differ ({len(y)} against {len(x)})"
-                                                  + (f"; not used: {', '.join(gone[:6])}" if gone else ""))
-                                else:
-                                    sys.exit(f"{vsrc}: the {name} differ from the original lesson")
-                        meta = merge_lesson_meta(meta, vmeta, vsrc)
-                        meta["title"] = vmeta.get("title", entry["title"])
-                        body = vbody
-                        src = vsrc
-                    else:
-                        translated = False
-                        report.append(f"lesson not translated: {les['id']}")
                 reading = []
                 for r in meta.get("reading") or []:
                     if r["ref"] not in refs:
@@ -514,23 +309,12 @@ def load_learn(posts, drafts=False, lang="en", tr=None, en=None, report=None):
                 for q in meta.get("quiz") or []:
                     quiz.append({"q": inline_md(q["q"]), "options": [inline_md(o) for o in q["options"]],
                                  "answer": int(q["answer"]), "why": inline_md(q.get("why", ""))})
-                if translated:
-                    boxes = []
-                    html, toc = render_markdown(body, math=True, src=str(src), boxes=boxes, tr=tr)
-                    if lang != "en":
-                        html, toc, boxes = align_ids(html, toc, boxes, en_by_id[les["id"]], src)
-                    html = localize_links(html, lang)
-                else:
-                    html, toc, boxes, reading, quiz = "", [], [], [], []
                 les.update({k: v for k, v in meta.items() if k not in ("quiz", "reading")})
-                if not translated:
-                    les["title"] = entry["title"]
-                    les["dek"] = ""
                 les.update({
                     "url": f"/learn/{slug}/", "slug": slug, "content": html, "toc": toc, "folder": src.parent,
-                    "translated": translated,
-                    "objectives": [inline_md(o) for o in meta.get("objectives") or []] if translated else [],
-                    "before": inline_md(meta["before"]) if meta.get("before") and translated else "",
+                    "headline": meta.get("headline") or [],
+                    "objectives": [inline_md(o) for o in meta.get("objectives") or []],
+                    "before": inline_md(meta["before"]) if meta.get("before") else "",
                     "reading": reading, "quiz": quiz,
                     "date": to_date(meta["date"]) if meta.get("date") else None,
                     "updated": to_date(meta["updated"]) if meta.get("updated") else None,
@@ -541,7 +325,7 @@ def load_learn(posts, drafts=False, lang="en", tr=None, en=None, report=None):
                     "sections": [[t["name"], "#" + t["id"]] for t in toc]
                                 + [[f'{x["kind"]}: {x["name"]}', "#" + x["id"]] for x in boxes],
                 })
-            les["level_name"] = tr(LEVELS.get(les["level"], les["level"]))
+            les["level_name"] = LEVELS.get(les["level"], les["level"])
             items.append(les)
             lessons.append(les)
         part["items"] = items
@@ -566,38 +350,20 @@ def load_learn(posts, drafts=False, lang="en", tr=None, en=None, report=None):
     course["lessons"] = lessons
     course["live"] = [x for x in lessons if x["url"]]
     course["start"] = next((x for x in course["live"] if x["id"] == course.get("start")), course["live"][0] if course["live"] else None)
-    course["map"] = load_map(course, by_id, lang, report)
+    course["map"] = load_map(course, by_id)
     return course
 
 
-def load_phd(lang="en", tr=None, report=None):
+def load_phd():
     """Funded PhD routes (data/phd.yml, checked by hand) and openings from job feeds
-    (data/phd-positions.json, refreshed by tools/fetch_phd.py before each build on GitHub).
-    data/phd.<lang>.yml translates the texts, item by item in the same order."""
+    (data/phd-positions.json, refreshed by tools/fetch_phd.py before each build on GitHub)."""
     src = ROOT / "data" / "phd.yml"
     if not src.exists():
         return None
-    tr = tr or Tr("en")
     phd = yaml.safe_load(src.read_text(encoding="utf-8"))
-    if lang != "en":
-        vsrc = ROOT / "data" / f"phd.{lang}.yml"
-        ov = (yaml.safe_load(vsrc.read_text(encoding="utf-8")) if vsrc.exists() else None) or {}
-        if not ov and report is not None:
-            report.append(f"data/phd.{lang}.yml is missing")
-        for k in ("title", "dek", "cycle"):
-            phd[k] = ov.get(k, phd[k])
-        vitems = ov.get("items") or []
-        if vitems and len(vitems) != len(phd["items"]):
-            sys.exit(f"data/phd.{lang}.yml: {len(vitems)} items against {len(phd['items'])}")
-        for it, v in zip(phd["items"], vitems):
-            if v.get("url") != it["url"]:
-                sys.exit(f"data/phd.{lang}.yml: item order differs at {it['url']}")
-            it.update({k: v[k] for k in ("name", "org", "place", "time", "note", "funding", "eligibility", "deadline_note") if k in v})
-        for b, v in zip(phd.get("boards") or [], ov.get("boards") or []):
-            b.update({k: v[k] for k in ("name", "what") if k in v})
     today = dt.date.today()
-    names = {"us": tr("United States"), "uk": tr("United Kingdom"), "europe": tr("Europe")}
-    kinds = {"programme": tr("PhD programme"), "scholarship": tr("Scholarship"), "positions": tr("Positions")}
+    names = {"us": "United States", "uk": "United Kingdom", "europe": "Europe"}
+    kinds = {"programme": "PhD programme", "scholarship": "Scholarship", "positions": "Positions"}
     for it in phd["items"]:
         dates = sorted(to_date(d) for d in it.get("deadlines") or [])
         nxt = next((d for d in dates if d >= today), None)
@@ -606,19 +372,19 @@ def load_phd(lang="en", tr=None, report=None):
         it["region_name"] = names[it["region"]]
         it["kind_name"] = kinds[it["kind"]]
         if it.get("rolling"):
-            it["status"], it["state"], rank = tr("Openings through the year"), "rolling", (2, "")
+            it["status"], it["state"], rank = "Openings through the year", "rolling", (2, "")
         elif not dates:
-            it["status"], it["state"], rank = tr("See the official page for dates"), "check", (2, "")
+            it["status"], it["state"], rank = "See the official page for dates", "check", (2, "")
         elif nxt is None:
-            it["status"], it["state"], rank = tr("Closed for {cycle}", cycle=phd["cycle"].lower()), "closed", (3, "")
+            it["status"], it["state"], rank = f"Closed for {phd['cycle'].lower()}", "closed", (3, "")
         else:
             days = (nxt - today).days
-            soon = tr("today") if days == 0 else tr("tomorrow") if days == 1 else tr("in {n} days", n=days)
-            it["status"] = tr("Closes {when}", when=soon) if days <= 21 else tr("Next deadline {date}", date=fdate(nxt, lang))
+            soon = "today" if days == 0 else "tomorrow" if days == 1 else f"in {days} days"
+            it["status"] = f"Closes {soon}" if days <= 21 else f"Next deadline {nxt.day} {MONTHS[nxt.month - 1][:3]} {nxt.year}"
             it["state"], rank = ("soon" if days <= 21 else "open"), (1, nxt.isoformat())
         it["rank"] = rank
         if not it.get("deadline_note") and dates:
-            it["deadline_text"] = tr(" or ").join(fdate(d, lang) for d in dates) + (f", {it['time']}" if it.get("time") else "")
+            it["deadline_text"] = " or ".join(fdate(d) for d in dates) + (f", {it['time']}" if it.get("time") else "")
         else:
             it["deadline_text"] = it.get("deadline_note", "")
     phd["items"].sort(key=lambda x: x["rank"])
@@ -627,28 +393,21 @@ def load_phd(lang="en", tr=None, report=None):
     phd["feed"] = json.loads(feed.read_text(encoding="utf-8")) if feed.exists() else {"items": [], "sources": []}
     for x in phd["feed"]["items"]:
         x["region_name"] = names[x["region"]]
-        x["posted_text"] = fdate(to_date(x["posted"]), lang) if x.get("posted") else ""
-        x["deadline_text"] = fdate(to_date(x["deadline"]), lang) if x.get("deadline") else ""
+        x["posted_text"] = fdate(to_date(x["posted"])) if x.get("posted") else ""
+        x["deadline_text"] = fdate(to_date(x["deadline"])) if x.get("deadline") else ""
     if phd["feed"].get("fetched"):
         f = dt.datetime.fromisoformat(phd["feed"]["fetched"])
-        phd["feed"]["fetched_text"] = fdate(f.date(), lang)
+        phd["feed"]["fetched_text"] = fdate(f.date())
     return phd
 
 
-def load_map(course, by_id, lang="en", report=None):
-    """The data for the course map on the Learn page, from learn/map.yml and the lessons themselves.
-    learn/map.<lang>.yml translates concept names (in order, per lesson) and link relations (in order)."""
+def load_map(course, by_id):
+    """The data for the course map on the Learn page, from learn/map.yml and the lessons themselves."""
     src = LEARN / "map.yml"
     if not src.exists():
         return None
     data = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
     entries = data.get("lessons") or {}
-    ov = {}
-    if lang != "en":
-        vsrc = LEARN / f"map.{lang}.yml"
-        ov = (yaml.safe_load(vsrc.read_text(encoding="utf-8")) if vsrc.exists() else None) or {}
-    vnames = ov.get("lessons") or {}
-    vlinks = ov.get("links") or []
     unknown = [k for k in entries if k not in by_id]
     if unknown:
         sys.exit(f"learn/map.yml: unknown lesson {', '.join(unknown)}")
@@ -667,30 +426,19 @@ def load_map(course, by_id, lang="en", report=None):
             if anchor:
                 if not les["url"]:
                     sys.exit(f"learn/map.yml: {les['id']} is not written yet, so '{c}' cannot point at a section")
-                if anchor not in anchors and les.get("translated", True):
+                if anchor not in anchors:
                     sys.exit(f"learn/map.yml: {les['id']} has no section #{anchor}")
             concepts.append([name.strip(), f"#{anchor}" if anchor else ""])
-        if lang != "en":
-            names = vnames.get(les["id"]) or []
-            if len(names) == len(concepts):
-                concepts = [[n, c[1]] for n, c in zip(names, concepts)]
-            elif concepts and report is not None:
-                report.append(f"map.{lang}.yml: {les['id']} needs {len(concepts)} concept names")
         lessons[les["id"]] = {
             "num": les["num"], "title": les["title"], "part": les["part"]["num"],
             "level": les["level_name"], "minutes": les.get("minutes"), "url": les["url"],
             "needs": needs, "concepts": concepts, "keywords": les.get("keywords") or [],
         }
     links = []
-    rows = data.get("links") or []
-    if lang != "en" and len(vlinks) != len(rows) and report is not None:
-        report.append(f"map.{lang}.yml: {len(vlinks)} link relations against {len(rows)}")
-    for i, row in enumerate(rows):
+    for row in data.get("links") or []:
         a, b, says = row
         if a not in by_id or b not in by_id:
             sys.exit(f"learn/map.yml: link {row} names an unknown lesson")
-        if lang != "en" and len(vlinks) == len(rows):
-            says = vlinks[i]
         links.append([a, b, says])
     return {
         "parts": [{"num": p["num"], "title": p["title"], "summary": p["summary"], "slug": p["slug"],
@@ -703,7 +451,7 @@ def load_map(course, by_id, lang="en", report=None):
 
 # ---------- output ----------
 
-def load_glossary(learn, lang="en", report=None):
+def load_glossary(learn):
     """Read learn/glossary.yml: terms sorted A to Z and grouped by letter, and the notation table.
     Every term points at a published lesson, and at an anchor inside it when one is given."""
     src = LEARN / "glossary.yml"
@@ -719,18 +467,10 @@ def load_glossary(learn, lang="en", report=None):
         if not les["url"]:
             return None
         at = entry.get("at")
-        if at and les.get("translated", True) and f'id="{at}"' not in les["content"]:
+        if at and f'id="{at}"' not in les["content"]:
             sys.exit(f"learn/glossary.yml: '{label}' points at #{at}, which lesson {les['id']} does not have")
         return {"num": les["num"], "title": les["title"], "url": les["url"] + (f"#{at}" if at else "")}
 
-    vdefs, vsay = {}, []
-    if lang != "en":
-        vsrc = LEARN / f"glossary.{lang}.yml"
-        vdata = (yaml.safe_load(vsrc.read_text(encoding="utf-8")) if vsrc.exists() else None) or {}
-        vdefs, vsay = vdata.get("terms") or {}, vdata.get("notation") or []
-        unknown = set(vdefs) - {t["term"] for t in data.get("terms") or []}
-        if unknown:
-            sys.exit(f"learn/glossary.{lang}.yml: terms not in glossary.yml: {', '.join(sorted(unknown))}")
     terms, seen = [], set()
     for t in data.get("terms") or []:
         ident = "t-" + slugify(t["term"])
@@ -740,46 +480,41 @@ def load_glossary(learn, lang="en", report=None):
         lesson = where(t, t["term"])
         if not lesson:
             continue
-        definition = t["def"]
-        if lang != "en":
-            definition = vdefs.get(t["term"]) or t.get(f"def_{lang}")
-            if not definition:
-                definition = t["def"]
-                if report is not None:
-                    report.append(f"glossary: no def_{lang} for '{t['term']}'")
-        html = localize_links(inline_md(definition.strip()), lang)
-        head = (t.get(lang) or t["term"]) if lang != "en" else t["term"]
-        head = head[:1].upper() + head[1:]
-        terms.append({"term": t["term"], "head": head, "id": ident, "vi": t.get("vi", ""), "def": html,
+        html = inline_md(t["def"].strip())
+        terms.append({"term": t["term"], "id": ident, "vi": t.get("vi", ""), "def": html,
                       "text": plain_text(html), "also": t.get("also") or [], "lesson": lesson})
-    key = lambda t: slugify(t["head"]).lstrip("-")
+    key = lambda t: slugify(t["term"]).lstrip("-")
     terms.sort(key=key)
     groups = {}
     for t in terms:
         letter = key(t)[:1].upper()
         groups.setdefault(letter if letter.isalpha() else "#", []).append(t)
     notation = []
-    for i, n in enumerate(data.get("notation") or []):
-        if lang != "en" and i < len(vsay):
-            n = {**n, f"say_{lang}": vsay[i]}
+    for n in data.get("notation") or []:
         lesson = where(n, n["sym"])
         if lesson:
-            say = n.get(f"say_{lang}") if lang != "en" else n["say"]
-            if not say:
-                say = n["say"]
-                if report is not None:
-                    report.append(f"glossary: no say_{lang} for notation {n['sym']}")
-            notation.append({"sym": n["sym"], "say": inline_md(say), "lesson": lesson})
+            notation.append({"sym": n["sym"], "say": inline_md(n["say"]), "lesson": lesson})
     return {"terms": terms, "groups": sorted(groups.items()), "notation": notation}
 
 
 def build(url_override=None, drafts=False, serve=False):
     site = load_site(url_override, serve)
+    posts = load_posts(site, drafts)
+    topics = group_topics(site, posts)
+    tags = group_tags(posts)
+    learn = load_learn(posts, drafts)
+    glossary = load_glossary(learn)
+    if learn:
+        learn["glossary"] = glossary
+    phd = load_phd()
     base = site["baseurl"]
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
-    shutil.copytree(STATIC, OUT / "assets")
+
+    env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "xml"]),
+                      trim_blocks=True, lstrip_blocks=True)
+    env.filters["fdate"] = fdate
+    env.filters["iso"] = lambda d: d.isoformat()
+    env.filters["rfc822"] = lambda d: format_datetime(dt.datetime(d.year, d.month, d.day, 8, tzinfo=dt.timezone.utc))
+    env.filters["inline"] = inline_md
     # Every static file gets a content hash, so a changed CSS or JS file gets a new URL
     # and browsers never pair fresh HTML with a stale cached asset.
     ver = {f.relative_to(STATIC).as_posix(): hashlib.sha1(f.read_bytes()).hexdigest()[:10]
@@ -793,152 +528,87 @@ def build(url_override=None, drafts=False, serve=False):
     # resolve to versioned URLs too.
     modmap = {"imports": {base + "/assets/" + r: asset("/assets/" + r)
                           for r in sorted(ver) if r.startswith("learn/") and r.endswith(".js")}}
+    env.globals.update(site=site, topics=topics, tags=tags, posts=posts, learn=learn, phd=phd,
+                       u=lambda path="/": base + path, asset=asset, modmap=modmap,
+                       abs=lambda path="/": site["url"] + base + path)
 
-    pages = []          # language-neutral paths of every page, for the sitemap
-    report = []         # what is still untranslated, printed at the end
-    en_learn = None
-    summary = {}
-    for lang, prefix in LANGS.items():
-        tr = Tr(lang)
-        site_l = {**site, "language": lang, "description": tr.get("site", "description", default=site["description"]),
-                  "tagline": tr.get("site", "tagline", default=site.get("tagline", "")),
-                  "author": tr.get("site", "author", default=site.get("author", ""))}
-        posts = load_posts(site_l, drafts, lang, tr, report)
-        topics = group_topics(site_l, posts, tr)
-        tags = group_tags(posts)
-        learn = load_learn(posts, drafts, lang, tr, en_learn, report)
-        if lang == "en":
-            en_learn = learn
-        glossary = load_glossary(learn, lang, report)
-        if learn:
-            learn["glossary"] = glossary
-        phd = load_phd(lang, tr, report)
-        other = "vi" if lang == "en" else "en"
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(STATIC, OUT / "assets")
 
-        def u(path="/", _p=prefix):
-            return base + ("" if path.startswith("/assets/") else _p) + path
+    def write(path, template, **ctx):
+        target = OUT / path.lstrip("/")
+        if path.endswith("/"):
+            target = target / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(env.get_template(template).render(path=path, **ctx), encoding="utf-8")
 
-        def abs_in(lang_, path="/"):
-            return site["url"] + base + LANGS[lang_] + path
+    featured = next((p for p in posts if p["featured"]), posts[0] if posts else None)
+    rest = [p for p in posts if p is not featured]
+    write("/", "home.html", featured=featured, latest=rest[: site.get("home_posts", 12)], more=len(rest) > site.get("home_posts", 12))
 
-        env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "xml"]),
-                          trim_blocks=True, lstrip_blocks=True)
-        env.filters["fdate"] = lambda d, _l=lang: fdate(d, _l)
-        env.filters["iso"] = lambda d: d.isoformat()
-        env.filters["rfc822"] = lambda d: format_datetime(dt.datetime(d.year, d.month, d.day, 8, tzinfo=dt.timezone.utc))
-        env.filters["inline"] = inline_md
-        l10n = {"lang": lang, "s": tr.js}
-        env.globals.update(site=site_l, topics=topics, tags=tags, posts=posts, learn=learn, phd=phd,
-                           u=u, asset=asset, modmap=modmap, t=tr, lang=lang, other_lang=other,
-                           abs=lambda path="/", _l=lang: abs_in(_l, path), abs_in=abs_in,
-                           alt=lambda path="/", _o=other: base + LANGS[_o] + path,
-                           l10n=l10n, widget_strings=tr.widgets, langs=list(LANGS))
+    for p in posts:
+        write(p["url"], "post.html", post=p)
+        if p["folder"]:
+            for f in p["folder"].iterdir():
+                if f.name != "index.md" and not f.name.startswith("."):
+                    dest = OUT / p["url"].strip("/") / f.name
+                    (shutil.copytree if f.is_dir() else shutil.copy2)(f, dest)
 
-        def write(path, template, _prefix=prefix, _env=env, **ctx):
-            target = OUT / (_prefix + path).lstrip("/")
-            if path.endswith("/"):
-                target = target / "index.html"
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(_env.get_template(template).render(path=path, **ctx), encoding="utf-8")
-            if lang == "en" and path.endswith("/"):
-                pages.append(path)
+    if learn:
+        write("/learn/", "learn.html", title=learn["title"])
+        if glossary:
+            write("/learn/glossary/", "glossary.html", title="Glossary")
+        for les in learn["live"]:
+            write(les["url"], "lesson.html", lesson=les)
+            for f in les["folder"].iterdir():
+                if f.name != "index.md" and not f.name.startswith("."):
+                    dest = OUT / les["url"].strip("/") / f.name
+                    (shutil.copytree if f.is_dir() else shutil.copy2)(f, dest)
 
-        def copy_folder(folder, url):
-            for f in folder.iterdir():
-                if f.name.startswith(".") or re.fullmatch(r"index(\.[a-z]{2})?\.md", f.name):
-                    continue
-                dest = OUT / (prefix + url).strip("/") / f.name
-                (shutil.copytree if f.is_dir() else shutil.copy2)(f, dest)
+    if phd:
+        write("/phd/", "phd.html", title=phd["title"])
 
-        featured = next((p for p in posts if p["featured"]), posts[0] if posts else None)
-        rest = [p for p in posts if p is not featured]
-        write("/", "home.html", featured=featured, latest=rest[: site.get("home_posts", 12)], more=len(rest) > site.get("home_posts", 12))
+    write("/topics/", "topics.html", title="Topics")
+    for t in topics:
+        write(f"/topics/{t['slug']}/", "list.html", title=t["name"], kind="Topic", intro=t["description"], items=t["posts"])
+    write("/tags/", "tags.html", title="Tags")
+    for t in tags:
+        write(f"/tags/{t['slug']}/", "list.html", title=t["name"], kind="Tag", intro="", items=t["posts"])
 
-        for p in posts:
-            write(p["url"], "post.html", post=p)
-            if p["folder"]:
-                copy_folder(p["folder"], p["url"])
+    years = {}
+    for p in posts:
+        years.setdefault(p["date"].year, []).append(p)
+    write("/archive/", "archive.html", title="Archive", years=sorted(years.items(), reverse=True))
+    write("/search/", "search.html", title="Search")
+    write("/404.html", "404.html", title="Page not found")
 
-        if learn:
-            write("/learn/", "learn.html", title=learn["title"])
-            if glossary:
-                write("/learn/glossary/", "glossary.html", title=tr("Glossary"))
-            for les in learn["live"]:
-                write(les["url"], "lesson.html", lesson=les)
-                copy_folder(les["folder"], les["url"])
+    for src in sorted(PAGES.glob("*.md")):
+        meta, body = read_source(src)
+        html, _ = render_markdown(body)
+        write(f"/{src.stem}/", "page.html", title=meta.get("title", src.stem.title()), dek=meta.get("dek", ""), content=html)
 
-        if phd:
-            write("/phd/", "phd.html", title=phd["title"])
-
-        write("/topics/", "topics.html", title=tr("Topics"))
-        for t in topics:
-            write(f"/topics/{t['slug']}/", "list.html", title=t["name"], kind="Topic", intro=t["description"], items=t["posts"])
-        write("/tags/", "tags.html", title=tr("Tags"))
-        for t in tags:
-            write(f"/tags/{t['slug']}/", "list.html", title=t["name"], kind="Tag", intro="", items=t["posts"])
-
-        years = {}
-        for p in posts:
-            years.setdefault(p["date"].year, []).append(p)
-        write("/archive/", "archive.html", title=tr("Archive"), years=sorted(years.items(), reverse=True))
-        write("/search/", "search.html", title=tr("Search"))
-        if lang == "en":
-            write("/404.html", "404.html", title="Page not found / Không tìm thấy trang")
-
-        for src in sorted(PAGES.glob("*.md")):
-            if src.stem.count("."):
-                continue
-            meta, body = read_source(src)
-            if lang != "en":
-                vsrc = src.with_name(f"{src.stem}.{lang}.md")
-                if vsrc.exists():
-                    vmeta, body = read_source(vsrc)
-                    meta = {**meta, **vmeta}
-                else:
-                    report.append(f"page not translated: {src.relative_to(ROOT)}")
-            html, _ = render_markdown(body)
-            write(f"/{src.stem}/", "page.html", title=meta.get("title", src.stem.title()), dek=meta.get("dek", ""),
-                  content=localize_links(html, lang))
-
-        index = [{"title": p["title"], "dek": p["dek"], "url": u(p["url"]), "date": p["date"].isoformat(),
-                  "dateText": fdate(p["date"], lang), "topic": p["topic"]["name"], "tags": [t["name"] for t in p["tags"]],
-                  "text": p["excerpt"], "kind": "post"} for p in posts]
-        if learn:
-            index += [{"title": f"{x['num']} {x['title']}", "dek": x.get("dek", ""), "url": u(x["url"]),
-                       "date": "", "dateText": tr("Lesson {num}", num=x["num"]), "topic": tr("Lessons"), "tags": [],
-                       "text": x["text"], "sections": x.get("sections", []),
-                       "keywords": x.get("keywords") or [], "kind": "lesson"}
-                      for x in learn["live"] if not x["draft"]]
-        if learn and glossary:
-            index += [{"title": t["head"] if lang != "en" else t["term"], "dek": t["text"],
-                       "url": u("/learn/glossary/#" + t["id"]), "date": "", "dateText": tr("Glossary"),
-                       "topic": tr("Glossary"), "tags": [], "text": t["term"] if lang != "en" else t["vi"],
-                       "keywords": t["also"], "kind": "term"} for t in glossary["terms"]]
-        (OUT / prefix.strip("/") / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
-        write("/feed.xml", "feed.xml")
-        if lang == "en":
-            pages_en = list(pages)
-        summary[lang] = (len(posts), len(learn["live"]) if learn else 0,
-                         sum(1 for x in learn["live"] if x.get("translated", True)) if learn else 0)
-        for key in sorted(tr.missing):
-            report.append(f"i18n/{lang}.yml: no translation for {key!r}")
-
-    sm = ['<?xml version="1.0" encoding="utf-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for path in pages_en:
-        for lang in LANGS:
-            sm.append(f"  <url><loc>{escape(site['url'] + base + LANGS[lang] + path)}</loc>"
-                      + "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{escape(site["url"] + base + LANGS[l] + path)}"/>' for l in LANGS)
-                      + f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(site["url"] + base + path)}"/></url>')
-    sm.append("</urlset>")
-    (OUT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+    index = [{"title": p["title"], "dek": p["dek"], "url": base + p["url"], "date": p["date"].isoformat(),
+              "dateText": fdate(p["date"]), "topic": p["topic"]["name"], "tags": [t["name"] for t in p["tags"]],
+              "text": p["excerpt"], "kind": "post"} for p in posts]
+    if learn:
+        index += [{"title": f"{x['num']} {x['title']}", "dek": x.get("dek", ""), "url": base + x["url"],
+                   "date": "", "dateText": f"Lesson {x['num']}", "topic": "Learn", "tags": [],
+                   "text": x["text"], "sections": x.get("sections", []),
+                   "keywords": x.get("keywords") or [], "kind": "lesson"}
+                  for x in learn["live"] if not x["draft"]]
+    if learn and glossary:
+        index += [{"title": t["term"], "dek": t["text"], "url": base + "/learn/glossary/#" + t["id"],
+                   "date": "", "dateText": "Glossary", "topic": "Glossary", "tags": [],
+                   "text": t["vi"], "keywords": t["also"], "kind": "term"} for t in glossary["terms"]]
+    (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    write("/feed.xml", "feed.xml")
+    write("/sitemap.xml", "sitemap.xml")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site['url']}{base}/sitemap.xml\n")
     (OUT / ".nojekyll").write_text("")
-    (OUT.parent / "_i18n-report.txt").write_text("\n".join(report) + ("\n" if report else ""), encoding="utf-8")
-    n_posts, n_lessons, _ = summary["en"]
-    vi_done = summary["vi"][2]
-    print(f"Built {n_posts} post(s), {n_lessons} lesson(s) in English and Vietnamese "
-          f"({vi_done}/{n_lessons} lessons translated; {len(report)} open item(s) in _i18n-report.txt) into {OUT.name}/")
+    lessons = f", {len(learn['live'])} lesson(s)" if learn else ""
+    print(f"Built {len(posts)} post(s){lessons}, {len(topics)} topic(s), {len(tags)} tag(s) into {OUT.name}/")
 
 
 def serve():
